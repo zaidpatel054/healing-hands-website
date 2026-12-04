@@ -82,7 +82,7 @@ export function OurDoctorPage() {
         <div className="mx-auto max-w-5xl md:px-gutter-xl">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-gutter-md md:gap-gutter-xl rounded-xl border border-outline-variant bg-surface p-gutter-md md:p-gutter-xl shadow-sm items-start">
             <div className="md:col-span-5">
-              <DoctorPortraitPlaceholder variant="compact" />
+              <DoctorPortraitPlaceholder variant="compact" priority />
             </div>
 
             <div className="md:col-span-7 flex flex-col gap-gutter-md">

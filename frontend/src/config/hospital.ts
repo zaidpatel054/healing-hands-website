@@ -65,14 +65,14 @@ export function buildWhatsAppUrl(message: string): string {
 }
 
 export const STITCH_IMAGES = {
-  heroCare: "/assets/stitch/hospital/hospital-care-local.png",
-  laparoscopic: "/assets/healing-hands/hh-003-laparoscopic-surgery.jpg",
-  laserSuite: "/assets/healing-hands/hh-004-minimally-invasive-surgery.jpg",
-  surgicalConsultation: "/assets/healing-hands/hh-009-general-surgery-consultation.jpg",
-  facilityIcu: "/assets/healing-hands/hh-018-intensive-care-unit.jpg",
-  facilityModularOt: "/assets/healing-hands/hh-017-modular-operation-theatre.jpg",
-  facilityLabourWard: "/assets/healing-hands/hh-020-labour-ward.jpg",
-  facilityEmergencyWard: "/assets/healing-hands/hh-019-emergency-care.jpg",
-  facilitySpecialRoom: "/assets/healing-hands/hh-021-inpatient-patient-room.jpg",
-  facilityDiagnostics: "/assets/healing-hands/hh-024-laboratory-diagnostics.jpg",
+  heroCare: "/assets/optimized/hospital/hospital-care-local-1081w.webp",
+  laparoscopic: "/assets/optimized/surgery/hh-003-laparoscopic-surgery-294w.webp",
+  laserSuite: "/assets/optimized/surgery/hh-004-minimally-invasive-surgery-262w.webp",
+  surgicalConsultation: "/assets/optimized/hospital/hh-009-general-surgery-consultation-328w.webp",
+  facilityIcu: "/assets/optimized/facilities/hh-018-intensive-care-unit-298w.webp",
+  facilityModularOt: "/assets/optimized/facilities/hh-017-modular-operation-theatre-279w.webp",
+  facilityLabourWard: "/assets/optimized/facilities/hh-020-labour-ward-320w.webp",
+  facilityEmergencyWard: "/assets/optimized/facilities/hh-019-emergency-care-306w.webp",
+  facilitySpecialRoom: "/assets/optimized/facilities/hh-021-inpatient-patient-room-263w.webp",
+  facilityDiagnostics: "/assets/optimized/facilities/hh-024-laboratory-diagnostics-248w.webp",
 } as const;

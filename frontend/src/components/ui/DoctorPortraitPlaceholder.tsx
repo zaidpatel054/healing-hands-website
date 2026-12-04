@@ -1,20 +1,23 @@
 import { useLanguage } from "../../context/useLanguage";
+import { ImageWithFallback } from "./ImageWithFallback";
 
 interface DoctorPortraitPlaceholderProps {
   variant?: "desktop" | "compact";
   className?: string;
+  priority?: boolean;
 }
 
 export function DoctorPortraitPlaceholder({
   variant = "desktop",
   className = "",
+  priority = false,
 }: DoctorPortraitPlaceholderProps) {
   const { lang } = useLanguage();
 
   return (
     <figure className={`w-full flex-col items-center ${className}`}>
-      <img
-        src="/assets/healing-hands/doctor-portrait-concept.png"
+      <ImageWithFallback
+        src="/assets/optimized/doctors/doctor-portrait-concept-1024w.webp"
         alt={
           lang === "kn"
             ? "ದೃಢೀಕರಿಸದ AI ವೈದ್ಯರ ಭಾವಚಿತ್ರದ ಪರಿಕಲ್ಪನೆ"
@@ -23,6 +26,7 @@ export function DoctorPortraitPlaceholder({
         className={`w-full rounded-lg border border-outline-variant object-cover object-top ${
           variant === "desktop" ? "aspect-[3/4]" : "aspect-[4/3]"
         }`}
+        priority={priority}
       />
     </figure>
   );

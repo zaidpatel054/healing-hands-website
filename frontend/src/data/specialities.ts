@@ -126,7 +126,7 @@ export const SPECIALITIES: SpecialityItem[] = [
         kn: "ಲ್ಯಾಪರೊಸ್ಕೋಪಿಕ್ ಹಿಸ್ಟರೆಕ್ಟಮಿ ಮತ್ತು ಟ್ಯೂಬೆಕ್ಟಮಿ",
       },
     ],
-    image: "/assets/healing-hands/hh-010-gynaecology-consultation.jpg",
+    image: "/assets/optimized/hospital/hh-010-gynaecology-consultation-319w.webp",
     imageAlt: "AI-generated concept image of a gynaecology consultation",
     whatsappText:
       "Hello Healing Hands Hospital, I would like to enquire about Gynaecology.",
@@ -178,7 +178,7 @@ export const SPECIALITIES: SpecialityItem[] = [
         kn: "ಬೆನ್ನು, ಕುತ್ತಿಗೆ ಮತ್ತು ಕ್ರೀಡಾ ಗಾಯಗಳ ನಿರ್ವಹಣೆ",
       },
     ],
-    image: "/assets/healing-hands/hh-012-orthopaedics-joint-care.jpg",
+    image: "/assets/optimized/hospital/hh-012-orthopaedics-joint-care-291w.webp",
     imageAlt: "AI-generated concept image of orthopaedics and joint care",
     whatsappText:
       "Hello Healing Hands Hospital, I would like to enquire about Orthopaedics.",
@@ -230,7 +230,7 @@ export const SPECIALITIES: SpecialityItem[] = [
         kn: "ಶಸ್ತ್ರಚಿಕಿತ್ಸಾ ಪೂರ್ವ ವೈದ್ಯಕೀಯ ತಪಾಸಣೆ",
       },
     ],
-    image: "/assets/healing-hands/hh-014-general-medicine-consultation.jpg",
+    image: "/assets/optimized/hospital/hh-014-general-medicine-consultation-327w.webp",
     imageAlt: "AI-generated concept image of a general medicine consultation",
     whatsappText:
       "Hello Healing Hands Hospital, I would like to enquire about General Medicine.",
@@ -282,7 +282,7 @@ export const SPECIALITIES: SpecialityItem[] = [
         kn: "ನಿಗದಿತ ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಮೂಲಕ ಮಕ್ಕಳ ತಜ್ಞರ ಸಮಾಲೋಚನೆ",
       },
     ],
-    image: "/assets/healing-hands/hh-015-paediatrics-child-care.jpg",
+    image: "/assets/optimized/hospital/hh-015-paediatrics-child-care-320w.webp",
     imageAlt: "AI-generated concept image of paediatric care",
     whatsappText:
       "Hello Healing Hands Hospital, I would like to enquire about Paediatrics.",
@@ -334,7 +334,7 @@ export const SPECIALITIES: SpecialityItem[] = [
         kn: "ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಮೂಲಕ ಬಹು-ವಿಭಾಗೀಯ ಸಂಯೋಜನೆ",
       },
     ],
-    image: "/assets/healing-hands/hh-016-oncosurgery-consultation.jpg",
+    image: "/assets/optimized/hospital/hh-016-oncosurgery-consultation-294w.webp",
     imageAlt: "AI-generated concept image of an oncosurgery consultation",
     whatsappText:
       "Hello Healing Hands Hospital, I would like to enquire about Oncosurgery.",

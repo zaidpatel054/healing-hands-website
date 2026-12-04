@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { ArrowLeft, ChevronDown, Menu, X } from "lucide-react";
-import logoImg from "../../assets/hh-logo.png";
 import { ROUTES } from "../../config/hospital";
+import {
+  OPTIMIZED_LOGO,
+  OPTIMIZED_LOGO_SRCSET,
+} from "../../config/optimizedImages";
 import { useLanguage } from "../../context/useLanguage";
 import { SHARED_COPY, pickText } from "../../data/i18n";
 import { MOBILE_DRAWER_ITEMS, PRIMARY_NAV_ITEMS } from "../../data/navigation";
@@ -67,11 +70,17 @@ export function Header() {
       {/* DESKTOP HEADER */}
       <div className="hidden lg:flex mx-auto max-w-7xl items-center justify-between gap-gutter-lg px-gutter-xl py-3">
         <Link to={ROUTES.home} className="flex items-center gap-3 shrink-0">
-          <img
-            src={logoImg}
-            alt="Healing Hands Multispeciality Hospital Logo"
-            className="h-11 w-auto object-contain"
-          />
+            <img
+              src={OPTIMIZED_LOGO}
+              srcSet={OPTIMIZED_LOGO_SRCSET}
+              sizes="176px"
+              width={400}
+              height={362}
+              alt="Healing Hands Multispeciality Hospital Logo"
+              loading="eager"
+              decoding="async"
+              className="h-11 w-auto object-contain"
+            />
           <div className="flex flex-col">
             <span className="font-headline text-title-md text-brand-navy leading-tight">
               {pickText(SHARED_COPY.brandName, lang)}
@@ -236,11 +245,17 @@ export function Header() {
             </Link>
           ) : (
             <Link to={ROUTES.home} className="flex items-center gap-2.5 min-w-0">
-              <img
-                src={logoImg}
-                alt="Healing Hands Logo"
-                className="h-9 w-auto shrink-0 object-contain"
-              />
+            <img
+              src={OPTIMIZED_LOGO}
+              srcSet={OPTIMIZED_LOGO_SRCSET}
+              sizes="120px"
+              width={400}
+              height={362}
+              alt="Healing Hands Logo"
+              loading="eager"
+              decoding="async"
+              className="h-9 w-auto shrink-0 object-contain"
+            />
               <div className="flex flex-col min-w-0">
                 <span className="font-headline text-title-md text-brand-navy leading-tight truncate">
                   {pickText(SHARED_COPY.brandName, lang)}

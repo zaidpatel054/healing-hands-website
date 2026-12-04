@@ -1,0 +1,788 @@
+[
+  {
+    "source": "../assets-originals/public/assets/healing-hands/doctor-portrait-concept.png",
+    "filename": "doctor-portrait-concept.png",
+    "format": "png",
+    "width": 1024,
+    "height": 1536,
+    "originalBytes": 1908883,
+    "usage": [
+      "HomePage #our-doctor",
+      "/doctor"
+    ],
+    "outputs": [
+      {
+        "path": "assets/optimized/doctors/doctor-portrait-concept-400w.webp",
+        "width": 400,
+        "height": 600,
+        "bytes": 28234,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      },
+      {
+        "path": "assets/optimized/doctors/doctor-portrait-concept-800w.webp",
+        "width": 800,
+        "height": 1200,
+        "bytes": 76424,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      },
+      {
+        "path": "assets/optimized/doctors/doctor-portrait-concept-1024w.webp",
+        "width": 1024,
+        "height": 1536,
+        "bytes": 112414,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      }
+    ]
+  },
+  {
+    "source": "../assets-originals/public/assets/healing-hands/hh-001-hospital-exterior.jpg",
+    "filename": "hh-001-hospital-exterior.jpg",
+    "format": "jpeg",
+    "width": 350,
+    "height": 185,
+    "originalBytes": 32730,
+    "usage": [],
+    "outputs": [
+      {
+        "path": "assets/optimized/hospital/hh-001-hospital-exterior-350w.webp",
+        "width": 350,
+        "height": 185,
+        "bytes": 24462,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      }
+    ]
+  },
+  {
+    "source": "../assets-originals/public/assets/healing-hands/hh-002-reception-front-desk.jpg",
+    "filename": "hh-002-reception-front-desk.jpg",
+    "format": "jpeg",
+    "width": 332,
+    "height": 185,
+    "originalBytes": 22653,
+    "usage": [],
+    "outputs": [
+      {
+        "path": "assets/optimized/hospital/hh-002-reception-front-desk-332w.webp",
+        "width": 332,
+        "height": 185,
+        "bytes": 14058,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      }
+    ]
+  },
+  {
+    "source": "../assets-originals/public/assets/healing-hands/hh-003-laparoscopic-surgery.jpg",
+    "filename": "hh-003-laparoscopic-surgery.jpg",
+    "format": "jpeg",
+    "width": 294,
+    "height": 185,
+    "originalBytes": 25828,
+    "usage": [
+      "/",
+      "/treatments",
+      "/treatments/laparoscopic-surgery"
+    ],
+    "outputs": [
+      {
+        "path": "assets/optimized/surgery/hh-003-laparoscopic-surgery-294w.webp",
+        "width": 294,
+        "height": 185,
+        "bytes": 18356,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      }
+    ]
+  },
+  {
+    "source": "../assets-originals/public/assets/healing-hands/hh-004-minimally-invasive-surgery.jpg",
+    "filename": "hh-004-minimally-invasive-surgery.jpg",
+    "format": "jpeg",
+    "width": 262,
+    "height": 185,
+    "originalBytes": 18350,
+    "usage": [
+      "/",
+      "/treatments/laser-proctology"
+    ],
+    "outputs": [
+      {
+        "path": "assets/optimized/surgery/hh-004-minimally-invasive-surgery-262w.webp",
+        "width": 262,
+        "height": 185,
+        "bytes": 11412,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      }
+    ]
+  },
+  {
+    "source": "../assets-originals/public/assets/healing-hands/hh-005-piles-haemorrhoids-illustration.jpg",
+    "filename": "hh-005-piles-haemorrhoids-illustration.jpg",
+    "format": "jpeg",
+    "width": 264,
+    "height": 185,
+    "originalBytes": 20779,
+    "usage": [],
+    "outputs": [
+      {
+        "path": "assets/optimized/illustrations/hh-005-piles-haemorrhoids-illustration-264w.jpg",
+        "width": 264,
+        "height": 185,
+        "bytes": 20779,
+        "format": "jpg",
+        "preservedOriginalFormat": true
+      }
+    ]
+  },
+  {
+    "source": "../assets-originals/public/assets/healing-hands/hh-006-anal-fissure-illustration.jpg",
+    "filename": "hh-006-anal-fissure-illustration.jpg",
+    "format": "jpeg",
+    "width": 294,
+    "height": 158,
+    "originalBytes": 18952,
+    "usage": [],
+    "outputs": [
+      {
+        "path": "assets/optimized/illustrations/hh-006-anal-fissure-illustration-294w.jpg",
+        "width": 294,
+        "height": 158,
+        "bytes": 18952,
+        "format": "jpg",
+        "preservedOriginalFormat": true
+      }
+    ]
+  },
+  {
+    "source": "../assets-originals/public/assets/healing-hands/hh-007-anal-fistula-illustration.jpg",
+    "filename": "hh-007-anal-fistula-illustration.jpg",
+    "format": "jpeg",
+    "width": 290,
+    "height": 158,
+    "originalBytes": 21378,
+    "usage": [],
+    "outputs": [
+      {
+        "path": "assets/optimized/illustrations/hh-007-anal-fistula-illustration-290w.jpg",
+        "width": 290,
+        "height": 158,
+        "bytes": 21378,
+        "format": "jpg",
+        "preservedOriginalFormat": true
+      }
+    ]
+  },
+  {
+    "source": "../assets-originals/public/assets/healing-hands/hh-008-pilonidal-sinus-illustration.jpg",
+    "filename": "hh-008-pilonidal-sinus-illustration.jpg",
+    "format": "jpeg",
+    "width": 267,
+    "height": 158,
+    "originalBytes": 16876,
+    "usage": [],
+    "outputs": [
+      {
+        "path": "assets/optimized/illustrations/hh-008-pilonidal-sinus-illustration-267w.jpg",
+        "width": 267,
+        "height": 158,
+        "bytes": 16876,
+        "format": "jpg",
+        "preservedOriginalFormat": true
+      }
+    ]
+  },
+  {
+    "source": "../assets-originals/public/assets/healing-hands/hh-009-general-surgery-consultation.jpg",
+    "filename": "hh-009-general-surgery-consultation.jpg",
+    "format": "jpeg",
+    "width": 328,
+    "height": 158,
+    "originalBytes": 18169,
+    "usage": [
+      "/specialities/general-surgery"
+    ],
+    "outputs": [
+      {
+        "path": "assets/optimized/hospital/hh-009-general-surgery-consultation-328w.webp",
+        "width": 328,
+        "height": 158,
+        "bytes": 11376,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      }
+    ]
+  },
+  {
+    "source": "../assets-originals/public/assets/healing-hands/hh-010-gynaecology-consultation.jpg",
+    "filename": "hh-010-gynaecology-consultation.jpg",
+    "format": "jpeg",
+    "width": 319,
+    "height": 158,
+    "originalBytes": 20238,
+    "usage": [
+      "/specialities/gynaecology"
+    ],
+    "outputs": [
+      {
+        "path": "assets/optimized/hospital/hh-010-gynaecology-consultation-319w.webp",
+        "width": 319,
+        "height": 158,
+        "bytes": 12990,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      }
+    ]
+  },
+  {
+    "source": "../assets-originals/public/assets/healing-hands/hh-011-maternity-and-childbirth.jpg",
+    "filename": "hh-011-maternity-and-childbirth.jpg",
+    "format": "jpeg",
+    "width": 300,
+    "height": 145,
+    "originalBytes": 17316,
+    "usage": [],
+    "outputs": [
+      {
+        "path": "assets/optimized/hospital/hh-011-maternity-and-childbirth-300w.webp",
+        "width": 300,
+        "height": 145,
+        "bytes": 11308,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      }
+    ]
+  },
+  {
+    "source": "../assets-originals/public/assets/healing-hands/hh-012-orthopaedics-joint-care.jpg",
+    "filename": "hh-012-orthopaedics-joint-care.jpg",
+    "format": "jpeg",
+    "width": 291,
+    "height": 145,
+    "originalBytes": 18013,
+    "usage": [
+      "/specialities/orthopaedics"
+    ],
+    "outputs": [
+      {
+        "path": "assets/optimized/hospital/hh-012-orthopaedics-joint-care-291w.webp",
+        "width": 291,
+        "height": 145,
+        "bytes": 12136,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      }
+    ]
+  },
+  {
+    "source": "../assets-originals/public/assets/healing-hands/hh-013-joint-pain-treatment.jpg",
+    "filename": "hh-013-joint-pain-treatment.jpg",
+    "format": "jpeg",
+    "width": 260,
+    "height": 145,
+    "originalBytes": 13365,
+    "usage": [],
+    "outputs": [
+      {
+        "path": "assets/optimized/hospital/hh-013-joint-pain-treatment-260w.webp",
+        "width": 260,
+        "height": 145,
+        "bytes": 7360,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      }
+    ]
+  },
+  {
+    "source": "../assets-originals/public/assets/healing-hands/hh-014-general-medicine-consultation.jpg",
+    "filename": "hh-014-general-medicine-consultation.jpg",
+    "format": "jpeg",
+    "width": 327,
+    "height": 145,
+    "originalBytes": 18657,
+    "usage": [
+      "/specialities/general-medicine"
+    ],
+    "outputs": [
+      {
+        "path": "assets/optimized/hospital/hh-014-general-medicine-consultation-327w.webp",
+        "width": 327,
+        "height": 145,
+        "bytes": 12096,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      }
+    ]
+  },
+  {
+    "source": "../assets-originals/public/assets/healing-hands/hh-015-paediatrics-child-care.jpg",
+    "filename": "hh-015-paediatrics-child-care.jpg",
+    "format": "jpeg",
+    "width": 320,
+    "height": 145,
+    "originalBytes": 18225,
+    "usage": [
+      "/specialities/paediatrics"
+    ],
+    "outputs": [
+      {
+        "path": "assets/optimized/hospital/hh-015-paediatrics-child-care-320w.webp",
+        "width": 320,
+        "height": 145,
+        "bytes": 12042,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      }
+    ]
+  },
+  {
+    "source": "../assets-originals/public/assets/healing-hands/hh-016-oncosurgery-consultation.jpg",
+    "filename": "hh-016-oncosurgery-consultation.jpg",
+    "format": "jpeg",
+    "width": 294,
+    "height": 155,
+    "originalBytes": 17614,
+    "usage": [
+      "/specialities/oncosurgery"
+    ],
+    "outputs": [
+      {
+        "path": "assets/optimized/hospital/hh-016-oncosurgery-consultation-294w.webp",
+        "width": 294,
+        "height": 155,
+        "bytes": 10770,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      }
+    ]
+  },
+  {
+    "source": "../assets-originals/public/assets/healing-hands/hh-017-modular-operation-theatre.jpg",
+    "filename": "hh-017-modular-operation-theatre.jpg",
+    "format": "jpeg",
+    "width": 279,
+    "height": 155,
+    "originalBytes": 19652,
+    "usage": [
+      "/facilities"
+    ],
+    "outputs": [
+      {
+        "path": "assets/optimized/facilities/hh-017-modular-operation-theatre-279w.webp",
+        "width": 279,
+        "height": 155,
+        "bytes": 12678,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      }
+    ]
+  },
+  {
+    "source": "../assets-originals/public/assets/healing-hands/hh-018-intensive-care-unit.jpg",
+    "filename": "hh-018-intensive-care-unit.jpg",
+    "format": "jpeg",
+    "width": 298,
+    "height": 155,
+    "originalBytes": 20233,
+    "usage": [
+      "/facilities"
+    ],
+    "outputs": [
+      {
+        "path": "assets/optimized/facilities/hh-018-intensive-care-unit-298w.webp",
+        "width": 298,
+        "height": 155,
+        "bytes": 12694,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      }
+    ]
+  },
+  {
+    "source": "../assets-originals/public/assets/healing-hands/hh-019-emergency-care.jpg",
+    "filename": "hh-019-emergency-care.jpg",
+    "format": "jpeg",
+    "width": 306,
+    "height": 155,
+    "originalBytes": 22625,
+    "usage": [
+      "/facilities"
+    ],
+    "outputs": [
+      {
+        "path": "assets/optimized/facilities/hh-019-emergency-care-306w.webp",
+        "width": 306,
+        "height": 155,
+        "bytes": 14160,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      }
+    ]
+  },
+  {
+    "source": "../assets-originals/public/assets/healing-hands/hh-020-labour-ward.jpg",
+    "filename": "hh-020-labour-ward.jpg",
+    "format": "jpeg",
+    "width": 320,
+    "height": 155,
+    "originalBytes": 19093,
+    "usage": [
+      "/facilities"
+    ],
+    "outputs": [
+      {
+        "path": "assets/optimized/facilities/hh-020-labour-ward-320w.webp",
+        "width": 320,
+        "height": 155,
+        "bytes": 11582,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      }
+    ]
+  },
+  {
+    "source": "../assets-originals/public/assets/healing-hands/hh-021-inpatient-patient-room.jpg",
+    "filename": "hh-021-inpatient-patient-room.jpg",
+    "format": "jpeg",
+    "width": 263,
+    "height": 153,
+    "originalBytes": 16441,
+    "usage": [
+      "/facilities"
+    ],
+    "outputs": [
+      {
+        "path": "assets/optimized/facilities/hh-021-inpatient-patient-room-263w.webp",
+        "width": 263,
+        "height": 153,
+        "bytes": 9920,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      }
+    ]
+  },
+  {
+    "source": "../assets-originals/public/assets/healing-hands/hh-022-ultrasound-imaging.jpg",
+    "filename": "hh-022-ultrasound-imaging.jpg",
+    "format": "jpeg",
+    "width": 276,
+    "height": 153,
+    "originalBytes": 17892,
+    "usage": [],
+    "outputs": [
+      {
+        "path": "assets/optimized/facilities/hh-022-ultrasound-imaging-276w.webp",
+        "width": 276,
+        "height": 153,
+        "bytes": 10678,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      }
+    ]
+  },
+  {
+    "source": "../assets-originals/public/assets/healing-hands/hh-023-ct-scan-facility.jpg",
+    "filename": "hh-023-ct-scan-facility.jpg",
+    "format": "jpeg",
+    "width": 218,
+    "height": 153,
+    "originalBytes": 14077,
+    "usage": [],
+    "outputs": [
+      {
+        "path": "assets/optimized/facilities/hh-023-ct-scan-facility-218w.webp",
+        "width": 218,
+        "height": 153,
+        "bytes": 8440,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      }
+    ]
+  },
+  {
+    "source": "../assets-originals/public/assets/healing-hands/hh-024-laboratory-diagnostics.jpg",
+    "filename": "hh-024-laboratory-diagnostics.jpg",
+    "format": "jpeg",
+    "width": 248,
+    "height": 153,
+    "originalBytes": 16734,
+    "usage": [
+      "/facilities"
+    ],
+    "outputs": [
+      {
+        "path": "assets/optimized/facilities/hh-024-laboratory-diagnostics-248w.webp",
+        "width": 248,
+        "height": 153,
+        "bytes": 10358,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      }
+    ]
+  },
+  {
+    "source": "../assets-originals/public/assets/healing-hands/hh-025-hospital-pharmacy.jpg",
+    "filename": "hh-025-hospital-pharmacy.jpg",
+    "format": "jpeg",
+    "width": 257,
+    "height": 153,
+    "originalBytes": 19926,
+    "usage": [],
+    "outputs": [
+      {
+        "path": "assets/optimized/facilities/hh-025-hospital-pharmacy-257w.webp",
+        "width": 257,
+        "height": 153,
+        "bytes": 13458,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      }
+    ]
+  },
+  {
+    "source": "../assets-originals/public/assets/healing-hands/hh-026-healing-hands-brand-logo.jpg",
+    "filename": "hh-026-healing-hands-brand-logo.jpg",
+    "format": "jpeg",
+    "width": 227,
+    "height": 153,
+    "originalBytes": 12619,
+    "usage": [],
+    "outputs": [
+      {
+        "path": "assets/optimized/icons/hh-026-healing-hands-brand-logo-227w.webp",
+        "width": 227,
+        "height": 153,
+        "bytes": 7504,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      }
+    ]
+  },
+  {
+    "source": "../assets-originals/public/assets/stitch/hospital/hospital-care-local.png",
+    "filename": "hospital-care-local.png",
+    "format": "png",
+    "width": 1081,
+    "height": 912,
+    "originalBytes": 1537310,
+    "usage": [
+      "HomePage hero",
+      "AboutUsPage hero"
+    ],
+    "outputs": [
+      {
+        "path": "assets/optimized/hospital/hospital-care-local-400w.webp",
+        "width": 400,
+        "height": 337,
+        "bytes": 38854,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      },
+      {
+        "path": "assets/optimized/hospital/hospital-care-local-800w.webp",
+        "width": 800,
+        "height": 675,
+        "bytes": 119666,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      },
+      {
+        "path": "assets/optimized/hospital/hospital-care-local-1081w.webp",
+        "width": 1081,
+        "height": 912,
+        "bytes": 187858,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      }
+    ]
+  },
+  {
+    "source": "../assets-originals/public/assets/stitch/icons/healing-hands-logo.png",
+    "filename": "healing-hands-logo.png",
+    "format": "png",
+    "width": 1355,
+    "height": 1225,
+    "originalBytes": 155009,
+    "usage": [],
+    "outputs": [
+      {
+        "path": "assets/optimized/icons/healing-hands-logo-400w.webp",
+        "width": 400,
+        "height": 362,
+        "bytes": 14062,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      },
+      {
+        "path": "assets/optimized/icons/healing-hands-logo-800w.webp",
+        "width": 800,
+        "height": 723,
+        "bytes": 28652,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      },
+      {
+        "path": "assets/optimized/icons/healing-hands-logo-1200w.webp",
+        "width": 1200,
+        "height": 1085,
+        "bytes": 42078,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      },
+      {
+        "path": "assets/optimized/icons/healing-hands-logo-1355w.webp",
+        "width": 1355,
+        "height": 1225,
+        "bytes": 47236,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      }
+    ]
+  },
+  {
+    "source": "../assets-originals/public/favicon.png",
+    "filename": "favicon.png",
+    "format": "png",
+    "width": 1355,
+    "height": 1225,
+    "originalBytes": 155009,
+    "usage": [
+      "index.html favicon"
+    ],
+    "outputs": [
+      {
+        "path": "assets/optimized/icons/favicon-400w.png",
+        "width": 400,
+        "height": 362,
+        "bytes": 19695,
+        "format": "png",
+        "preservedOriginalFormat": true
+      },
+      {
+        "path": "assets/optimized/icons/favicon-800w.png",
+        "width": 800,
+        "height": 723,
+        "bytes": 41993,
+        "format": "png",
+        "preservedOriginalFormat": true
+      },
+      {
+        "path": "assets/optimized/icons/favicon-1200w.png",
+        "width": 1200,
+        "height": 1085,
+        "bytes": 65207,
+        "format": "png",
+        "preservedOriginalFormat": true
+      },
+      {
+        "path": "assets/optimized/icons/favicon-1355w.png",
+        "width": 1355,
+        "height": 1225,
+        "bytes": 52988,
+        "format": "png",
+        "preservedOriginalFormat": true
+      }
+    ]
+  },
+  {
+    "source": "../assets-originals/public/vite.svg",
+    "filename": "vite.svg",
+    "format": "svg",
+    "originalBytes": 1497,
+    "usage": [],
+    "outputs": [
+      {
+        "path": "assets/optimized/icons/vite.svg",
+        "bytes": 1246,
+        "format": "svg"
+      }
+    ]
+  },
+  {
+    "source": "../assets-originals/src/assets/hh-hospital-image.png",
+    "filename": "hh-hospital-image.png",
+    "format": "png",
+    "width": 1081,
+    "height": 912,
+    "originalBytes": 1537310,
+    "usage": [
+      "ImageWithFallback fallback"
+    ],
+    "outputs": [
+      {
+        "path": "assets/optimized/hospital/hh-hospital-image-400w.webp",
+        "width": 400,
+        "height": 337,
+        "bytes": 38854,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      },
+      {
+        "path": "assets/optimized/hospital/hh-hospital-image-800w.webp",
+        "width": 800,
+        "height": 675,
+        "bytes": 119666,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      },
+      {
+        "path": "assets/optimized/hospital/hh-hospital-image-1081w.webp",
+        "width": 1081,
+        "height": 912,
+        "bytes": 187858,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      }
+    ]
+  },
+  {
+    "source": "../assets-originals/src/assets/hh-logo.png",
+    "filename": "hh-logo.png",
+    "format": "png",
+    "width": 1355,
+    "height": 1225,
+    "originalBytes": 155009,
+    "usage": [
+      "Header",
+      "Footer"
+    ],
+    "outputs": [
+      {
+        "path": "assets/optimized/icons/hh-logo-400w.png",
+        "width": 400,
+        "height": 362,
+        "bytes": 19695,
+        "format": "png",
+        "preservedOriginalFormat": true
+      },
+      {
+        "path": "assets/optimized/icons/hh-logo-800w.png",
+        "width": 800,
+        "height": 723,
+        "bytes": 41993,
+        "format": "png",
+        "preservedOriginalFormat": true
+      },
+      {
+        "path": "assets/optimized/icons/hh-logo-1200w.png",
+        "width": 1200,
+        "height": 1085,
+        "bytes": 65207,
+        "format": "png",
+        "preservedOriginalFormat": true
+      },
+      {
+        "path": "assets/optimized/icons/hh-logo-1355w.png",
+        "width": 1355,
+        "height": 1225,
+        "bytes": 52988,
+        "format": "png",
+        "preservedOriginalFormat": true
+      }
+    ]
+  }
+]

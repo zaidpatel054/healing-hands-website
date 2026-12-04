@@ -1,0 +1,39 @@
+{
+  "used": {
+    "doctor-portrait-concept.png": ["/", "/doctor"],
+    "hh-003-laparoscopic-surgery.jpg": ["/", "/treatments", "/treatments/laparoscopic-surgery"],
+    "hh-004-minimally-invasive-surgery.jpg": ["/", "/treatments/laser-proctology"],
+    "hh-009-general-surgery-consultation.jpg": ["/specialities/general-surgery"],
+    "hh-010-gynaecology-consultation.jpg": ["/specialities/gynaecology"],
+    "hh-012-orthopaedics-joint-care.jpg": ["/specialities/orthopaedics"],
+    "hh-014-general-medicine-consultation.jpg": ["/specialities/general-medicine"],
+    "hh-015-paediatrics-child-care.jpg": ["/specialities/paediatrics"],
+    "hh-016-oncosurgery-consultation.jpg": ["/specialities/oncosurgery"],
+    "hh-017-modular-operation-theatre.jpg": ["/facilities"],
+    "hh-018-intensive-care-unit.jpg": ["/facilities"],
+    "hh-019-emergency-care.jpg": ["/facilities"],
+    "hh-020-labour-ward.jpg": ["/facilities"],
+    "hh-021-inpatient-patient-room.jpg": ["/facilities"],
+    "hh-024-laboratory-diagnostics.jpg": ["/facilities"]
+  },
+  "intentionallyNotUsed": {
+    "hh-001-hospital-exterior.jpg": "Too small for the existing hero slot and explicitly marked concept art.",
+    "hh-002-reception-front-desk.jpg": "No matching existing image slot.",
+    "hh-005-piles-haemorrhoids-illustration.jpg": "Anatomy illustration not inserted into the existing layout.",
+    "hh-006-anal-fissure-illustration.jpg": "Anatomy illustration not inserted into the existing layout.",
+    "hh-007-anal-fistula-illustration.jpg": "Anatomy illustration not inserted into the existing layout.",
+    "hh-008-pilonidal-sinus-illustration.jpg": "Anatomy illustration not inserted into the existing layout.",
+    "hh-011-maternity-and-childbirth.jpg": "No separate maternity image slot in the existing layout.",
+    "hh-013-joint-pain-treatment.jpg": "No separate treatment image slot in the existing layout.",
+    "hh-022-ultrasound-imaging.jpg": "No separate imaging image slot in the existing layout.",
+    "hh-023-ct-scan-facility.jpg": "No separate CT image slot in the existing layout.",
+    "hh-025-hospital-pharmacy.jpg": "No pharmacy section in the existing layout.",
+    "hh-026-healing-hands-brand-logo.jpg": "Generated logo concept; existing approved logo remains in use."
+  },
+  "genuinePhotographsRequired": [
+    "Hospital exterior and reception",
+    "Verified photograph of Dr. Mohammed Saquib Patel and staff photographs",
+    "Actual operating theatre, ICU, wards, diagnostics, pharmacy, and maternity facilities",
+    "Approved hospital brand logo"
+  ]
+}
