@@ -1,6 +1,6 @@
 import { Suspense, lazy } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
-import { Layout } from "./components/layout/Layout";
+import { Layout } from "./components/Layout/Layout";
 import { ROUTES } from "./config/hospital";
 import { LanguageProvider } from "./context/LanguageContext";
 import { HomePage } from "./pages/HomePage";
