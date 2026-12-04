@@ -1,0 +1,73 @@
+[
+  {
+    "localFilename": "hospital/hospital-care-local.png",
+    "screen": "Healing Hands - Homepage (Desktop/Mobile)",
+    "component": "Homepage hero image",
+    "originalReference": "../../images/hero_hospital_care.jpg",
+    "status": "blocked-protected",
+    "note": "Exact Stitch original requires the project ZIP or authenticated asset download."
+  },
+  {
+    "localFilename": "hospital/hospital-care-local.png",
+    "screen": "Advanced Surgical Care; Laparoscopic Surgery; Homepage",
+    "component": "Laparoscopic surgery cards and hero",
+    "originalReference": "../../images/surgical_laparoscopic.jpg",
+    "status": "blocked-protected",
+    "note": "Exact Stitch original requires the project ZIP or authenticated asset download."
+  },
+  {
+    "localFilename": "hospital/hospital-care-local.png",
+    "screen": "Advanced Surgical Care; Laser Surgery & Proctology; Homepage",
+    "component": "Laser surgery and proctology cards and hero",
+    "originalReference": "../../images/surgical_laser_suite.jpg",
+    "status": "blocked-protected",
+    "note": "Exact Stitch original requires the project ZIP or authenticated asset download."
+  },
+  {
+    "localFilename": "hospital/hospital-care-local.png",
+    "screen": "Speciality - General Surgery",
+    "component": "Speciality hero",
+    "originalReference": "../../images/surgical_consultation.jpg",
+    "status": "blocked-protected",
+    "note": "Exact Stitch original requires the project ZIP or authenticated asset download."
+  },
+  {
+    "localFilename": "hospital/hospital-care-local.png",
+    "screen": "Facilities; Homepage",
+    "component": "ICU facility card",
+    "originalReference": "../../images/facility_icu.jpg",
+    "status": "blocked-protected",
+    "note": "Exact Stitch original requires the project ZIP or authenticated asset download."
+  },
+  {
+    "localFilename": "hospital/hospital-care-local.png",
+    "screen": "Facilities; Homepage",
+    "component": "Modular operation theatre card",
+    "originalReference": "../../images/facility_modular_ot.jpg",
+    "status": "blocked-protected",
+    "note": "Exact Stitch original requires the project ZIP or authenticated asset download."
+  },
+  {
+    "localFilename": "hospital/hospital-care-local.png",
+    "screen": "Facilities; Gynaecology",
+    "component": "Labour ward card and hero",
+    "originalReference": "../../images/facility_labour_ward.jpg",
+    "status": "blocked-protected",
+    "note": "Exact Stitch original requires the project ZIP or authenticated asset download."
+  },
+  {
+    "localFilename": "hospital/hospital-care-local.png",
+    "screen": "Homepage; About Us; Facilities fallback cards",
+    "component": "Hospital care image",
+    "originalReference": "../../images/hero_hospital_care.jpg",
+    "status": "local-existing-fallback",
+    "note": "Google rate-limited the remaining direct downloads; no HTML response was retained as an image."
+  },
+  {
+    "localFilename": "icons/healing-hands-logo.png",
+    "screen": "All screens",
+    "component": "Header and footer logo",
+    "originalReference": "../../uploads/hh-logo-39084a.png",
+    "status": "local-existing"
+  }
+]

@@ -1,0 +1,347 @@
+import { STITCH_IMAGES } from "../config/hospital";
+import type { BilingualText } from "./i18n";
+
+export type SpecialityIconName =
+  | "surgical"
+  | "gynaecology"
+  | "orthopaedics"
+  | "medicine"
+  | "paediatrics"
+  | "oncosurgery";
+
+export interface SpecialityItem {
+  slug: string;
+  route: string;
+  title: BilingualText;
+  badge: BilingualText;
+  isCore: boolean;
+  eyebrow: BilingualText;
+  shortDesc: BilingualText;
+  mobileHomeDesc: BilingualText;
+  detailDesc: BilingualText;
+  conditionsHeading: BilingualText;
+  conditions: BilingualText[];
+  image: string;
+  imageAlt: string;
+  whatsappText: string;
+  icon: SpecialityIconName;
+}
+
+export const SPECIALITIES: SpecialityItem[] = [
+  {
+    slug: "general-surgery",
+    route: "/specialities/general-surgery",
+    title: {
+      en: "General Surgery",
+      kn: "ಸಾಮಾನ್ಯ ಶಸ್ತ್ರಚಿಕಿತ್ಸೆ",
+    },
+    badge: {
+      en: "Core Department",
+      kn: "ಪ್ರಮುಖ ವಿಭಾಗ",
+    },
+    isCore: true,
+    eyebrow: {
+      en: "CORE SURGICAL DEPARTMENT",
+      kn: "ಪ್ರಮುಖ ಶಸ್ತ್ರಚಿಕಿತ್ಸಾ ವಿಭಾಗ",
+    },
+    shortDesc: {
+      en: "Comprehensive surgical evaluation, laparoscopic procedures, and laser proctology led by Dr. Mohammed Saquib Patel.",
+      kn: "ಡಾ. ಮೊಹಮ್ಮದ್ ಸಾಕಿಬ್ ಪಟೇಲ್ ಅವರ ನೇತೃತ್ವದಲ್ಲಿ ಸಮಗ್ರ ಶಸ್ತ್ರಚಿಕಿತ್ಸಾ ಮೌಲ್ಯಮಾಪನ, ಲ್ಯಾಪರೊಸ್ಕೋಪಿಕ್ ಮತ್ತು ಲೇಸರ್ ಪ್ರಾಕ್ಟಾಲಜಿ ಚಿಕಿತ್ಸೆಗಳು.",
+    },
+    mobileHomeDesc: {
+      en: "Core surgical & laparoscopic care",
+      kn: "ಪ್ರಮುಖ ಶಸ್ತ್ರಚಿಕಿತ್ಸೆ ಮತ್ತು ಲ್ಯಾಪರೊಸ್ಕೋಪಿಕ್ ಆರೈಕೆ",
+    },
+    detailDesc: {
+      en: "Surgical evaluation, laparoscopic procedures, and laser proctology care led by Dr. Mohammed Saquib Patel.",
+      kn: "ಡಾ. ಮೊಹಮ್ಮದ್ ಸಾಕಿಬ್ ಪಟೇಲ್ ಅವರ ನೇತೃತ್ವದಲ್ಲಿ ಲ್ಯಾಪರೊಸ್ಕೋಪಿಕ್ ಮತ್ತು ಲೇಸರ್ ಚಿಕಿತ್ಸೆಗಳು.",
+    },
+    conditionsHeading: {
+      en: "Conditions Addressed",
+      kn: "ಚಿಕಿತ್ಸೆ ನೀಡುವ ಸಮಸ್ಯೆಗಳು",
+    },
+    conditions: [
+      {
+        en: "Gallbladder stones & appendicitis",
+        kn: "ಪಿತ್ತಕೋಶದ ಕಲ್ಲುಗಳು ಮತ್ತು ಅಪೆಂಡಿಸೈಟಿಸ್",
+      },
+      {
+        en: "Inguinal, umbilical & incisional hernias",
+        kn: "ತೊಡೆಸಂದು, ಹೊಕ್ಕುಳ ಮತ್ತು ಶಸ್ತ್ರಚಿಕಿತ್ಸಾ ನಂತರದ ಹರ್ನಿಯಾ",
+      },
+      {
+        en: "Piles, anal fissure, fistula & pilonidal sinus",
+        kn: "ಮೂಲವ್ಯಾಧಿ, ಫಿಶರ್, ಫಿಸ್ಟುಲಾ ಮತ್ತು ಪೈಲೋನಿಡಲ್ ಸೈನಸ್",
+      },
+    ],
+    image: STITCH_IMAGES.surgicalConsultation,
+    imageAlt: "AI-generated concept image of a general surgery consultation",
+    whatsappText:
+      "Hello Healing Hands Hospital, I would like to enquire about General Surgery.",
+    icon: "surgical",
+  },
+  {
+    slug: "gynaecology",
+    route: "/specialities/gynaecology",
+    title: {
+      en: "Gynaecology",
+      kn: "ಸ್ತ್ರೀರೋಗ ವಿಭಾಗ",
+    },
+    badge: {
+      en: "By Appointment",
+      kn: "ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಮೂಲಕ",
+    },
+    isCore: false,
+    eyebrow: {
+      en: "VISITING SPECIALIST DEPARTMENT",
+      kn: "ಭೇಟಿ ನೀಡುವ ತಜ್ಞರ ವಿಭಾಗ",
+    },
+    shortDesc: {
+      en: "Women's health consultations, antenatal guidance, and gynaecological care coordinated with visiting specialists.",
+      kn: "ಭೇಟಿ ನೀಡುವ ತಜ್ಞರೊಂದಿಗೆ ಸಂಯೋಜಿಸಲಾದ ಮಹಿಳೆಯರ ಆರೋಗ್ಯ ಸಮಾಲೋಚನೆ, ಪ್ರಸವಪೂರ್ವ ಮಾರ್ಗದರ್ಶನ ಮತ್ತು ಸ್ತ್ರೀರೋಗ ಆರೈಕೆ.",
+    },
+    mobileHomeDesc: {
+      en: "Visiting specialist by appointment",
+      kn: "ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಮೂಲಕ ತಜ್ಞರ ಭೇಟಿ",
+    },
+    detailDesc: {
+      en: "Women's health evaluations, antenatal care, and minimally invasive gynaecological procedures coordinated by appointment.",
+      kn: "ಮಹಿಳೆಯರ ಆರೋಗ್ಯ ತಪಾಸಣೆ, ಪ್ರಸವಪೂರ್ವ ಆರೈಕೆ ಮತ್ತು ಸ್ತ್ರೀರೋಗ ಶಸ್ತ್ರಚಿಕಿತ್ಸೆಗಳು.",
+    },
+    conditionsHeading: {
+      en: "Conditions & Procedures",
+      kn: "ಸಮಸ್ಯೆಗಳು ಮತ್ತು ಚಿಕಿತ್ಸೆಗಳು",
+    },
+    conditions: [
+      {
+        en: "Antenatal care & maternity support",
+        kn: "ಪ್ರಸವಪೂರ್ವ ಆರೈಕೆ ಮತ್ತು ಹೆರಿಗೆ ಬೆಂಬಲ",
+      },
+      {
+        en: "Menstrual, PCOS & pelvic health evaluations",
+        kn: "ಋತುಚಕ್ರ, ಪಿಸಿಒಎಸ್ ಮತ್ತು ಶ್ರೋಣಿಯ ಆರೋಗ್ಯ ತಪಾಸಣೆ",
+      },
+      {
+        en: "Laparoscopic hysterectomy & tubectomy",
+        kn: "ಲ್ಯಾಪರೊಸ್ಕೋಪಿಕ್ ಹಿಸ್ಟರೆಕ್ಟಮಿ ಮತ್ತು ಟ್ಯೂಬೆಕ್ಟಮಿ",
+      },
+    ],
+    image: "/assets/healing-hands/hh-010-gynaecology-consultation.jpg",
+    imageAlt: "AI-generated concept image of a gynaecology consultation",
+    whatsappText:
+      "Hello Healing Hands Hospital, I would like to enquire about Gynaecology.",
+    icon: "gynaecology",
+  },
+  {
+    slug: "orthopaedics",
+    route: "/specialities/orthopaedics",
+    title: {
+      en: "Orthopaedics",
+      kn: "ಮೂಳೆ ಮತ್ತು ಕೀಲು ವಿಭಾಗ",
+    },
+    badge: {
+      en: "By Appointment",
+      kn: "ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಮೂಲಕ",
+    },
+    isCore: false,
+    eyebrow: {
+      en: "VISITING SPECIALIST DEPARTMENT",
+      kn: "ಭೇಟಿ ನೀಡುವ ತಜ್ಞರ ವಿಭಾಗ",
+    },
+    shortDesc: {
+      en: "Bone, joint, fracture, and musculoskeletal consultations arranged through our visiting orthopaedic specialists.",
+      kn: "ನಮ್ಮ ಭೇಟಿ ನೀಡುವ ಮೂಳೆ ತಜ್ಞರ ಮೂಲಕ ಮೂಳೆ, ಕೀಲು, ಮುರಿತ ಮತ್ತು ಸ್ನಾಯು ಸಮಾಲೋಚನೆಗಳು.",
+    },
+    mobileHomeDesc: {
+      en: "Visiting specialist by appointment",
+      kn: "ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಮೂಲಕ ತಜ್ಞರ ಭೇಟಿ",
+    },
+    detailDesc: {
+      en: "Bone, joint, fracture fixation, and musculoskeletal care arranged with visiting orthopaedic specialists.",
+      kn: "ಮೂಳೆ ಮುರಿತ, ಕೀಲು ನೋವು ಮತ್ತು ಆಘಾತ ಆರೈಕೆ ಸಮಾಲೋಚನೆ.",
+    },
+    conditionsHeading: {
+      en: "Conditions & Procedures",
+      kn: "ಸಮಸ್ಯೆಗಳು ಮತ್ತು ಚಿಕಿತ್ಸೆಗಳು",
+    },
+    conditions: [
+      {
+        en: "Fracture fixation & orthopaedic trauma",
+        kn: "ಮೂಳೆ ಮುರಿತ ಜೋಡಣೆ ಮತ್ತು ಆಘಾತ ಆರೈಕೆ",
+      },
+      {
+        en: "Joint pain, arthritis & mobility evaluation",
+        kn: "ಕೀಲು ನೋವು, ಸಂಧಿವಾತ ಮತ್ತು ಚಲನಶೀಲತೆ ತಪಾಸಣೆ",
+      },
+      {
+        en: "Back, neck & sports injury management",
+        kn: "ಬೆನ್ನು, ಕುತ್ತಿಗೆ ಮತ್ತು ಕ್ರೀಡಾ ಗಾಯಗಳ ನಿರ್ವಹಣೆ",
+      },
+    ],
+    image: "/assets/healing-hands/hh-012-orthopaedics-joint-care.jpg",
+    imageAlt: "AI-generated concept image of orthopaedics and joint care",
+    whatsappText:
+      "Hello Healing Hands Hospital, I would like to enquire about Orthopaedics.",
+    icon: "orthopaedics",
+  },
+  {
+    slug: "general-medicine",
+    route: "/specialities/general-medicine",
+    title: {
+      en: "General Medicine",
+      kn: "ಸಾಮಾನ್ಯ ವೈದ್ಯಕೀಯ ವಿಭಾಗ",
+    },
+    badge: {
+      en: "By Appointment",
+      kn: "ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಮೂಲಕ",
+    },
+    isCore: false,
+    eyebrow: {
+      en: "VISITING SPECIALIST DEPARTMENT",
+      kn: "ಭೇಟಿ ನೀಡುವ ತಜ್ಞರ ವಿಭಾಗ",
+    },
+    shortDesc: {
+      en: "Adult medical consultations for acute fevers, chronic conditions, and pre-operative physician evaluations.",
+      kn: "ತೀವ್ರ ಜ್ವರ, ದೀರ್ಘಕಾಲದ ಕಾಯಿಲೆಗಳು ಮತ್ತು ಶಸ್ತ್ರಚಿಕಿತ್ಸಾ ಪೂರ್ವ ವೈದ್ಯಕೀಯ ತಪಾಸಣೆಗಳಿಗಾಗಿ ಸಮಾಲೋಚನೆ.",
+    },
+    mobileHomeDesc: {
+      en: "Visiting specialist by appointment",
+      kn: "ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಮೂಲಕ ತಜ್ಞರ ಭೇಟಿ",
+    },
+    detailDesc: {
+      en: "Adult physician consultations for acute illnesses, chronic medical conditions, and pre-operative fitness evaluations.",
+      kn: "ಜ್ವರ, ಮಧುಮೇಹ, ರಕ್ತದೊತ್ತಡ ಮತ್ತು ಶಸ್ತ್ರಚಿಕಿತ್ಸಾ ಪೂರ್ವ ವೈದ್ಯಕೀಯ ತಪಾಸಣೆಗಳು.",
+    },
+    conditionsHeading: {
+      en: "Conditions & Services",
+      kn: "ಸಮಸ್ಯೆಗಳು ಮತ್ತು ಸೇವೆಗಳು",
+    },
+    conditions: [
+      {
+        en: "Fever, infections & acute respiratory care",
+        kn: "ಜ್ವರ, ಸೋಂಕುಗಳು ಮತ್ತು ಶ್ವಾಸಕೋಶದ ಆರೈಕೆ",
+      },
+      {
+        en: "Diabetes, hypertension & thyroid management",
+        kn: "ಮಧುಮೇಹ, ಅಧಿಕ ರಕ್ತದೊತ್ತಡ ಮತ್ತು ಥೈರಾಯ್ಡ್ ನಿರ್ವಹಣೆ",
+      },
+      {
+        en: "Pre-operative medical clearance",
+        kn: "ಶಸ್ತ್ರಚಿಕಿತ್ಸಾ ಪೂರ್ವ ವೈದ್ಯಕೀಯ ತಪಾಸಣೆ",
+      },
+    ],
+    image: "/assets/healing-hands/hh-014-general-medicine-consultation.jpg",
+    imageAlt: "AI-generated concept image of a general medicine consultation",
+    whatsappText:
+      "Hello Healing Hands Hospital, I would like to enquire about General Medicine.",
+    icon: "medicine",
+  },
+  {
+    slug: "paediatrics",
+    route: "/specialities/paediatrics",
+    title: {
+      en: "Paediatrics",
+      kn: "ಮಕ್ಕಳ ವಿಭಾಗ",
+    },
+    badge: {
+      en: "By Appointment",
+      kn: "ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಮೂಲಕ",
+    },
+    isCore: false,
+    eyebrow: {
+      en: "VISITING SPECIALIST DEPARTMENT",
+      kn: "ಭೇಟಿ ನೀಡುವ ತಜ್ಞರ ವಿಭಾಗ",
+    },
+    shortDesc: {
+      en: "Child health check-ups, developmental guidance, and paediatric care coordinated with visiting specialists.",
+      kn: "ಭೇಟಿ ನೀಡುವ ತಜ್ಞರೊಂದಿಗೆ ಸಂಯೋಜಿಸಲಾದ ಮಕ್ಕಳ ಆರೋಗ್ಯ ತಪಾಸಣೆ ಮತ್ತು ಬೆಳವಣಿಗೆಯ ಮಾರ್ಗದರ್ಶನ.",
+    },
+    mobileHomeDesc: {
+      en: "Visiting specialist by appointment",
+      kn: "ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಮೂಲಕ ತಜ್ಞರ ಭೇಟಿ",
+    },
+    detailDesc: {
+      en: "Infant and child health consultations, developmental guidance, and paediatric care coordinated with visiting specialists.",
+      kn: "ಶಿಶು ಮತ್ತು ಮಕ್ಕಳ ಆರೋಗ್ಯ ತಪಾಸಣೆ ಮತ್ತು ಬೆಳವಣಿಗೆಯ ಮಾರ್ಗದರ್ಶನ.",
+    },
+    conditionsHeading: {
+      en: "Conditions & Services",
+      kn: "ಸಮಸ್ಯೆಗಳು ಮತ್ತು ಸೇವೆಗಳು",
+    },
+    conditions: [
+      {
+        en: "Childhood fevers, cough & common infections",
+        kn: "ಮಕ್ಕಳ ಜ್ವರ, ಕೆಮ್ಮು ಮತ್ತು ಸಾಮಾನ್ಯ ಸೋಂಕುಗಳು",
+      },
+      {
+        en: "Growth, nutrition & developmental monitoring",
+        kn: "ಬೆಳವಣಿಗೆ, ಪೋಷಣೆ ಮತ್ತು ವಿಕಾಸದ ಮೇಲ್ವಿಚಾರಣೆ",
+      },
+      {
+        en: "Paediatric consultations by scheduled appointment",
+        kn: "ನಿಗದಿತ ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಮೂಲಕ ಮಕ್ಕಳ ತಜ್ಞರ ಸಮಾಲೋಚನೆ",
+      },
+    ],
+    image: "/assets/healing-hands/hh-015-paediatrics-child-care.jpg",
+    imageAlt: "AI-generated concept image of paediatric care",
+    whatsappText:
+      "Hello Healing Hands Hospital, I would like to enquire about Paediatrics.",
+    icon: "paediatrics",
+  },
+  {
+    slug: "oncosurgery",
+    route: "/specialities/oncosurgery",
+    title: {
+      en: "Oncosurgery",
+      kn: "ಆಂಕೊಸರ್ಜರಿ ವಿಭಾಗ",
+    },
+    badge: {
+      en: "By Appointment",
+      kn: "ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಮೂಲಕ",
+    },
+    isCore: false,
+    eyebrow: {
+      en: "VISITING SPECIALIST DEPARTMENT",
+      kn: "ಭೇಟಿ ನೀಡುವ ತಜ್ಞರ ವಿಭಾಗ",
+    },
+    shortDesc: {
+      en: "Specialist surgical oncology consultations and treatment planning arranged on scheduled visit days.",
+      kn: "ನಿಗದಿತ ಭೇಟಿ ದಿನಗಳಲ್ಲಿ ತಜ್ಞ ಶಸ್ತ್ರಚಿಕಿತ್ಸಾ ಆಂಕೊಲಾಜಿ ಸಮಾಲೋಚನೆ ಮತ್ತು ಚಿಕಿತ್ಸಾ ಯೋಜನೆ.",
+    },
+    mobileHomeDesc: {
+      en: "Visiting specialist by appointment",
+      kn: "ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಮೂಲಕ ತಜ್ಞರ ಭೇಟಿ",
+    },
+    detailDesc: {
+      en: "Surgical oncology evaluations and treatment planning coordinated with visiting specialists on scheduled days.",
+      kn: "ಶಸ್ತ್ರಚಿಕಿತ್ಸಾ ಆಂಕೊಲಾಜಿ ಮೌಲ್ಯಮಾಪನ ಮತ್ತು ಚಿಕಿತ್ಸಾ ಯೋಜನೆ.",
+    },
+    conditionsHeading: {
+      en: "Conditions & Services",
+      kn: "ಸಮಸ್ಯೆಗಳು ಮತ್ತು ಸೇವೆಗಳು",
+    },
+    conditions: [
+      {
+        en: "Surgical oncology evaluation & biopsy review",
+        kn: "ಶಸ್ತ್ರಚಿಕಿತ್ಸಾ ಆಂಕೊಲಾಜಿ ಮೌಲ್ಯಮಾಪನ ಮತ್ತು ಬಯಾಪ್ಸಿ ಪರಿಶೀಲನೆ",
+      },
+      {
+        en: "Tumour surgery planning & post-operative care",
+        kn: "ಗಡ್ಡೆ ಶಸ್ತ್ರಚಿಕಿತ್ಸೆ ಯೋಜನೆ ಮತ್ತು ಶಸ್ತ್ರಚಿಕಿತ್ಸಾ ನಂತರದ ಆರೈಕೆ",
+      },
+      {
+        en: "Multidisciplinary coordination by appointment",
+        kn: "ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಮೂಲಕ ಬಹು-ವಿಭಾಗೀಯ ಸಂಯೋಜನೆ",
+      },
+    ],
+    image: "/assets/healing-hands/hh-016-oncosurgery-consultation.jpg",
+    imageAlt: "AI-generated concept image of an oncosurgery consultation",
+    whatsappText:
+      "Hello Healing Hands Hospital, I would like to enquire about Oncosurgery.",
+    icon: "oncosurgery",
+  },
+];
+
+export function getSpecialityBySlug(slug: string): SpecialityItem | undefined {
+  return SPECIALITIES.find((item) => item.slug === slug);
+}

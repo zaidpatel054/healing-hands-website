@@ -1,12 +1,39 @@
-import Header from "../Header/Header.tsx";
-import Footer from "../Footer/Footer.tsx";
+import { useEffect, type ReactNode } from "react";
+import { useLocation } from "react-router-dom";
+import { Header } from "./Header";
+import { Footer } from "./Footer";
+import { FloatingWhatsApp } from "./FloatingWhatsApp";
+import { MobileStickyBar } from "./MobileStickyBar";
 
-export default function Layout({ children }: any) {
-    return (
-        <div className="min-h-screen bg-white text-gray-800">
-            <Header />
-            <main className="p-6">{children}</main>
-           <Footer />
-        </div>
-    );
+export function Layout({ children }: { children: ReactNode }) {
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    if (hash) {
+      const target = document.getElementById(hash.slice(1));
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+    }
+    window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+  }, [pathname, hash]);
+
+  return (
+    <div className="min-h-screen flex flex-col bg-surface text-on-surface pb-20 md:pb-0">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-primary focus:px-4 focus:py-2 focus:text-on-primary focus:font-label focus:text-label-md"
+      >
+        Skip to main content
+      </a>
+      <Header />
+      <main id="main-content" className="flex-1">
+        {children}
+      </main>
+      <Footer />
+      <FloatingWhatsApp />
+      <MobileStickyBar />
+    </div>
+  );
 }
