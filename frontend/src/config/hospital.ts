@@ -21,12 +21,17 @@ export const HOSPITAL_CONFIG = {
   landlineDisplay: "08352-352583",
   landlineTelHref: "tel:08352352583",
 
-  // Placeholders — update with actual verified hospital numbers & timings
-  whatsappNumber: "", // PLACEHOLDER: e.g. "9198XXXXXXXX" (digits only, with country code)
-  whatsappDisplay: "[WhatsApp Number Placeholder]",
+  // Temporary enquiry channel until the appointment backend is available.
+  whatsappNumber: "917899220081",
+  whatsappDisplay: "+91 7899220081",
   opdHoursDisplay: "[Opening Hours Placeholder — Emergency Care Available]",
+  features: {
+    appointmentEnquiryToWhatsApp: true,
+  },
   googleMapsUrl:
     "https://www.google.com/maps/search/?api=1&query=Punekar+Towers+New+Naubagh+Road+Vijayapura+Karnataka+586101",
+  googleMapsEmbedUrl:
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2615.8310310964316!2d75.70872939279329!3d16.82351959054527!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc6ff43cd81b7fb%3A0xdf9749b1c0d6af7c!2sHealing%20Hands%20Multispeciality%20Hospital%20in%20Vijayapura!5e0!3m2!1sen!2sin!4v1796387348810!5m2!1sen!2sin",
   googleMapsEmbedPlaceholder: true,
 
   // Lead surgeon (verified from project prompt & Stitch)

@@ -8,7 +8,6 @@ import {
   Heart,
   HeartHandshake,
   Hospital,
-  Map as MapIcon,
   MapPin,
   MessageCircle,
   Microscope,
@@ -929,25 +928,16 @@ export function HomePage() {
               </div>
             </div>
 
-            {/* Google Maps Integration Placeholder */}
-            <a
+            <iframe
               id="map"
-              href={HOSPITAL_CONFIG.googleMapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex h-48 items-center justify-center rounded-lg border border-outline-variant bg-surface p-gutter-lg text-center hover:border-primary transition-colors duration-state-change"
-            >
-              <div className="flex flex-col items-center gap-1">
-                <MapIcon size={28} className="text-primary" aria-hidden="true" />
-                <span className="font-label text-label-md text-on-surface">
-                  Google Maps Integration Placeholder
-                </span>
-                <span className="font-body text-body-sm text-on-surface-variant">
-                  {HOSPITAL_CONFIG.addressLine1}, {HOSPITAL_CONFIG.city},{" "}
-                  {HOSPITAL_CONFIG.state}
-                </span>
-              </div>
-            </a>
+              title="Healing Hands Multispeciality Hospital location"
+              src={HOSPITAL_CONFIG.googleMapsEmbedUrl}
+              className="h-48 w-full rounded-lg border border-outline-variant"
+              style={{ border: 0 }}
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
           </div>
 
           {/* Right Column: Appointment Enquiry Form */}

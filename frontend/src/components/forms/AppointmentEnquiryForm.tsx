@@ -1,7 +1,10 @@
 import { useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { MessageCircle, Phone } from "lucide-react";
-import { buildWhatsAppUrl } from "../../config/hospital";
+import {
+  buildWhatsAppUrl,
+  HOSPITAL_CONFIG,
+} from "../../config/hospital";
 import { useLanguage } from "../../context/useLanguage";
 
 export interface AppointmentFormValues {
@@ -95,6 +98,22 @@ export function AppointmentEnquiryForm({
   })();
 
   const onSubmit = (data: AppointmentFormValues) => {
+    const message = [
+      "Hello Healing Hands Hospital, I would like to enquire about an appointment.",
+      `Patient Name: ${data.patientName.trim()}`,
+      `Phone: ${data.phoneNumber.trim()}`,
+      `Speciality: ${data.speciality}`,
+      data.preferredDate ? `Preferred Date: ${data.preferredDate}` : "",
+      data.message.trim() ? `Note: ${data.message.trim()}` : "",
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    if (HOSPITAL_CONFIG.features.appointmentEnquiryToWhatsApp) {
+      window.open(buildWhatsAppUrl(message), "_blank", "noopener,noreferrer");
+      return;
+    }
+
     setSubmittedData(data);
   };
 
