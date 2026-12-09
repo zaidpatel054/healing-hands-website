@@ -788,6 +788,321 @@
     ]
   },
   {
+    "source": "../assets-originals/public/assets/healing-hands/hh-gyn-antenatal-care.png",
+    "filename": "hh-gyn-antenatal-care.png",
+    "format": "png",
+    "width": 1672,
+    "height": 941,
+    "originalBytes": 2123459,
+    "usage": [
+      "/specialities/gynaecology conditions"
+    ],
+    "outputs": [
+      {
+        "path": "assets/optimized/gynaecology/hh-gyn-antenatal-care-400w.webp",
+        "width": 400,
+        "height": 225,
+        "bytes": 22518,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      },
+      {
+        "path": "assets/optimized/gynaecology/hh-gyn-antenatal-care-800w.webp",
+        "width": 800,
+        "height": 450,
+        "bytes": 66144,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      },
+      {
+        "path": "assets/optimized/gynaecology/hh-gyn-antenatal-care-1200w.webp",
+        "width": 1200,
+        "height": 675,
+        "bytes": 121232,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      },
+      {
+        "path": "assets/optimized/gynaecology/hh-gyn-antenatal-care-1672w.webp",
+        "width": 1672,
+        "height": 941,
+        "bytes": 189544,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      }
+    ]
+  },
+  {
+    "source": "../assets-originals/public/assets/healing-hands/hh-gyn-endometriosis.png",
+    "filename": "hh-gyn-endometriosis.png",
+    "format": "png",
+    "width": 1672,
+    "height": 941,
+    "originalBytes": 2026494,
+    "usage": [
+      "/specialities/gynaecology conditions"
+    ],
+    "outputs": [
+      {
+        "path": "assets/optimized/gynaecology/hh-gyn-endometriosis-400w.webp",
+        "width": 400,
+        "height": 225,
+        "bytes": 18432,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      },
+      {
+        "path": "assets/optimized/gynaecology/hh-gyn-endometriosis-800w.webp",
+        "width": 800,
+        "height": 450,
+        "bytes": 53968,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      },
+      {
+        "path": "assets/optimized/gynaecology/hh-gyn-endometriosis-1200w.webp",
+        "width": 1200,
+        "height": 675,
+        "bytes": 99528,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      },
+      {
+        "path": "assets/optimized/gynaecology/hh-gyn-endometriosis-1672w.webp",
+        "width": 1672,
+        "height": 941,
+        "bytes": 154884,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      }
+    ]
+  },
+  {
+    "source": "../assets-originals/public/assets/healing-hands/hh-gyn-fibroids.png",
+    "filename": "hh-gyn-fibroids.png",
+    "format": "png",
+    "width": 1672,
+    "height": 941,
+    "originalBytes": 2003043,
+    "usage": [
+      "/specialities/gynaecology conditions"
+    ],
+    "outputs": [
+      {
+        "path": "assets/optimized/gynaecology/hh-gyn-fibroids-400w.webp",
+        "width": 400,
+        "height": 225,
+        "bytes": 18404,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      },
+      {
+        "path": "assets/optimized/gynaecology/hh-gyn-fibroids-800w.webp",
+        "width": 800,
+        "height": 450,
+        "bytes": 53496,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      },
+      {
+        "path": "assets/optimized/gynaecology/hh-gyn-fibroids-1200w.webp",
+        "width": 1200,
+        "height": 675,
+        "bytes": 102184,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      },
+      {
+        "path": "assets/optimized/gynaecology/hh-gyn-fibroids-1672w.webp",
+        "width": 1672,
+        "height": 941,
+        "bytes": 158030,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      }
+    ]
+  },
+  {
+    "source": "../assets-originals/public/assets/healing-hands/hh-gyn-hero.png",
+    "filename": "hh-gyn-hero.png",
+    "format": "png",
+    "width": 1672,
+    "height": 941,
+    "originalBytes": 1856183,
+    "usage": [
+      "/specialities/gynaecology hero"
+    ],
+    "outputs": [
+      {
+        "path": "assets/optimized/gynaecology/hh-gyn-hero-400w.webp",
+        "width": 400,
+        "height": 225,
+        "bytes": 18502,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      },
+      {
+        "path": "assets/optimized/gynaecology/hh-gyn-hero-800w.webp",
+        "width": 800,
+        "height": 450,
+        "bytes": 46326,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      },
+      {
+        "path": "assets/optimized/gynaecology/hh-gyn-hero-1200w.webp",
+        "width": 1200,
+        "height": 675,
+        "bytes": 75344,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      },
+      {
+        "path": "assets/optimized/gynaecology/hh-gyn-hero-1672w.webp",
+        "width": 1672,
+        "height": 941,
+        "bytes": 112766,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      }
+    ]
+  },
+  {
+    "source": "../assets-originals/public/assets/healing-hands/hh-gyn-menstrual-bleeding.png",
+    "filename": "hh-gyn-menstrual-bleeding.png",
+    "format": "png",
+    "width": 1672,
+    "height": 941,
+    "originalBytes": 2025248,
+    "usage": [
+      "/specialities/gynaecology conditions"
+    ],
+    "outputs": [
+      {
+        "path": "assets/optimized/gynaecology/hh-gyn-menstrual-bleeding-400w.webp",
+        "width": 400,
+        "height": 225,
+        "bytes": 18724,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      },
+      {
+        "path": "assets/optimized/gynaecology/hh-gyn-menstrual-bleeding-800w.webp",
+        "width": 800,
+        "height": 450,
+        "bytes": 53398,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      },
+      {
+        "path": "assets/optimized/gynaecology/hh-gyn-menstrual-bleeding-1200w.webp",
+        "width": 1200,
+        "height": 675,
+        "bytes": 102526,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      },
+      {
+        "path": "assets/optimized/gynaecology/hh-gyn-menstrual-bleeding-1672w.webp",
+        "width": 1672,
+        "height": 941,
+        "bytes": 166422,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      }
+    ]
+  },
+  {
+    "source": "../assets-originals/public/assets/healing-hands/hh-gyn-ovarian-cyst.png",
+    "filename": "hh-gyn-ovarian-cyst.png",
+    "format": "png",
+    "width": 1672,
+    "height": 941,
+    "originalBytes": 1947674,
+    "usage": [
+      "/specialities/gynaecology conditions"
+    ],
+    "outputs": [
+      {
+        "path": "assets/optimized/gynaecology/hh-gyn-ovarian-cyst-400w.webp",
+        "width": 400,
+        "height": 225,
+        "bytes": 16338,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      },
+      {
+        "path": "assets/optimized/gynaecology/hh-gyn-ovarian-cyst-800w.webp",
+        "width": 800,
+        "height": 450,
+        "bytes": 44970,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      },
+      {
+        "path": "assets/optimized/gynaecology/hh-gyn-ovarian-cyst-1200w.webp",
+        "width": 1200,
+        "height": 675,
+        "bytes": 83580,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      },
+      {
+        "path": "assets/optimized/gynaecology/hh-gyn-ovarian-cyst-1672w.webp",
+        "width": 1672,
+        "height": 941,
+        "bytes": 133818,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      }
+    ]
+  },
+  {
+    "source": "../assets-originals/public/assets/healing-hands/hh-gyn-pcos.png",
+    "filename": "hh-gyn-pcos.png",
+    "format": "png",
+    "width": 1672,
+    "height": 941,
+    "originalBytes": 1838511,
+    "usage": [
+      "/specialities/gynaecology conditions"
+    ],
+    "outputs": [
+      {
+        "path": "assets/optimized/gynaecology/hh-gyn-pcos-400w.webp",
+        "width": 400,
+        "height": 225,
+        "bytes": 16822,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      },
+      {
+        "path": "assets/optimized/gynaecology/hh-gyn-pcos-800w.webp",
+        "width": 800,
+        "height": 450,
+        "bytes": 41880,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      },
+      {
+        "path": "assets/optimized/gynaecology/hh-gyn-pcos-1200w.webp",
+        "width": 1200,
+        "height": 675,
+        "bytes": 72490,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      },
+      {
+        "path": "assets/optimized/gynaecology/hh-gyn-pcos-1672w.webp",
+        "width": 1672,
+        "height": 941,
+        "bytes": 111924,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      }
+    ]
+  },
+  {
     "source": "../assets-originals/public/assets/stitch/hospital/hospital-care-local.png",
     "filename": "hospital-care-local.png",
     "format": "png",
@@ -922,7 +1237,7 @@
     "outputs": [
       {
         "path": "assets/optimized/icons/vite.svg",
-        "bytes": 1497,
+        "bytes": 1246,
         "format": "svg"
       }
     ]

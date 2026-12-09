@@ -25,6 +25,13 @@ const usageByName = {
   "hh-gs-hernia.png": ["/specialities/general-surgery conditions"],
   "hh-gs-appendix.png": ["/specialities/general-surgery conditions"],
   "hh-gs-cyst.png": ["/specialities/general-surgery conditions"],
+  "hh-gyn-hero.png": ["/specialities/gynaecology hero"],
+  "hh-gyn-menstrual-bleeding.png": ["/specialities/gynaecology conditions"],
+  "hh-gyn-pcos.png": ["/specialities/gynaecology conditions"],
+  "hh-gyn-fibroids.png": ["/specialities/gynaecology conditions"],
+  "hh-gyn-ovarian-cyst.png": ["/specialities/gynaecology conditions"],
+  "hh-gyn-endometriosis.png": ["/specialities/gynaecology conditions"],
+  "hh-gyn-antenatal-care.png": ["/specialities/gynaecology conditions"],
   "hh-010-gynaecology-consultation.jpg": ["/specialities/gynaecology"],
   "hh-012-orthopaedics-joint-care.jpg": ["/specialities/orthopaedics"],
   "hh-014-general-medicine-consultation.jpg": ["/specialities/general-medicine"],
@@ -70,6 +77,9 @@ function outputDirectory(file) {
   }
   if (name.startsWith("hh-gs-")) {
     return path.join(optimizedRoot, "general-surgery");
+  }
+  if (name.startsWith("hh-gyn-")) {
+    return path.join(optimizedRoot, "gynaecology");
   }
   if (name.includes("facility") || /hh-(017|018|019|020|021|022|023|024|025)-/.test(name)) {
     return path.join(optimizedRoot, "facilities");

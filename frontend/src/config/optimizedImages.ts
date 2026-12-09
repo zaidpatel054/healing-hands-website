@@ -135,6 +135,83 @@ export const OPTIMIZED_IMAGE_METADATA: Record<string, OptimizedImageMetadata> = 
     ],
     "(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 400px",
   ),
+  "/assets/optimized/gynaecology/hh-gyn-hero-1672w.webp": image(
+    1672,
+    941,
+    [
+      "/assets/optimized/gynaecology/hh-gyn-hero-400w.webp 400w",
+      "/assets/optimized/gynaecology/hh-gyn-hero-800w.webp 800w",
+      "/assets/optimized/gynaecology/hh-gyn-hero-1200w.webp 1200w",
+      "/assets/optimized/gynaecology/hh-gyn-hero-1672w.webp 1672w",
+    ],
+    "(max-width: 1024px) 100vw, 48vw",
+  ),
+  "/assets/optimized/gynaecology/hh-gyn-menstrual-bleeding-1672w.webp": image(
+    1672,
+    941,
+    [
+      "/assets/optimized/gynaecology/hh-gyn-menstrual-bleeding-400w.webp 400w",
+      "/assets/optimized/gynaecology/hh-gyn-menstrual-bleeding-800w.webp 800w",
+      "/assets/optimized/gynaecology/hh-gyn-menstrual-bleeding-1200w.webp 1200w",
+      "/assets/optimized/gynaecology/hh-gyn-menstrual-bleeding-1672w.webp 1672w",
+    ],
+    "(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 400px",
+  ),
+  "/assets/optimized/gynaecology/hh-gyn-pcos-1672w.webp": image(
+    1672,
+    941,
+    [
+      "/assets/optimized/gynaecology/hh-gyn-pcos-400w.webp 400w",
+      "/assets/optimized/gynaecology/hh-gyn-pcos-800w.webp 800w",
+      "/assets/optimized/gynaecology/hh-gyn-pcos-1200w.webp 1200w",
+      "/assets/optimized/gynaecology/hh-gyn-pcos-1672w.webp 1672w",
+    ],
+    "(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 400px",
+  ),
+  "/assets/optimized/gynaecology/hh-gyn-fibroids-1672w.webp": image(
+    1672,
+    941,
+    [
+      "/assets/optimized/gynaecology/hh-gyn-fibroids-400w.webp 400w",
+      "/assets/optimized/gynaecology/hh-gyn-fibroids-800w.webp 800w",
+      "/assets/optimized/gynaecology/hh-gyn-fibroids-1200w.webp 1200w",
+      "/assets/optimized/gynaecology/hh-gyn-fibroids-1672w.webp 1672w",
+    ],
+    "(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 400px",
+  ),
+  "/assets/optimized/gynaecology/hh-gyn-ovarian-cyst-1672w.webp": image(
+    1672,
+    941,
+    [
+      "/assets/optimized/gynaecology/hh-gyn-ovarian-cyst-400w.webp 400w",
+      "/assets/optimized/gynaecology/hh-gyn-ovarian-cyst-800w.webp 800w",
+      "/assets/optimized/gynaecology/hh-gyn-ovarian-cyst-1200w.webp 1200w",
+      "/assets/optimized/gynaecology/hh-gyn-ovarian-cyst-1672w.webp 1672w",
+    ],
+    "(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 400px",
+  ),
+  "/assets/optimized/gynaecology/hh-gyn-endometriosis-1672w.webp": image(
+    1672,
+    941,
+    [
+      "/assets/optimized/gynaecology/hh-gyn-endometriosis-400w.webp 400w",
+      "/assets/optimized/gynaecology/hh-gyn-endometriosis-800w.webp 800w",
+      "/assets/optimized/gynaecology/hh-gyn-endometriosis-1200w.webp 1200w",
+      "/assets/optimized/gynaecology/hh-gyn-endometriosis-1672w.webp 1672w",
+    ],
+    "(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 400px",
+  ),
+  "/assets/optimized/gynaecology/hh-gyn-antenatal-care-1672w.webp": image(
+    1672,
+    941,
+    [
+      "/assets/optimized/gynaecology/hh-gyn-antenatal-care-400w.webp 400w",
+      "/assets/optimized/gynaecology/hh-gyn-antenatal-care-800w.webp 800w",
+      "/assets/optimized/gynaecology/hh-gyn-antenatal-care-1200w.webp 1200w",
+      "/assets/optimized/gynaecology/hh-gyn-antenatal-care-1672w.webp 1672w",
+    ],
+    "(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 400px",
+  ),
   // Existing proctology illustrations reused from the Laser Surgery & Proctology page
   "/assets/optimized/illustrations/hh-005-piles-haemorrhoids-illustration-264w.jpg": image(
     264,

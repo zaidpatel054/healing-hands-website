@@ -49,6 +49,7 @@ export const ROUTES = {
   specialities: "/specialities",
   specialityDetail: "/specialities/:slug",
   generalSurgery: "/specialities/general-surgery",
+  gynaecology: "/specialities/gynaecology",
   treatments: "/treatments",
   laparoscopic: "/treatments/laparoscopic-surgery",
   laserProctology: "/treatments/laser-proctology",

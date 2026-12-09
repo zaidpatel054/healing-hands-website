@@ -27,6 +27,11 @@ const GeneralSurgeryPage = lazy(() =>
     default: m.GeneralSurgeryPage,
   }))
 );
+const GynaecologyPage = lazy(() =>
+  import("./pages/GynaecologyPage").then((m) => ({
+    default: m.GynaecologyPage,
+  }))
+);
 const TreatmentsPage = lazy(() =>
   import("./pages/TreatmentsPage").then((m) => ({ default: m.TreatmentsPage }))
 );
@@ -77,6 +82,7 @@ export default function App() {
               path={ROUTES.generalSurgery}
               element={<GeneralSurgeryPage />}
             />
+            <Route path={ROUTES.gynaecology} element={<GynaecologyPage />} />
             <Route
               path={ROUTES.specialityDetail}
               element={<SpecialityDetailPage />}
