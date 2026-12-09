@@ -5,6 +5,10 @@ import { HOSPITAL_CONFIG } from "../../config/hospital";
 interface SeoHeadProps {
   title: string;
   description: string;
+  /** Optional social share image. A root-relative path is resolved against the current origin. */
+  image?: string;
+  /** Optional page-specific JSON-LD (for example breadcrumbs or a physician profile). */
+  structuredData?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 function upsertMeta(selector: string, attrName: "name" | "property", attrValue: string, content: string) {
@@ -17,7 +21,12 @@ function upsertMeta(selector: string, attrName: "name" | "property", attrValue: 
   el.setAttribute("content", content);
 }
 
-export function SeoHead({ title, description }: SeoHeadProps) {
+export function SeoHead({
+  title,
+  description,
+  image,
+  structuredData: pageStructuredData,
+}: SeoHeadProps) {
   const { pathname } = useLocation();
 
   useEffect(() => {
@@ -28,6 +37,25 @@ export function SeoHead({ title, description }: SeoHeadProps) {
 
     const origin = window.location.origin;
     const canonicalUrl = `${origin}${pathname}`;
+
+    const shareImage = image
+      ? image.startsWith("http")
+        ? image
+        : `${origin}${image.startsWith("/") ? "" : "/"}${image}`
+      : null;
+
+    if (shareImage) {
+      upsertMeta('meta[property="og:image"]', "property", "og:image", shareImage);
+      upsertMeta(
+        'meta[property="og:image:alt"]',
+        "property",
+        "og:image:alt",
+        title
+      );
+    } else {
+      document.querySelector('meta[property="og:image"]')?.remove();
+      document.querySelector('meta[property="og:image:alt"]')?.remove();
+    }
 
     let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonical) {
@@ -75,7 +103,23 @@ export function SeoHead({ title, description }: SeoHeadProps) {
     };
 
     ldScript.textContent = JSON.stringify(structuredData);
-  }, [title, description, pathname]);
+
+    // Page-specific structured data (breadcrumbs, physician profile, etc.)
+    const pageLdId = "hh-page-jsonld";
+    const existingPageLd = document.getElementById(pageLdId);
+    if (pageStructuredData) {
+      let pageLd = existingPageLd as HTMLScriptElement | null;
+      if (!pageLd) {
+        pageLd = document.createElement("script");
+        pageLd.id = pageLdId;
+        pageLd.type = "application/ld+json";
+        document.head.appendChild(pageLd);
+      }
+      pageLd.textContent = JSON.stringify(pageStructuredData);
+    } else if (existingPageLd) {
+      existingPageLd.remove();
+    }
+  }, [title, description, image, pathname, pageStructuredData]);
 
   return null;
 }

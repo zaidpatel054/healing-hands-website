@@ -563,6 +563,231 @@
     ]
   },
   {
+    "source": "../assets-originals/public/assets/healing-hands/hh-gs-appendix.png",
+    "filename": "hh-gs-appendix.png",
+    "format": "png",
+    "width": 1672,
+    "height": 941,
+    "originalBytes": 1551740,
+    "usage": [
+      "/specialities/general-surgery conditions"
+    ],
+    "outputs": [
+      {
+        "path": "assets/optimized/general-surgery/hh-gs-appendix-400w.webp",
+        "width": 400,
+        "height": 225,
+        "bytes": 15414,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      },
+      {
+        "path": "assets/optimized/general-surgery/hh-gs-appendix-800w.webp",
+        "width": 800,
+        "height": 450,
+        "bytes": 39186,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      },
+      {
+        "path": "assets/optimized/general-surgery/hh-gs-appendix-1200w.webp",
+        "width": 1200,
+        "height": 675,
+        "bytes": 62380,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      },
+      {
+        "path": "assets/optimized/general-surgery/hh-gs-appendix-1672w.webp",
+        "width": 1672,
+        "height": 941,
+        "bytes": 93978,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      }
+    ]
+  },
+  {
+    "source": "../assets-originals/public/assets/healing-hands/hh-gs-cyst.png",
+    "filename": "hh-gs-cyst.png",
+    "format": "png",
+    "width": 1672,
+    "height": 941,
+    "originalBytes": 1570129,
+    "usage": [
+      "/specialities/general-surgery conditions"
+    ],
+    "outputs": [
+      {
+        "path": "assets/optimized/general-surgery/hh-gs-cyst-400w.webp",
+        "width": 400,
+        "height": 225,
+        "bytes": 13824,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      },
+      {
+        "path": "assets/optimized/general-surgery/hh-gs-cyst-800w.webp",
+        "width": 800,
+        "height": 450,
+        "bytes": 35758,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      },
+      {
+        "path": "assets/optimized/general-surgery/hh-gs-cyst-1200w.webp",
+        "width": 1200,
+        "height": 675,
+        "bytes": 61540,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      },
+      {
+        "path": "assets/optimized/general-surgery/hh-gs-cyst-1672w.webp",
+        "width": 1672,
+        "height": 941,
+        "bytes": 92238,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      }
+    ]
+  },
+  {
+    "source": "../assets-originals/public/assets/healing-hands/hh-gs-gallbladder-stone.png",
+    "filename": "hh-gs-gallbladder-stone.png",
+    "format": "png",
+    "width": 1672,
+    "height": 941,
+    "originalBytes": 1590183,
+    "usage": [
+      "/specialities/general-surgery conditions"
+    ],
+    "outputs": [
+      {
+        "path": "assets/optimized/general-surgery/hh-gs-gallbladder-stone-400w.webp",
+        "width": 400,
+        "height": 225,
+        "bytes": 17696,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      },
+      {
+        "path": "assets/optimized/general-surgery/hh-gs-gallbladder-stone-800w.webp",
+        "width": 800,
+        "height": 450,
+        "bytes": 44080,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      },
+      {
+        "path": "assets/optimized/general-surgery/hh-gs-gallbladder-stone-1200w.webp",
+        "width": 1200,
+        "height": 675,
+        "bytes": 71166,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      },
+      {
+        "path": "assets/optimized/general-surgery/hh-gs-gallbladder-stone-1672w.webp",
+        "width": 1672,
+        "height": 941,
+        "bytes": 106382,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      }
+    ]
+  },
+  {
+    "source": "../assets-originals/public/assets/healing-hands/hh-gs-hernia.png",
+    "filename": "hh-gs-hernia.png",
+    "format": "png",
+    "width": 1672,
+    "height": 941,
+    "originalBytes": 1757146,
+    "usage": [
+      "/specialities/general-surgery conditions"
+    ],
+    "outputs": [
+      {
+        "path": "assets/optimized/general-surgery/hh-gs-hernia-400w.webp",
+        "width": 400,
+        "height": 225,
+        "bytes": 18426,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      },
+      {
+        "path": "assets/optimized/general-surgery/hh-gs-hernia-800w.webp",
+        "width": 800,
+        "height": 450,
+        "bytes": 50126,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      },
+      {
+        "path": "assets/optimized/general-surgery/hh-gs-hernia-1200w.webp",
+        "width": 1200,
+        "height": 675,
+        "bytes": 85890,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      },
+      {
+        "path": "assets/optimized/general-surgery/hh-gs-hernia-1672w.webp",
+        "width": 1672,
+        "height": 941,
+        "bytes": 135354,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      }
+    ]
+  },
+  {
+    "source": "../assets-originals/public/assets/healing-hands/hh-gs-hero.png",
+    "filename": "hh-gs-hero.png",
+    "format": "png",
+    "width": 1672,
+    "height": 941,
+    "originalBytes": 2167209,
+    "usage": [
+      "/specialities/general-surgery hero"
+    ],
+    "outputs": [
+      {
+        "path": "assets/optimized/general-surgery/hh-gs-hero-400w.webp",
+        "width": 400,
+        "height": 225,
+        "bytes": 30686,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      },
+      {
+        "path": "assets/optimized/general-surgery/hh-gs-hero-800w.webp",
+        "width": 800,
+        "height": 450,
+        "bytes": 81982,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      },
+      {
+        "path": "assets/optimized/general-surgery/hh-gs-hero-1200w.webp",
+        "width": 1200,
+        "height": 675,
+        "bytes": 135678,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      },
+      {
+        "path": "assets/optimized/general-surgery/hh-gs-hero-1672w.webp",
+        "width": 1672,
+        "height": 941,
+        "bytes": 199648,
+        "format": "webp",
+        "preservedOriginalFormat": false
+      }
+    ]
+  },
+  {
     "source": "../assets-originals/public/assets/stitch/hospital/hospital-care-local.png",
     "filename": "hospital-care-local.png",
     "format": "png",
@@ -697,7 +922,7 @@
     "outputs": [
       {
         "path": "assets/optimized/icons/vite.svg",
-        "bytes": 1246,
+        "bytes": 1497,
         "format": "svg"
       }
     ]

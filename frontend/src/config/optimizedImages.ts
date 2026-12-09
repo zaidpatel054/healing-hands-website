@@ -79,6 +79,87 @@ export const OPTIMIZED_IMAGE_METADATA: Record<string, OptimizedImageMetadata> = 
   "/assets/optimized/facilities/hh-024-laboratory-diagnostics-248w.webp": image(248, 153, [
     "/assets/optimized/facilities/hh-024-laboratory-diagnostics-248w.webp 248w",
   ]),
+  // General Surgery page — hero and condition illustrations
+  "/assets/optimized/general-surgery/hh-gs-hero-1672w.webp": image(
+    1672,
+    941,
+    [
+      "/assets/optimized/general-surgery/hh-gs-hero-400w.webp 400w",
+      "/assets/optimized/general-surgery/hh-gs-hero-800w.webp 800w",
+      "/assets/optimized/general-surgery/hh-gs-hero-1200w.webp 1200w",
+      "/assets/optimized/general-surgery/hh-gs-hero-1672w.webp 1672w",
+    ],
+    "(max-width: 1024px) 100vw, 48vw",
+  ),
+  "/assets/optimized/general-surgery/hh-gs-gallbladder-stone-1672w.webp": image(
+    1672,
+    941,
+    [
+      "/assets/optimized/general-surgery/hh-gs-gallbladder-stone-400w.webp 400w",
+      "/assets/optimized/general-surgery/hh-gs-gallbladder-stone-800w.webp 800w",
+      "/assets/optimized/general-surgery/hh-gs-gallbladder-stone-1200w.webp 1200w",
+      "/assets/optimized/general-surgery/hh-gs-gallbladder-stone-1672w.webp 1672w",
+    ],
+    "(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 400px",
+  ),
+  "/assets/optimized/general-surgery/hh-gs-hernia-1672w.webp": image(
+    1672,
+    941,
+    [
+      "/assets/optimized/general-surgery/hh-gs-hernia-400w.webp 400w",
+      "/assets/optimized/general-surgery/hh-gs-hernia-800w.webp 800w",
+      "/assets/optimized/general-surgery/hh-gs-hernia-1200w.webp 1200w",
+      "/assets/optimized/general-surgery/hh-gs-hernia-1672w.webp 1672w",
+    ],
+    "(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 400px",
+  ),
+  "/assets/optimized/general-surgery/hh-gs-appendix-1672w.webp": image(
+    1672,
+    941,
+    [
+      "/assets/optimized/general-surgery/hh-gs-appendix-400w.webp 400w",
+      "/assets/optimized/general-surgery/hh-gs-appendix-800w.webp 800w",
+      "/assets/optimized/general-surgery/hh-gs-appendix-1200w.webp 1200w",
+      "/assets/optimized/general-surgery/hh-gs-appendix-1672w.webp 1672w",
+    ],
+    "(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 400px",
+  ),
+  "/assets/optimized/general-surgery/hh-gs-cyst-1672w.webp": image(
+    1672,
+    941,
+    [
+      "/assets/optimized/general-surgery/hh-gs-cyst-400w.webp 400w",
+      "/assets/optimized/general-surgery/hh-gs-cyst-800w.webp 800w",
+      "/assets/optimized/general-surgery/hh-gs-cyst-1200w.webp 1200w",
+      "/assets/optimized/general-surgery/hh-gs-cyst-1672w.webp 1672w",
+    ],
+    "(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 400px",
+  ),
+  // Existing proctology illustrations reused from the Laser Surgery & Proctology page
+  "/assets/optimized/illustrations/hh-005-piles-haemorrhoids-illustration-264w.jpg": image(
+    264,
+    185,
+    ["/assets/optimized/illustrations/hh-005-piles-haemorrhoids-illustration-264w.jpg 264w"],
+    "(max-width: 768px) 100vw, 264px",
+  ),
+  "/assets/optimized/illustrations/hh-006-anal-fissure-illustration-294w.jpg": image(
+    294,
+    158,
+    ["/assets/optimized/illustrations/hh-006-anal-fissure-illustration-294w.jpg 294w"],
+    "(max-width: 768px) 100vw, 294px",
+  ),
+  "/assets/optimized/illustrations/hh-007-anal-fistula-illustration-290w.jpg": image(
+    290,
+    158,
+    ["/assets/optimized/illustrations/hh-007-anal-fistula-illustration-290w.jpg 290w"],
+    "(max-width: 768px) 100vw, 290px",
+  ),
+  "/assets/optimized/illustrations/hh-008-pilonidal-sinus-illustration-267w.jpg": image(
+    267,
+    158,
+    ["/assets/optimized/illustrations/hh-008-pilonidal-sinus-illustration-267w.jpg 267w"],
+    "(max-width: 768px) 100vw, 267px",
+  ),
 };
 
 export const OPTIMIZED_LOGO = "/assets/optimized/icons/hh-logo-400w.png";

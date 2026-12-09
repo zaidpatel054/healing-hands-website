@@ -1,10 +1,17 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
+import { Link } from "react-router-dom";
+
+export interface AccordionLink {
+  label: string;
+  to: string;
+}
 
 export interface AccordionEntry {
   id: string;
   question: string;
   answer: string;
+  links?: AccordionLink[];
 }
 
 interface AccordionGroupProps {
@@ -81,6 +88,20 @@ export function AccordionGroup({
                 >
                   {item.answer}
                 </p>
+                {item.links && item.links.length > 0 && (
+                  <ul className="mt-2 flex flex-wrap gap-x-gutter-md gap-y-1">
+                    {item.links.map((link) => (
+                      <li key={link.to + link.label}>
+                        <Link
+                          to={link.to}
+                          className="font-label text-label-md text-primary hover:underline"
+                        >
+                          {link.label} →
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             )}
           </div>

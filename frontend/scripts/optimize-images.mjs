@@ -20,6 +20,11 @@ const usageByName = {
   "hh-003-laparoscopic-surgery.jpg": ["/", "/treatments", "/treatments/laparoscopic-surgery"],
   "hh-004-minimally-invasive-surgery.jpg": ["/", "/treatments/laser-proctology"],
   "hh-009-general-surgery-consultation.jpg": ["/specialities/general-surgery"],
+  "hh-gs-hero.png": ["/specialities/general-surgery hero"],
+  "hh-gs-gallbladder-stone.png": ["/specialities/general-surgery conditions"],
+  "hh-gs-hernia.png": ["/specialities/general-surgery conditions"],
+  "hh-gs-appendix.png": ["/specialities/general-surgery conditions"],
+  "hh-gs-cyst.png": ["/specialities/general-surgery conditions"],
   "hh-010-gynaecology-consultation.jpg": ["/specialities/gynaecology"],
   "hh-012-orthopaedics-joint-care.jpg": ["/specialities/orthopaedics"],
   "hh-014-general-medicine-consultation.jpg": ["/specialities/general-medicine"],
@@ -62,6 +67,9 @@ function outputDirectory(file) {
   if (name.includes("doctor")) return path.join(optimizedRoot, "doctors");
   if (name.includes("logo") || name === "favicon.png" || name === "vite.svg") {
     return path.join(optimizedRoot, "icons");
+  }
+  if (name.startsWith("hh-gs-")) {
+    return path.join(optimizedRoot, "general-surgery");
   }
   if (name.includes("facility") || /hh-(017|018|019|020|021|022|023|024|025)-/.test(name)) {
     return path.join(optimizedRoot, "facilities");

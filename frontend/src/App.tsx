@@ -22,6 +22,11 @@ const SpecialityDetailPage = lazy(() =>
     default: m.SpecialityDetailPage,
   }))
 );
+const GeneralSurgeryPage = lazy(() =>
+  import("./pages/GeneralSurgeryPage").then((m) => ({
+    default: m.GeneralSurgeryPage,
+  }))
+);
 const TreatmentsPage = lazy(() =>
   import("./pages/TreatmentsPage").then((m) => ({ default: m.TreatmentsPage }))
 );
@@ -68,6 +73,10 @@ export default function App() {
             <Route path={ROUTES.about} element={<AboutUsPage />} />
             <Route path={ROUTES.doctor} element={<OurDoctorPage />} />
             <Route path={ROUTES.specialities} element={<SpecialitiesPage />} />
+            <Route
+              path={ROUTES.generalSurgery}
+              element={<GeneralSurgeryPage />}
+            />
             <Route
               path={ROUTES.specialityDetail}
               element={<SpecialityDetailPage />}
