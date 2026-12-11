@@ -67,8 +67,8 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-outline-variant bg-surface">
-      {/* DESKTOP HEADER */}
-      <div className="hidden lg:flex mx-auto max-w-7xl items-center justify-between gap-gutter-lg px-gutter-xl py-3">
+      {/* DESKTOP HEADER — only from 1360px, where the full navigation row fits */}
+      <div className="hidden min-[1360px]:flex mx-auto w-full max-w-[1360px] items-center justify-between gap-gutter-md px-gutter-xl py-3">
         <Link to={ROUTES.home} className="flex items-center gap-3 shrink-0">
             <img
               src={OPTIMIZED_LOGO}
@@ -94,7 +94,7 @@ export function Header() {
         <nav
           ref={navRef}
           aria-label="Primary Navigation"
-          className="flex items-center gap-gutter-md"
+          className="flex items-center gap-2"
         >
           {PRIMARY_NAV_ITEMS.map((item) => {
             const active = isNavItemActive(item.to);
@@ -232,8 +232,8 @@ export function Header() {
         </div>
       </div>
 
-      {/* MOBILE & TABLET HEADER */}
-      <div className="lg:hidden">
+      {/* MOBILE & TABLET HEADER — up to 1359px */}
+      <div className="min-[1360px]:hidden">
         <div className="flex items-center justify-between gap-gutter-sm px-gutter-md py-3">
           {mobileBackInfo ? (
             <Link
@@ -347,6 +347,16 @@ export function Header() {
                   </Link>
                 );
               })}
+              <Link
+                to={ROUTES.contact}
+                onClick={() => setMobileMenuPath(null)}
+                data-component-id="button-primary"
+                data-component-type="button"
+                data-component-variant="primary"
+                className="mt-gutter-xs inline-flex items-center justify-center rounded bg-primary px-gutter-lg py-3 font-label text-label-lg text-on-primary shadow-sm transition-colors duration-state-change hover:bg-on-primary-container"
+              >
+                {pickText(SHARED_COPY.ctaBook, lang)}
+              </Link>
             </div>
           </nav>
         )}
