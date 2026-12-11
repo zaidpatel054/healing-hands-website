@@ -198,7 +198,7 @@ export function Header() {
               type="button"
               onClick={() => setLanguage("en")}
               aria-pressed={lang === "en"}
-              className={`rounded-full px-3 py-1 font-label text-label-sm transition-colors duration-state-change cursor-pointer ${
+              className={`-my-2.5 inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-3 py-1 font-label text-label-sm transition-colors duration-state-change cursor-pointer ${
                 lang === "en"
                   ? "bg-primary text-on-primary"
                   : "text-on-surface-variant hover:text-on-surface"
@@ -210,7 +210,7 @@ export function Header() {
               type="button"
               onClick={() => setLanguage("kn")}
               aria-pressed={lang === "kn"}
-              className={`rounded-full px-3 py-1 font-label text-label-sm transition-colors duration-state-change cursor-pointer ${
+              className={`-my-2.5 inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-3 py-1 font-label text-label-sm transition-colors duration-state-change cursor-pointer ${
                 lang === "kn"
                   ? "bg-primary text-on-primary"
                   : "text-on-surface-variant hover:text-on-surface"
@@ -277,7 +277,7 @@ export function Header() {
                 type="button"
                 onClick={() => setLanguage("en")}
                 aria-pressed={lang === "en"}
-                className={`rounded-full px-2.5 py-1 font-label text-label-sm transition-colors duration-state-change cursor-pointer ${
+                className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-3 py-1 font-label text-label-sm transition-colors duration-state-change cursor-pointer ${
                   lang === "en"
                     ? "bg-primary text-on-primary"
                     : "text-on-surface-variant"
@@ -289,7 +289,7 @@ export function Header() {
                 type="button"
                 onClick={() => setLanguage("kn")}
                 aria-pressed={lang === "kn"}
-                className={`rounded-full px-2.5 py-1 font-label text-label-sm transition-colors duration-state-change cursor-pointer ${
+                className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-3 py-1 font-label text-label-sm transition-colors duration-state-change cursor-pointer ${
                   lang === "kn"
                     ? "bg-primary text-on-primary"
                     : "text-on-surface-variant"
