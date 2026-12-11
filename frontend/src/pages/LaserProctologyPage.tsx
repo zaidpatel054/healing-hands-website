@@ -364,7 +364,7 @@ export function LaserProctologyPage() {
                 id={condition.id}
                 className="flex flex-col overflow-hidden rounded-xl border border-outline-variant bg-surface shadow-sm"
               >
-                <div className="bg-surface-container-low p-gutter-md">
+                <div className="relative aspect-[16/10] overflow-hidden bg-surface-container-low">
                   <img
                     src={condition.image}
                     alt={pickText(condition.imageAlt, lang)}
@@ -372,7 +372,7 @@ export function LaserProctologyPage() {
                     height={condition.height}
                     loading="lazy"
                     decoding="async"
-                    className="mx-auto h-auto w-full max-w-sm object-contain"
+                    className="absolute inset-0 h-full w-full object-cover object-center"
                   />
                 </div>
                 <div className="flex flex-1 flex-col gap-gutter-sm p-gutter-md md:p-gutter-lg">
