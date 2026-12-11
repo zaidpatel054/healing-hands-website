@@ -74,7 +74,7 @@ export function buildWhatsAppUrl(message: string): string {
 export const STITCH_IMAGES = {
   heroCare: "/assets/optimized/hospital/hospital-care-local-1081w.webp",
   laparoscopic: "/assets/optimized/surgery/hh-003-laparoscopic-surgery-294w.webp",
-  laserSuite: "/assets/optimized/surgery/hh-004-minimally-invasive-surgery-262w.webp",
+  laserHero: "/assets/optimized/laser-proctology/laser-hero-1672w.webp",
   surgicalConsultation: "/assets/optimized/hospital/hh-009-general-surgery-consultation-328w.webp",
   facilityIcu: "/assets/optimized/facilities/hh-018-intensive-care-unit-298w.webp",
   facilityModularOt: "/assets/optimized/facilities/hh-017-modular-operation-theatre-279w.webp",

@@ -76,8 +76,9 @@ export const SURGICAL_CATEGORIES: SurgicalCategory[] = [
       en: "Piles (Haemorrhoids), Anal Fissure, Anal Fistula, and Pilonidal Sinus care where clinically appropriate.",
       kn: "ಮೂಲವ್ಯಾಧಿ, ಫಿಶರ್, ಫಿಸ್ಟುಲಾ ಮತ್ತು ಪೈಲೋನಿಡಲ್ ಸೈನಸ್‌ಗೆ ಲೇಸರ್ ಮತ್ತು ಸಾಂಪ್ರದಾಯಿಕ ಚಿಕಿತ್ಸೆಗಳು.",
     },
-    image: STITCH_IMAGES.laserSuite,
-    imageAlt: "AI-generated concept image of minimally invasive surgery",
+    image: STITCH_IMAGES.laserHero,
+    imageAlt:
+      "AI-generated concept image of a surgeon performing laser surgery with a laser handpiece and endoscopic monitor",
     accentBorderClass: "border-secondary/25",
     badgeClass: "bg-secondary-container text-on-secondary-container",
   },

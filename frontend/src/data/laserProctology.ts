@@ -13,8 +13,8 @@ import type { BilingualText } from "./i18n";
 const t = (en: string, kn: string): BilingualText => ({ en, kn });
 
 export const LP_IMAGES = {
-  /** hh-004: minimally invasive instruments in use (existing approved asset). */
-  hero: "/assets/optimized/surgery/hh-004-minimally-invasive-surgery-262w.webp",
+  /** laser-hero: surgeon using a laser handpiece beside an endoscopic monitor. */
+  hero: "/assets/optimized/laser-proctology/laser-hero-1672w.webp",
   piles:
     "/assets/optimized/illustrations/hh-005-piles-haemorrhoids-illustration-264w.jpg",
   fissure:

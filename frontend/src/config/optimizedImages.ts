@@ -40,9 +40,17 @@ export const OPTIMIZED_IMAGE_METADATA: Record<string, OptimizedImageMetadata> = 
   "/assets/optimized/surgery/hh-003-laparoscopic-surgery-294w.webp": image(294, 185, [
     "/assets/optimized/surgery/hh-003-laparoscopic-surgery-294w.webp 294w",
   ]),
-  "/assets/optimized/surgery/hh-004-minimally-invasive-surgery-262w.webp": image(262, 185, [
-    "/assets/optimized/surgery/hh-004-minimally-invasive-surgery-262w.webp 262w",
-  ]),
+  "/assets/optimized/laser-proctology/laser-hero-1672w.webp": image(
+    1672,
+    941,
+    [
+      "/assets/optimized/laser-proctology/laser-hero-400w.webp 400w",
+      "/assets/optimized/laser-proctology/laser-hero-800w.webp 800w",
+      "/assets/optimized/laser-proctology/laser-hero-1200w.webp 1200w",
+      "/assets/optimized/laser-proctology/laser-hero-1672w.webp 1672w",
+    ],
+    "(max-width: 1024px) 100vw, 50vw",
+  ),
   "/assets/optimized/hospital/hh-009-general-surgery-consultation-328w.webp": image(328, 158, [
     "/assets/optimized/hospital/hh-009-general-surgery-consultation-328w.webp 328w",
   ]),

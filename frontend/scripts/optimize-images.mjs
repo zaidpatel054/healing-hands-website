@@ -18,7 +18,12 @@ const sourceRoots = [
 const usageByName = {
   "doctor-portrait-concept.png": ["HomePage #our-doctor", "/doctor"],
   "hh-003-laparoscopic-surgery.jpg": ["/", "/treatments", "/treatments/laparoscopic-surgery"],
-  "hh-004-minimally-invasive-surgery.jpg": ["/", "/treatments/laser-proctology"],
+  "hh-004-minimally-invasive-surgery.jpg": [],
+  "laser-hero.png": [
+    "HomePage surgical categories",
+    "/treatments laser category card",
+    "/treatments/laser-proctology hero",
+  ],
   "hh-009-general-surgery-consultation.jpg": ["/specialities/general-surgery"],
   "hh-gs-hero.png": ["/specialities/general-surgery hero"],
   "hh-gs-gallbladder-stone.png": ["/specialities/general-surgery conditions"],
@@ -80,6 +85,9 @@ function outputDirectory(file) {
   }
   if (name.startsWith("hh-gyn-")) {
     return path.join(optimizedRoot, "gynaecology");
+  }
+  if (name.startsWith("laser-hero")) {
+    return path.join(optimizedRoot, "laser-proctology");
   }
   if (name.includes("facility") || /hh-(017|018|019|020|021|022|023|024|025)-/.test(name)) {
     return path.join(optimizedRoot, "facilities");
@@ -201,7 +209,7 @@ const report = {
     .map((record) => record.filename),
   manualReview: records
     .filter((record) =>
-      /doctor|illustration|hospital-exterior|reception|brand-logo/.test(record.filename),
+      /doctor|illustration|hospital-exterior|reception|brand-logo|laser-hero/.test(record.filename),
     )
     .map((record) => ({
       filename: record.filename,

@@ -6,7 +6,6 @@ import {
   CheckCircle2,
   ChevronRight,
   Clock3,
-  HeartPulse,
   MessageCircle,
   Phone,
   Scissors,
@@ -301,18 +300,23 @@ export function LaserProctologyPage() {
               </a>
             </div>
           </div>
-          <ImageWithFallback
-            src={LP_IMAGES.hero}
-            alt={pickText(
-              t(
-                "Minimally invasive surgical instruments prepared for a laser proctology procedure",
-                "ಲೇಸರ್ ಪ್ರಾಕ್ಟಾಲಜಿ ಕ್ರಿಯೆಗೆ ಸಿದ್ಧಗೊಳಿಸಿದ ಕನಿಷ್ಠ ಆಕ್ರಮಣಕಾರಿ ಶಸ್ತ್ರಚಿಕಿತ್ಸಾ ಉಪಕರಣಗಳು",
-              ),
-              lang,
-            )}
-            priority
-            className="aspect-[16/10] w-full rounded-xl border border-outline-variant object-cover shadow-md"
-          />
+          <div>
+            <ImageWithFallback
+              src={LP_IMAGES.hero}
+              alt={pickText(
+                t(
+                  "Surgeon performing a laser procedure with a laser handpiece beside an endoscopic monitor",
+                  "ಎಂಡೋಸ್ಕೋಪಿಕ್ ಮಾನಿಟರ್ ಪಕ್ಕದಲ್ಲಿ ಲೇಸರ್ ಹ್ಯಾಂಡ್‌ಪೀಸ್ ಬಳಸಿ ವೈದ್ಯರು ಲೇಸರ್ ಕ್ರಿಯೆ ನಡೆಸುತ್ತಿರುವುದು",
+                ),
+                lang,
+              )}
+              priority
+              className="aspect-[16/9] w-full rounded-xl border border-outline-variant object-cover object-center shadow-md"
+            />
+            <p className="mt-2 text-right font-body text-body-sm text-on-surface-variant">
+              {pickText(t("Representative image", "ಪ್ರಾತಿನಿಧಿಕ ಚಿತ್ರ"), lang)}
+            </p>
+          </div>
         </div>
       </section>
 

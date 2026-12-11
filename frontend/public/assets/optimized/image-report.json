@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-09T15:02:58.856Z",
-  "originalTotalBytes": 28405481,
-  "optimizedTotalBytes": 5316317,
-  "bytesSaved": 23089164,
-  "percentageReduction": 81.28,
+  "generatedAt": "2026-12-11T07:47:05.385Z",
+  "originalTotalBytes": 30343430,
+  "optimizedTotalBytes": 5693575,
+  "bytesSaved": 24649855,
+  "percentageReduction": 81.24,
   "keptOriginalFormat": [
     "hh-005-piles-haemorrhoids-illustration.jpg",
     "hh-006-anal-fissure-illustration.jpg",
@@ -44,6 +44,10 @@
     },
     {
       "filename": "hh-026-healing-hands-brand-logo.jpg",
+      "reason": "Concept asset; verify against genuine hospital branding or photography."
+    },
+    {
+      "filename": "laser-hero.png",
       "reason": "Concept asset; verify against genuine hospital branding or photography."
     }
   ],
@@ -156,7 +160,7 @@
       "originalBytes": 18350,
       "usage": [
         "/",
-        "/treatments/laser-proctology"
+        "/treatments"
       ],
       "outputs": [
         {
@@ -1146,6 +1150,53 @@
           "width": 1672,
           "height": 941,
           "bytes": 111924,
+          "format": "webp",
+          "preservedOriginalFormat": false
+        }
+      ]
+    },
+    {
+      "source": "../assets-originals/public/assets/healing-hands/laser-hero.png",
+      "filename": "laser-hero.png",
+      "format": "png",
+      "width": 1672,
+      "height": 941,
+      "originalBytes": 1937949,
+      "usage": [
+        "HomePage surgical categories",
+        "/treatments laser category card",
+        "/treatments/laser-proctology hero"
+      ],
+      "outputs": [
+        {
+          "path": "assets/optimized/laser-proctology/laser-hero-400w.webp",
+          "width": 400,
+          "height": 225,
+          "bytes": 23826,
+          "format": "webp",
+          "preservedOriginalFormat": false
+        },
+        {
+          "path": "assets/optimized/laser-proctology/laser-hero-800w.webp",
+          "width": 800,
+          "height": 450,
+          "bytes": 63048,
+          "format": "webp",
+          "preservedOriginalFormat": false
+        },
+        {
+          "path": "assets/optimized/laser-proctology/laser-hero-1200w.webp",
+          "width": 1200,
+          "height": 675,
+          "bytes": 111996,
+          "format": "webp",
+          "preservedOriginalFormat": false
+        },
+        {
+          "path": "assets/optimized/laser-proctology/laser-hero-1672w.webp",
+          "width": 1672,
+          "height": 941,
+          "bytes": 178388,
           "format": "webp",
           "preservedOriginalFormat": false
         }
