@@ -184,7 +184,7 @@ export function GeneralSurgeryPage() {
         <div className="relative mx-auto grid max-w-7xl items-center gap-gutter-xl lg:grid-cols-12 md:px-gutter-xl">
           <div className="flex flex-col gap-gutter-md lg:col-span-6">
             <nav
-              aria-label="Breadcrumb"
+              aria-label={pickText(SHARED_COPY.a11yBreadcrumb, lang)}
               className="hidden md:flex flex-wrap items-center gap-1.5 font-label text-label-sm text-on-surface-variant"
             >
               <Link to={ROUTES.home} className="hover:text-primary">

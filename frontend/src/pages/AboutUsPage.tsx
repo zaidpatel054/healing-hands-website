@@ -3,6 +3,7 @@ import { ImageWithFallback } from "../components/ui/ImageWithFallback";
 import { SeoHead } from "../components/ui/SeoHead";
 import { HOSPITAL_CONFIG, ROUTES, STITCH_IMAGES } from "../config/hospital";
 import { useLanguage } from "../context/useLanguage";
+import { SHARED_COPY, pickText } from "../data/i18n";
 
 export function AboutUsPage() {
   const { lang } = useLanguage();
@@ -36,7 +37,7 @@ export function AboutUsPage() {
         <div className="mx-auto max-w-4xl md:px-gutter-xl flex flex-col gap-gutter-md md:gap-gutter-lg">
           <ImageWithFallback
             src={STITCH_IMAGES.heroCare}
-            alt="AI-generated concept image of the Healing Hands hospital exterior"
+            alt={pickText(SHARED_COPY.hospitalExteriorAlt, lang)}
             priority
             className="aspect-[4/3] md:aspect-[16/9] w-full rounded-lg border border-outline-variant object-cover"
           />

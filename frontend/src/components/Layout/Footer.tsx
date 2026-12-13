@@ -24,7 +24,7 @@ export function Footer() {
                 sizes="120px"
                 width={400}
                 height={362}
-                alt="Healing Hands Logo"
+                alt={pickText(SHARED_COPY.hospitalLogoShortAlt, lang)}
                 loading="lazy"
                 decoding="async"
                 className="h-9 w-auto object-contain"
@@ -131,8 +131,17 @@ export function Footer() {
 
       <div className="mx-auto max-w-7xl px-gutter-md md:px-gutter-xl mt-gutter-xl pt-gutter-lg border-t border-primary-container/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
         <p className="font-body text-body-sm text-primary-container">
-          © {new Date().getFullYear()} {HOSPITAL_CONFIG.name},{" "}
-          {HOSPITAL_CONFIG.city}. All rights reserved.
+          {lang === "kn" ? (
+            <>
+              © {new Date().getFullYear()} {HOSPITAL_CONFIG.name}, ವಿಜಯಪುರ.
+              ಎಲ್ಲಾ ಹಕ್ಕುಗಳು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ.
+            </>
+          ) : (
+            <>
+              © {new Date().getFullYear()} {HOSPITAL_CONFIG.name},{" "}
+              {HOSPITAL_CONFIG.city}. All rights reserved.
+            </>
+          )}
         </p>
         <p className="font-body text-body-sm text-primary-container">
           {pickText(SHARED_COPY.footerDisclaimer, lang)}

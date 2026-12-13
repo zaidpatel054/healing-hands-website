@@ -343,54 +343,94 @@ export const LP_RECOVERY: { title: BilingualText; text: BilingualText }[] = [
   },
 ];
 
-export const LP_FAQS: { id: string; question: string; answer: string }[] = [
+export const LP_FAQS: { id: string; question: BilingualText; answer: BilingualText }[] = [
   {
     id: "lp-safe",
-    question: "Is laser treatment safe for piles and fissures?",
-    answer:
+    question: t(
+      "Is laser treatment safe for piles and fissures?",
+      "ಮೂಲವ್ಯಾಧಿ ಮತ್ತು ಫಿಶರ್‌ಗೆ ಲೇಸರ್ ಚಿಕಿತ್ಸೆ ಸುರಕ್ಷಿತವೇ?",
+    ),
+    answer: t(
       "Laser techniques are used in selected proctology procedures, and every procedure has risks. Your surgeon will assess the condition, explain the expected benefits and risks, and discuss whether a laser approach or conventional surgery is more appropriate for you.",
+      "ಆಯ್ದ ಪ್ರಾಕ್ಟಾಲಜಿ ಕ್ರಿಯೆಗಳಲ್ಲಿ ಲೇಸರ್ ತಂತ್ರಗಳನ್ನು ಬಳಸಲಾಗುತ್ತದೆ; ಪ್ರತಿ ಕ್ರಿಯೆಗೂ ಅಪಾಯಗಳಿರುತ್ತವೆ. ನಿಮ್ಮ ವೈದ್ಯರು ಸ್ಥಿತಿಯನ್ನು ಪರೀಕ್ಷಿಸಿ, ನಿರೀಕ್ಷಿತ ಪ್ರಯೋಜನಗಳು ಮತ್ತು ಅಪಾಯಗಳನ್ನು ವಿವರಿಸಿ, ಲೇಸರ್ ವಿಧಾನ ಅಥವಾ ಸಾಂಪ್ರದಾಯಿಕ ಶಸ್ತ್ರಚಿಕಿತ್ಸೆ ನಿಮಗೆ ಹೆಚ್ಚು ಸೂಕ್ತವೇ ಎಂದು ಚರ್ಚಿಸುತ್ತಾರೆ.",
+    ),
   },
   {
     id: "lp-pain",
-    question: "Will the procedure be painful?",
-    answer:
+    question: t(
+      "Will the procedure be painful?",
+      "ಕ್ರಿಯೆಯಲ್ಲಿ ನೋವು ಆಗುತ್ತದೆಯೇ?",
+    ),
+    answer: t(
       "The procedure itself is carried out under anaesthesia, so you should not feel pain during it. Afterwards, some soreness, swelling or discomfort is common and is managed with prescribed pain relief and stool softeners.",
+      "ಕ್ರಿಯೆಯನ್ನು ಅರಿವಳಿಕೆಯಲ್ಲಿ ನಡೆಸಲಾಗುತ್ತದೆ, ಆದ್ದರಿಂದ ಕ್ರಿಯೆಯ ಸಮಯದಲ್ಲಿ ನೋವು ಅನಿಸಬಾರದು. ನಂತರ ಸ್ವಲ್ಪ ನೋವು, ಊತ ಅಥವಾ ಅಸ್ವಸ್ಥತೆ ಸಾಮಾನ್ಯ; ಇದನ್ನು ಸೂಚಿಸಿದ ನೋವಿನಿವಾರಕ ಮತ್ತು ಮಲ ಮೃದುಗೊಳಿಸುವ ಔಷಧಿಗಳಿಂದ ನಿರ್ವಹಿಸಲಾಗುತ್ತದೆ.",
+    ),
   },
   {
     id: "lp-duration",
-    question: "How long does the procedure take, and will I stay overnight?",
-    answer:
+    question: t(
+      "How long does the procedure take, and will I stay overnight?",
+      "ಕ್ರಿಯೆಗೆ ಎಷ್ಟು ಸಮಯ ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ, ರಾತ್ರಿ ಉಳಿಯಬೇಕೇ?",
+    ),
+    answer: t(
       "Duration varies with the condition and technique. Some procedures are day-care, while others may need an overnight stay. Your surgeon will tell you what to expect for your specific procedure.",
+      "ಅವಧಿ ಸ್ಥಿತಿ ಮತ್ತು ತಂತ್ರವನ್ನು ಅವಲಂಬಿಸಿ ಬದಲಾಗುತ್ತದೆ. ಕೆಲವು ಕ್ರಿಯೆಗಳು ದಿನದ ಆರೈಕೆಯಲ್ಲಿ ಮುಗಿಯುತ್ತವೆ, ಇನ್ನು ಕೆಲವಕ್ಕೆ ರಾತ್ರಿ ಉಳಿಯುವಿಕೆ ಅಗತ್ಯವಾಗಬಹುದು. ನಿಮ್ಮ ನಿರ್ದಿಷ್ಟ ಕ್ರಿಯೆಗೆ ಏನನ್ನು ನಿರೀಕ್ಷಿಸಬೇಕು ಎಂದು ನಿಮ್ಮ ವೈದ್ಯರು ತಿಳಿಸುತ್ತಾರೆ.",
+    ),
   },
   {
     id: "lp-recurrence",
-    question: "Can the problem come back after laser treatment?",
-    answer:
+    question: t(
+      "Can the problem come back after laser treatment?",
+      "ಲೇಸರ್ ಚಿಕಿತ್ಸೆಯ ನಂತರ ಸಮಸ್ಯೆ ಮತ್ತೆ ಬರಬಹುದೇ?",
+    ),
+    answer: t(
       "Yes, recurrence is possible with any treatment for piles, fissure, fistula or pilonidal sinus. Constipation, straining, healing and the original condition all influence the risk, which is why follow-up and bowel habits matter.",
+      "ಹೌದು, ಮೂಲವ್ಯಾಧಿ, ಫಿಶರ್, ಫಿಸ್ಟುಲಾ ಅಥವಾ ಪೈಲೋನಿಡಲ್ ಸೈನಸ್‌ಗೆ ಯಾವುದೇ ಚಿಕಿತ್ಸೆಯ ನಂತರ ಮರುಕಳಿಸುವ ಸಾಧ್ಯತೆ ಇರುತ್ತದೆ. ಮಲಬದ್ಧತೆ, ಒತ್ತಡ, ಗುಣವಾಗುವಿಕೆ ಮತ್ತು ಮೂಲ ಸ್ಥಿತಿ — ಇವೆಲ್ಲ ಅಪಾಯದ ಮೇಲೆ ಪರಿಣಾಮ ಬೀರುತ್ತವೆ; ಆದ್ದರಿಂದ ಮುಂದಿನ ಭೇಟಿ ಮತ್ತು ಮಲ ವಿಸರ್ಜನೆಯ ಅಭ್ಯಾಸಗಳು ಮುಖ್ಯ.",
+    ),
   },
   {
     id: "lp-suitability",
-    question: "Can every case be treated with a laser?",
-    answer:
+    question: t(
+      "Can every case be treated with a laser?",
+      "ಎಲ್ಲಾ ಪ್ರಕರಣಗಳನ್ನೂ ಲೇಸರ್‌ನಿಂದ ಚಿಕಿತ್ಸಿಸಬಹುದೇ?",
+    ),
+    answer: t(
       "No. Suitability depends on the diagnosis, the size and position of the problem, previous surgery and the surrounding tissue. Conventional surgery remains the safer option in some situations.",
+      "ಇಲ್ಲ. ಸೂಕ್ತತೆಯು ರೋಗನಿರ್ಣಯ, ಸಮಸ್ಯೆಯ ಗಾತ್ರ ಮತ್ತು ಸ್ಥಾನ, ಹಿಂದಿನ ಶಸ್ತ್ರಚಿಕಿತ್ಸೆ ಮತ್ತು ಸುತ್ತಮುತ್ತಲಿನ ಅಂಗಾಂಶವನ್ನು ಅವಲಂಬಿಸಿರುತ್ತದೆ. ಕೆಲವು ಸಂದರ್ಭಗಳಲ್ಲಿ ಸಾಂಪ್ರದಾಯಿಕ ಶಸ್ತ್ರಚಿಕಿತ್ಸೆಯೇ ಸುರಕ್ಷಿತ ಆಯ್ಕೆಯಾಗಿರುತ್ತದೆ.",
+    ),
   },
   {
     id: "lp-difference",
-    question: "What is the difference between laser and conventional surgery?",
-    answer:
+    question: t(
+      "What is the difference between laser and conventional surgery?",
+      "ಲೇಸರ್ ಮತ್ತು ಸಾಂಪ್ರದಾಯಿಕ ಶಸ್ತ್ರಚಿಕಿತ್ಸೆಯ ನಡುವಿನ ವ್ಯತ್ಯಾಸವೇನು?",
+    ),
+    answer: t(
       "Laser techniques use focused light energy to divide or seal tissue, which may reduce bleeding during selected procedures. Conventional surgery uses excision with a scalpel or electrosurgical instruments. The better choice depends on your assessment.",
+      "ಲೇಸರ್ ತಂತ್ರಗಳು ಕೇಂದ್ರೀಕೃತ ಬೆಳಕಿನ ಶಕ್ತಿಯನ್ನು ಬಳಸಿ ಅಂಗಾಂಶವನ್ನು ಕತ್ತರಿಸುತ್ತವೆ ಅಥವಾ ಮುಚ್ಚುತ್ತವೆ; ಆಯ್ದ ಕ್ರಿಯೆಗಳಲ್ಲಿ ಇದು ರಕ್ತಸ್ರಾವವನ್ನು ಕಡಿಮೆ ಮಾಡಬಹುದು. ಸಾಂಪ್ರದಾಯಿಕ ಶಸ್ತ್ರಚಿಕಿತ್ಸೆಯಲ್ಲಿ ಸ್ಕಾಲ್ಪೆಲ್ ಅಥವಾ ವಿದ್ಯುತ್ ಶಸ್ತ್ರಚಿಕಿತ್ಸಾ ಉಪಕರಣಗಳಿಂದ ಅಂಗಾಂಶ ತೆಗೆಯಲಾಗುತ್ತದೆ. ಉತ್ತಮ ಆಯ್ಕೆ ನಿಮ್ಮ ಮೌಲ್ಯಮಾಪನವನ್ನು ಅವಲಂಬಿಸಿರುತ್ತದೆ.",
+    ),
   },
   {
     id: "lp-work",
-    question: "How soon can I return to work?",
-    answer:
+    question: t(
+      "How soon can I return to work?",
+      "ನಾನು ಎಷ್ಟು ಬೇಗ ಕೆಲಸಕ್ಕೆ ಮರಳಬಹುದು?",
+    ),
+    answer: t(
       "It depends on the procedure, your occupation and how you heal. Desk work may be possible sooner than heavy manual work. Your surgeon will advise a timeline based on your recovery.",
+      "ಇದು ಕ್ರಿಯೆ, ನಿಮ್ಮ ಉದ್ಯೋಗ ಮತ್ತು ಗುಣವಾಗುವಿಕೆಯನ್ನು ಅವಲಂಬಿಸಿರುತ್ತದೆ. ಕಚೇರಿ ಕೆಲಸಕ್ಕೆ ಭಾರೀ ದೈಹಿಕ ಕೆಲಸಕ್ಕಿಂತ ಬೇಗ ಮರಳಬಹುದು. ನಿಮ್ಮ ಚೇತರಿಕೆಯ ಆಧಾರದ ಮೇಲೆ ವೈದ್ಯರು ಸಮಯಾವಧಿಯನ್ನು ಸೂಚಿಸುತ್ತಾರೆ.",
+    ),
   },
   {
     id: "lp-bleeding",
-    question: "When should I see a doctor about bleeding or pain?",
-    answer:
+    question: t(
+      "When should I see a doctor about bleeding or pain?",
+      "ರಕ್ತಸ್ರಾವ ಅಥವಾ ನೋವಿನ ಬಗ್ಗೆ ಯಾವಾಗ ವೈದ್ಯರನ್ನು ಕಾಣಬೇಕು?",
+    ),
+    answer: t(
       "Do not ignore bleeding, a lump that comes out during bowel movements, persistent pain, discharge or a change in bowel habit. Arrange a consultation so the cause can be examined and discussed properly.",
+      "ರಕ್ತಸ್ರಾವ, ಮಲ ವಿಸರ್ಜನೆಯ ಸಮಯದಲ್ಲಿ ಹೊರಬರುವ ಗಂಟು, ನಿರಂತರ ನೋವು, ಸ್ರಾವ ಅಥವಾ ಮಲ ವಿಸರ್ಜನೆಯ ಅಭ್ಯಾಸದಲ್ಲಿ ಬದಲಾವಣೆಯನ್ನು ನಿರ್ಲಕ್ಷಿಸಬೇಡಿ. ಕಾರಣವನ್ನು ಪರೀಕ್ಷಿಸಿ ಸರಿಯಾಗಿ ಚರ್ಚಿಸಲು ಸಮಾಲೋಚನೆ ಏರ್ಪಡಿಸಿ.",
+    ),
   },
 ];
 

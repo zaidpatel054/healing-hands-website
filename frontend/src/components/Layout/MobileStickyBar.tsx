@@ -38,7 +38,7 @@ export function MobileStickyBar() {
 
   return (
     <nav
-      aria-label="Quick Contact Actions"
+      aria-label={pickText(SHARED_COPY.a11yQuickContact, lang)}
       className="fixed bottom-0 inset-x-0 z-50 md:hidden border-t border-outline-variant bg-surface px-gutter-sm pt-gutter-sm pb-[calc(0.5rem_+_env(safe-area-inset-bottom,0px))] grid grid-cols-2 gap-gutter-sm shadow-lg"
     >
       <a

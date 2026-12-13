@@ -172,7 +172,7 @@ export function HomePage() {
             <div className="overflow-hidden rounded-lg md:rounded-xl border border-outline-variant bg-surface-container-low md:shadow-md">
               <ImageWithFallback
                 src={STITCH_IMAGES.heroCare}
-                alt="AI-generated concept image of the Healing Hands hospital exterior"
+                alt={pickText(SHARED_COPY.hospitalExteriorAlt, lang)}
                 priority
                 className="aspect-[4/3] w-full object-cover"
               />
@@ -307,7 +307,7 @@ export function HomePage() {
                 <div>
                   <ImageWithFallback
                     src={cat.image}
-                    alt={cat.imageAlt}
+                    alt={pickText(cat.imageAlt, lang)}
                     className="aspect-[16/9] w-full object-cover"
                   />
                   <div className="p-gutter-md md:p-gutter-xl flex flex-col gap-2 md:gap-gutter-sm">
@@ -579,7 +579,7 @@ export function HomePage() {
               >
                 <ImageWithFallback
                   src={fac.image}
-                  alt={fac.imageAlt}
+                  alt={pickText(fac.imageAlt, lang)}
                   className="aspect-[4/3] w-full object-cover"
                 />
                 <div className="p-gutter-lg">
@@ -603,7 +603,7 @@ export function HomePage() {
               >
                 <ImageWithFallback
                   src={fac.image}
-                  alt={fac.imageAlt}
+                  alt={pickText(fac.imageAlt, lang)}
                   className="aspect-[16/9] w-full object-cover"
                 />
                 <div className="p-gutter-md">
@@ -899,7 +899,9 @@ export function HomePage() {
                       : "OPD & Consultation Hours"}
                   </h3>
                   <p className="font-body text-body-md text-on-surface-variant">
-                    {HOSPITAL_CONFIG.opdHoursDisplay}
+                    {lang === "kn"
+                      ? "[ಓಪಿಡಿ ಸಮಯದ ಮಾಹಿತಿ ಇಲ್ಲಿ ಸೇರಿಸಿ — ತುರ್ತು ಆರೈಕೆ ಲಭ್ಯವಿದೆ]"
+                      : HOSPITAL_CONFIG.opdHoursDisplay}
                   </p>
                 </div>
               </div>
@@ -930,7 +932,7 @@ export function HomePage() {
 
             <iframe
               id="map"
-              title="Healing Hands Multispeciality Hospital location"
+              title={pickText(SHARED_COPY.locationMapTitle, lang)}
               src={HOSPITAL_CONFIG.googleMapsEmbedUrl}
               className="h-48 w-full rounded-lg border border-outline-variant"
               style={{ border: 0 }}

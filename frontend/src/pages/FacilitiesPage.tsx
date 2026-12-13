@@ -52,7 +52,7 @@ export function FacilitiesPage() {
             >
               <ImageWithFallback
                 src={fac.image}
-                alt={fac.imageAlt}
+                alt={pickText(fac.imageAlt, lang)}
                 className="aspect-[16/9] w-full object-cover"
               />
               <div className="p-gutter-md md:p-gutter-lg">

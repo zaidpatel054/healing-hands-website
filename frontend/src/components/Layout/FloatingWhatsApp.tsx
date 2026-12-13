@@ -72,7 +72,7 @@ export function FloatingWhatsApp() {
       )}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Chat on WhatsApp"
+      aria-label={pickText(SHARED_COPY.a11yChatWhatsApp, lang)}
       aria-hidden={!visible}
       tabIndex={visible ? 0 : -1}
       className={`fixed bottom-[calc(1.5rem_+_env(safe-area-inset-bottom,0px))] right-[calc(1.5rem_+_env(safe-area-inset-right,0px))] z-50 hidden h-12 w-12 items-center justify-center rounded-full bg-secondary text-on-secondary shadow-lg transition-opacity duration-state-change hover:bg-on-secondary-container md:inline-flex lg:h-auto lg:w-auto lg:gap-gutter-sm lg:px-5 lg:py-3.5 ${

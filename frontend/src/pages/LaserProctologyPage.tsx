@@ -171,14 +171,13 @@ const LABELS = {
   ),
 };
 
-const FAQ_ITEMS = LP_FAQS.map((faq) => ({
-  id: faq.id,
-  question: faq.question,
-  answer: faq.answer,
-}));
-
 export function LaserProctologyPage() {
   const { lang } = useLanguage();
+  const faqItems = LP_FAQS.map((faq) => ({
+    id: faq.id,
+    question: pickText(faq.question, lang),
+    answer: pickText(faq.answer, lang),
+  }));
 
   const whatsappUrl = buildWhatsAppUrl(
     "Hello Healing Hands Hospital, I would like to enquire about laser surgery and proctology care.",
@@ -236,10 +235,10 @@ export function LaserProctologyPage() {
         "@type": "FAQPage",
         mainEntity: LP_FAQS.map((faq) => ({
           "@type": "Question",
-          name: faq.question,
+          name: faq.question.en,
           acceptedAnswer: {
             "@type": "Answer",
-            text: faq.answer,
+            text: faq.answer.en,
           },
         })),
       },
@@ -259,7 +258,7 @@ export function LaserProctologyPage() {
         <div className="mx-auto grid max-w-7xl items-center gap-gutter-xl md:px-gutter-xl lg:grid-cols-2">
           <div className="flex flex-col gap-gutter-md">
             <nav
-              aria-label="Breadcrumb"
+              aria-label={pickText(SHARED_COPY.a11yBreadcrumb, lang)}
               className="hidden items-center gap-1.5 font-label text-label-sm text-on-surface-variant md:flex"
             >
               <Link to={ROUTES.home} className="hover:text-primary">
@@ -737,7 +736,7 @@ export function LaserProctologyPage() {
               {pickText(LABELS.faqTitle, lang)}
             </h2>
           </div>
-          <AccordionGroup items={FAQ_ITEMS} defaultOpenId="lp-safe" />
+          <AccordionGroup items={faqItems} defaultOpenId="lp-safe" />
         </div>
       </section>
 

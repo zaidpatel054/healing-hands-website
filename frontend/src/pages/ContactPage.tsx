@@ -80,7 +80,9 @@ export function ContactPage() {
                   aria-hidden="true"
                 />
                 <p className="font-body text-body-sm md:text-body-md text-on-surface-variant tabular-nums">
-                  {HOSPITAL_CONFIG.opdHoursDisplay}
+                  {lang === "kn"
+                    ? "[ಓಪಿಡಿ ಸಮಯದ ಮಾಹಿತಿ ಇಲ್ಲಿ ಸೇರಿಸಿ — ತುರ್ತು ಆರೈಕೆ ಲಭ್ಯವಿದೆ]"
+                    : HOSPITAL_CONFIG.opdHoursDisplay}
                 </p>
               </div>
 
@@ -109,7 +111,7 @@ export function ContactPage() {
             </div>
 
             <iframe
-              title="Healing Hands Multispeciality Hospital location"
+              title={pickText(SHARED_COPY.locationMapTitle, lang)}
               src={HOSPITAL_CONFIG.googleMapsEmbedUrl}
               className="hidden md:block h-48 w-full rounded-lg border border-outline-variant"
               style={{ border: 0 }}

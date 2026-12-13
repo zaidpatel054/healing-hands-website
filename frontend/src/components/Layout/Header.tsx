@@ -76,7 +76,7 @@ export function Header() {
               sizes="176px"
               width={400}
               height={362}
-              alt="Healing Hands Multispeciality Hospital Logo"
+              alt={pickText(SHARED_COPY.hospitalLogoAlt, lang)}
               loading="eager"
               decoding="async"
               className="h-11 w-auto object-contain"
@@ -93,7 +93,7 @@ export function Header() {
 
         <nav
           ref={navRef}
-          aria-label="Primary Navigation"
+          aria-label={pickText(SHARED_COPY.a11yPrimaryNav, lang)}
           className="flex items-center gap-2"
         >
           {PRIMARY_NAV_ITEMS.map((item) => {
@@ -140,7 +140,11 @@ export function Header() {
                   </NavLink>
                   <button
                     type="button"
-                    aria-label={`Toggle ${item.label.en} menu`}
+                    aria-label={
+                      lang === "kn"
+                        ? `${item.label.kn} ಮೆನು ತೆರೆಯಿರಿ ಅಥವಾ ಮುಚ್ಚಿ`
+                        : `Toggle ${item.label.en} menu`
+                    }
                     aria-expanded={isOpen}
                     onClick={() =>
                       setDropdownState((prev) =>
@@ -192,7 +196,7 @@ export function Header() {
           <div
             className="inline-flex items-center rounded-full border border-outline-variant bg-surface-container-low p-1"
             role="group"
-            aria-label="Language Switcher"
+            aria-label={pickText(SHARED_COPY.a11yLanguageSwitcher, lang)}
           >
             <button
               type="button"
@@ -251,7 +255,7 @@ export function Header() {
               sizes="120px"
               width={400}
               height={362}
-              alt="Healing Hands Logo"
+              alt={pickText(SHARED_COPY.hospitalLogoShortAlt, lang)}
               loading="eager"
               decoding="async"
               className="h-9 w-auto shrink-0 object-contain"
@@ -271,7 +275,7 @@ export function Header() {
             <div
               className="inline-flex items-center rounded-full border border-outline-variant bg-surface-container-low p-0.5"
               role="group"
-              aria-label="Language Switcher"
+              aria-label={pickText(SHARED_COPY.a11yLanguageSwitcher, lang)}
             >
               <button
                 type="button"
@@ -307,7 +311,9 @@ export function Header() {
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-drawer"
               aria-label={
-                mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"
+                mobileMenuOpen
+                  ? pickText(SHARED_COPY.a11yCloseMenu, lang)
+                  : pickText(SHARED_COPY.a11yOpenMenu, lang)
               }
               data-component-id="button-icon"
               data-component-type="button"

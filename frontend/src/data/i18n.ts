@@ -48,4 +48,30 @@ export const SHARED_COPY = {
     en: "Medical information is for patient education and does not replace clinical consultation.",
     kn: "ವೈದ್ಯಕೀಯ ಮಾಹಿತಿಯು ರೋಗಿಗಳ ಶಿಕ್ಷಣಕ್ಕಾಗಿ ಮಾತ್ರವಾಗಿದ್ದು, ವೈದ್ಯರ ನೇರ ಸಮಾಲೋಚನೆಗೆ ಪರ್ಯಾಯವಲ್ಲ.",
   },
+  a11yPrimaryNav: { en: "Primary Navigation", kn: "ಮುಖ್ಯ ನ್ಯಾವಿಗೇಷನ್" },
+  a11yLanguageSwitcher: { en: "Language Switcher", kn: "ಭಾಷೆ ಬದಲಾವಣೆ" },
+  a11yOpenMenu: { en: "Open navigation menu", kn: "ನ್ಯಾವಿಗೇಷನ್ ಮೆನು ತೆರೆಯಿರಿ" },
+  a11yCloseMenu: { en: "Close navigation menu", kn: "ನ್ಯಾವಿಗೇಷನ್ ಮೆನು ಮುಚ್ಚಿ" },
+  a11yChatWhatsApp: { en: "Chat on WhatsApp", kn: "ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಚಾಟ್ ಮಾಡಿ" },
+  a11yBreadcrumb: { en: "Breadcrumb", kn: "ಬ್ರೆಡ್‌ಕ್ರಂಬ್" },
+  a11yQuickContact: {
+    en: "Quick Contact Actions",
+    kn: "ತ್ವರಿತ ಸಂಪರ್ಕ ಕ್ರಿಯೆಗಳು",
+  },
+  hospitalLogoAlt: {
+    en: "Healing Hands Multispeciality Hospital Logo",
+    kn: "ಹೀಲಿಂಗ್ ಹ್ಯಾಂಡ್ಸ್ ಮಲ್ಟಿಸ್ಪೆಷಾಲಿಟಿ ಆಸ್ಪತ್ರೆಯ ಲೋಗೋ",
+  },
+  hospitalLogoShortAlt: {
+    en: "Healing Hands Logo",
+    kn: "ಹೀಲಿಂಗ್ ಹ್ಯಾಂಡ್ಸ್ ಲೋಗೋ",
+  },
+  hospitalExteriorAlt: {
+    en: "AI-generated concept image of the Healing Hands hospital exterior",
+    kn: "ಹೀಲಿಂಗ್ ಹ್ಯಾಂಡ್ಸ್ ಆಸ್ಪತ್ರೆಯ ಹೊರನೋಟದ AI-ರಚಿತ ಕಲ್ಪನಾ ಚಿತ್ರ",
+  },
+  locationMapTitle: {
+    en: "Healing Hands Multispeciality Hospital location",
+    kn: "ಹೀಲಿಂಗ್ ಹ್ಯಾಂಡ್ಸ್ ಮಲ್ಟಿಸ್ಪೆಷಾಲಿಟಿ ಆಸ್ಪತ್ರೆಯ ಸ್ಥಳ",
+  },
 } as const;

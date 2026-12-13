@@ -8,7 +8,7 @@ export interface FacilityItem {
   homeDesc: BilingualText;
   pageDesc: BilingualText;
   image: string;
-  imageAlt: string;
+  imageAlt: BilingualText;
 }
 
 export const FACILITIES: FacilityItem[] = [
@@ -31,7 +31,10 @@ export const FACILITIES: FacilityItem[] = [
       kn: "ಶಸ್ತ್ರಚಿಕಿತ್ಸಾ ನಂತರದ ಮತ್ತು ತುರ್ತು ಚೇತರಿಕೆಗಾಗಿ ನಿರಂತರ ನಿಗಾ ಮತ್ತು ತರಬೇತಿ ಪಡೆದ ಶುಶ್ರೂಷಾ ಆರೈಕೆ.",
     },
     image: STITCH_IMAGES.facilityIcu,
-    imageAlt: "AI-generated concept image of an intensive care unit",
+    imageAlt: {
+      en: "AI-generated concept image of an intensive care unit",
+      kn: "ತೀವ್ರ ನಿಗಾ ಘಟಕದ AI-ರಚಿತ ಕಲ್ಪನಾ ಚಿತ್ರ",
+    },
   },
   {
     id: "modular-ot",
@@ -52,7 +55,10 @@ export const FACILITIES: FacilityItem[] = [
       kn: "ಆಧುನಿಕ ಅರಿವಳಿಕೆ ಮತ್ತು ನಿಗಾ ವ್ಯವಸ್ಥೆಗಳನ್ನು ಹೊಂದಿರುವ ಶುದ್ಧ ಶಸ್ತ್ರಚಿಕಿತ್ಸಾ ಪರಿಸರ.",
     },
     image: STITCH_IMAGES.facilityModularOt,
-    imageAlt: "AI-generated concept image of a modular operation theatre",
+    imageAlt: {
+      en: "AI-generated concept image of a modular operation theatre",
+      kn: "ಮಾಡ್ಯುಲರ್ ಆಪರೇಷನ್ ಥಿಯೇಟರ್‌ನ AI-ರಚಿತ ಕಲ್ಪನಾ ಚಿತ್ರ",
+    },
   },
   {
     id: "labour-ward",
@@ -73,7 +79,10 @@ export const FACILITIES: FacilityItem[] = [
       kn: "ಹೆರಿಗೆ ಮತ್ತು ಪ್ರಸೂತಿ ಬೆಂಬಲಕ್ಕಾಗಿ ಸ್ವಚ್ಛ, ಖಾಸಗಿ ಮಾತೃ ಆರೈಕೆ ಘಟಕ.",
     },
     image: STITCH_IMAGES.facilityLabourWard,
-    imageAlt: "AI-generated concept image of a labour ward",
+    imageAlt: {
+      en: "AI-generated concept image of a labour ward",
+      kn: "ಹೆರಿಗೆ ವಾರ್ಡ್‌ನ AI-ರಚಿತ ಕಲ್ಪನಾ ಚಿತ್ರ",
+    },
   },
   {
     id: "emergency-ward",
@@ -94,7 +103,10 @@ export const FACILITIES: FacilityItem[] = [
       kn: "ವ್ಯವಸ್ಥಿತ ಟ್ರಯೇಜ್, ತೀವ್ರ ಸ್ಥಿರೀಕರಣ ಮತ್ತು ತುರ್ತು ಒಳರೋಗಿ ತಪಾಸಣೆ.",
     },
     image: STITCH_IMAGES.facilityEmergencyWard,
-    imageAlt: "AI-generated concept image of emergency care",
+    imageAlt: {
+      en: "AI-generated concept image of emergency care",
+      kn: "ತುರ್ತು ಆರೈಕೆಯ AI-ರಚಿತ ಕಲ್ಪನಾ ಚಿತ್ರ",
+    },
   },
   {
     id: "special-rooms",
@@ -115,7 +127,10 @@ export const FACILITIES: FacilityItem[] = [
       kn: "ಶಸ್ತ್ರಚಿಕಿತ್ಸಾ ನಂತರದ ಶಾಂತ ವಿಶ್ರಾಂತಿಗಾಗಿ ಗಾಳಿ-ಬೆಳಕುಳ್ಳ ಖಾಸಗಿ ಕೊಠಡಿಗಳು.",
     },
     image: STITCH_IMAGES.facilitySpecialRoom,
-    imageAlt: "AI-generated concept image of an inpatient patient room",
+    imageAlt: {
+      en: "AI-generated concept image of an inpatient patient room",
+      kn: "ಒಳರೋಗಿ ಕೊಠಡಿಯ AI-ರಚಿತ ಕಲ್ಪನಾ ಚಿತ್ರ",
+    },
   },
   {
     id: "diagnostics",
@@ -136,6 +151,9 @@ export const FACILITIES: FacilityItem[] = [
       kn: "ಒಂದೇ ಸೂರಿನಡಿ ಪ್ರಯೋಗಾಲಯ ಪರೀಕ್ಷೆಗಳು ಮತ್ತು ರೋಗನಿರ್ಣಯ ಸೌಲಭ್ಯಗಳು.",
     },
     image: STITCH_IMAGES.facilityDiagnostics,
-    imageAlt: "AI-generated concept image of laboratory diagnostics",
+    imageAlt: {
+      en: "AI-generated concept image of laboratory diagnostics",
+      kn: "ಪ್ರಯೋಗಾಲಯ ತಪಾಸಣೆಯ AI-ರಚಿತ ಕಲ್ಪನಾ ಚಿತ್ರ",
+    },
   },
 ];

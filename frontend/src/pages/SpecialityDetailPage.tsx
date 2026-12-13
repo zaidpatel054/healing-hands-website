@@ -32,7 +32,7 @@ export function SpecialityDetailPage() {
       <section className="bg-surface-container-low px-gutter-md py-gutter-xl md:px-0 md:py-section-sm border-b border-outline-variant">
         <div className="mx-auto max-w-4xl md:px-gutter-xl flex flex-col gap-gutter-md">
           <nav
-            aria-label="Breadcrumb"
+            aria-label={pickText(SHARED_COPY.a11yBreadcrumb, lang)}
             className="hidden md:flex flex-wrap items-center gap-1.5 font-label text-label-sm text-on-surface-variant"
           >
             <Link to={ROUTES.home} className="hover:text-primary">
@@ -59,7 +59,7 @@ export function SpecialityDetailPage() {
           </p>
           <ImageWithFallback
             src={speciality.image}
-            alt={speciality.imageAlt}
+            alt={pickText(speciality.imageAlt, lang)}
             priority
             className="aspect-[16/9] w-full rounded-lg border border-outline-variant object-cover"
           />

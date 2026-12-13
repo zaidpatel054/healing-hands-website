@@ -1,5 +1,6 @@
 import { useEffect, type ReactNode } from "react";
 import { useLocation } from "react-router-dom";
+import { useLanguage } from "../../context/useLanguage";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { FloatingWhatsApp } from "./FloatingWhatsApp";
@@ -7,6 +8,7 @@ import { MobileStickyBar } from "./MobileStickyBar";
 
 export function Layout({ children }: { children: ReactNode }) {
   const { pathname, hash } = useLocation();
+  const { lang } = useLanguage();
 
   useEffect(() => {
     if (hash) {
@@ -25,7 +27,7 @@ export function Layout({ children }: { children: ReactNode }) {
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-primary focus:px-4 focus:py-2 focus:text-on-primary focus:font-label focus:text-label-md"
       >
-        Skip to main content
+        {lang === "kn" ? "ಮುಖ್ಯ ವಿಷಯಕ್ಕೆ ಹೋಗಿ" : "Skip to main content"}
       </a>
       <Header />
       <main id="main-content" className="flex-1">

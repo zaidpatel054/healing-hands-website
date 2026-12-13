@@ -47,7 +47,7 @@ export function TreatmentsPage() {
               <div>
                 <ImageWithFallback
                   src={cat.image}
-                  alt={cat.imageAlt}
+                  alt={pickText(cat.imageAlt, lang)}
                   priority
                   className="aspect-[16/9] w-full object-cover"
                 />

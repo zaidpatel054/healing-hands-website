@@ -11,7 +11,7 @@ export interface SurgicalCategory {
   mobileHomeDesc: BilingualText;
   hubDesc: BilingualText;
   image: string;
-  imageAlt: string;
+  imageAlt: BilingualText;
   accentBorderClass: string;
   badgeClass: string;
 }
@@ -45,7 +45,10 @@ export const SURGICAL_CATEGORIES: SurgicalCategory[] = [
       kn: "ಸಾಮಾನ್ಯ ಶಸ್ತ್ರಚಿಕಿತ್ಸೆ ಮತ್ತು ಸ್ತ್ರೀರೋಗ ವಿಭಾಗಗಳಲ್ಲಿ ಕೀಹೋಲ್ ಶಸ್ತ್ರಚಿಕಿತ್ಸಾ ತಂತ್ರಜ್ಞಾನಗಳು.",
     },
     image: STITCH_IMAGES.laparoscopic,
-    imageAlt: "AI-generated concept image of laparoscopic surgery",
+    imageAlt: {
+      en: "AI-generated concept image of laparoscopic surgery",
+      kn: "ಲ್ಯಾಪರೊಸ್ಕೋಪಿಕ್ ಶಸ್ತ್ರಚಿಕಿತ್ಸೆಯ AI-ರಚಿತ ಕಲ್ಪನಾ ಚಿತ್ರ",
+    },
     accentBorderClass: "border-primary/20",
     badgeClass: "bg-primary-container text-on-primary-container",
   },
@@ -77,8 +80,10 @@ export const SURGICAL_CATEGORIES: SurgicalCategory[] = [
       kn: "ಮೂಲವ್ಯಾಧಿ, ಫಿಶರ್, ಫಿಸ್ಟುಲಾ ಮತ್ತು ಪೈಲೋನಿಡಲ್ ಸೈನಸ್‌ಗೆ ಲೇಸರ್ ಮತ್ತು ಸಾಂಪ್ರದಾಯಿಕ ಚಿಕಿತ್ಸೆಗಳು.",
     },
     image: STITCH_IMAGES.laserHero,
-    imageAlt:
-      "AI-generated concept image of a surgeon performing laser surgery with a laser handpiece and endoscopic monitor",
+    imageAlt: {
+      en: "AI-generated concept image of a surgeon performing laser surgery with a laser handpiece and endoscopic monitor",
+      kn: "ಲೇಸರ್ ಹ್ಯಾಂಡ್‌ಪೀಸ್ ಮತ್ತು ಎಂಡೋಸ್ಕೋಪಿಕ್ ಮಾನಿಟರ್ ಬಳಸಿ ಲೇಸರ್ ಶಸ್ತ್ರಚಿಕಿತ್ಸೆ ನಡೆಸುತ್ತಿರುವ ವೈದ್ಯರ AI-ರಚಿತ ಕಲ್ಪನಾ ಚಿತ್ರ",
+    },
     accentBorderClass: "border-secondary/25",
     badgeClass: "bg-secondary-container text-on-secondary-container",
   },

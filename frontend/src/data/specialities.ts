@@ -23,7 +23,7 @@ export interface SpecialityItem {
   conditionsHeading: BilingualText;
   conditions: BilingualText[];
   image: string;
-  imageAlt: string;
+  imageAlt: BilingualText;
   whatsappText: string;
   icon: SpecialityIconName;
 }
@@ -76,7 +76,10 @@ export const SPECIALITIES: SpecialityItem[] = [
       },
     ],
     image: STITCH_IMAGES.surgicalConsultation,
-    imageAlt: "AI-generated concept image of a general surgery consultation",
+    imageAlt: {
+      en: "AI-generated concept image of a general surgery consultation",
+      kn: "ಸಾಮಾನ್ಯ ಶಸ್ತ್ರಚಿಕಿತ್ಸಾ ಸಮಾಲೋಚನೆಯ AI-ರಚಿತ ಕಲ್ಪನಾ ಚಿತ್ರ",
+    },
     whatsappText:
       "Hello Healing Hands Hospital, I would like to enquire about General Surgery.",
     icon: "surgical",
@@ -128,7 +131,10 @@ export const SPECIALITIES: SpecialityItem[] = [
       },
     ],
     image: "/assets/optimized/hospital/hh-010-gynaecology-consultation-319w.webp",
-    imageAlt: "AI-generated concept image of a gynaecology consultation",
+    imageAlt: {
+      en: "AI-generated concept image of a gynaecology consultation",
+      kn: "ಸ್ತ್ರೀರೋಗ ಸಮಾಲೋಚನೆಯ AI-ರಚಿತ ಕಲ್ಪನಾ ಚಿತ್ರ",
+    },
     whatsappText:
       "Hello Healing Hands Hospital, I would like to enquire about Gynaecology.",
     icon: "gynaecology",
@@ -180,7 +186,10 @@ export const SPECIALITIES: SpecialityItem[] = [
       },
     ],
     image: "/assets/optimized/hospital/hh-012-orthopaedics-joint-care-291w.webp",
-    imageAlt: "AI-generated concept image of orthopaedics and joint care",
+    imageAlt: {
+      en: "AI-generated concept image of orthopaedics and joint care",
+      kn: "ಮೂಳೆ ಮತ್ತು ಕೀಲು ಆರೈಕೆಯ AI-ರಚಿತ ಕಲ್ಪನಾ ಚಿತ್ರ",
+    },
     whatsappText:
       "Hello Healing Hands Hospital, I would like to enquire about Orthopaedics.",
     icon: "orthopaedics",
@@ -232,7 +241,10 @@ export const SPECIALITIES: SpecialityItem[] = [
       },
     ],
     image: "/assets/optimized/hospital/hh-014-general-medicine-consultation-327w.webp",
-    imageAlt: "AI-generated concept image of a general medicine consultation",
+    imageAlt: {
+      en: "AI-generated concept image of a general medicine consultation",
+      kn: "ಸಾಮಾನ್ಯ ವೈದ್ಯಕೀಯ ಸಮಾಲೋಚನೆಯ AI-ರಚಿತ ಕಲ್ಪನಾ ಚಿತ್ರ",
+    },
     whatsappText:
       "Hello Healing Hands Hospital, I would like to enquire about General Medicine.",
     icon: "medicine",
@@ -284,7 +296,10 @@ export const SPECIALITIES: SpecialityItem[] = [
       },
     ],
     image: "/assets/optimized/hospital/hh-015-paediatrics-child-care-320w.webp",
-    imageAlt: "AI-generated concept image of paediatric care",
+    imageAlt: {
+      en: "AI-generated concept image of paediatric care",
+      kn: "ಮಕ್ಕಳ ಆರೈಕೆಯ AI-ರಚಿತ ಕಲ್ಪನಾ ಚಿತ್ರ",
+    },
     whatsappText:
       "Hello Healing Hands Hospital, I would like to enquire about Paediatrics.",
     icon: "paediatrics",
@@ -336,7 +351,10 @@ export const SPECIALITIES: SpecialityItem[] = [
       },
     ],
     image: "/assets/optimized/hospital/hh-016-oncosurgery-consultation-294w.webp",
-    imageAlt: "AI-generated concept image of an oncosurgery consultation",
+    imageAlt: {
+      en: "AI-generated concept image of an oncosurgery consultation",
+      kn: "ಆಂಕೊಸರ್ಜರಿ ಸಮಾಲೋಚನೆಯ AI-ರಚಿತ ಕಲ್ಪನಾ ಚಿತ್ರ",
+    },
     whatsappText:
       "Hello Healing Hands Hospital, I would like to enquire about Oncosurgery.",
     icon: "oncosurgery",
