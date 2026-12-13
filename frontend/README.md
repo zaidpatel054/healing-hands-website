@@ -1,5 +1,19 @@
 # React + TypeScript + Vite
 
+## Launch feature flags
+
+Pages that are still templates are switched off in `src/config/features.ts`.
+While a speciality flag is `false`:
+
+- `/specialities/<slug>` renders the existing 404 page with a `noindex` robots
+  meta and no canonical URL;
+- the page is removed from the header dropdown, footer, specialities directory,
+  home page, doctor page and `public/sitemap.xml`.
+
+Set a flag to `true` only after the page has been reviewed (content, clinical
+accuracy, English + Kannada copy, responsive layout), and update
+`public/sitemap.xml` in the same change.
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:

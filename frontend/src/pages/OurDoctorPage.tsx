@@ -6,7 +6,7 @@ import { SpecialistNotice } from "../components/ui/SpecialistNotice";
 import { HOSPITAL_CONFIG, ROUTES } from "../config/hospital";
 import { useLanguage } from "../context/useLanguage";
 import { SHARED_COPY, pickText } from "../data/i18n";
-import { SPECIALITIES } from "../data/specialities";
+import { PUBLISHED_SPECIALITIES } from "../data/specialities";
 
 const EXPERTISE_ITEMS = [
   {
@@ -48,7 +48,8 @@ const VISITING_CARD_SUBTITLES: Record<string, { en: string; kn: string }> = {
 
 export function OurDoctorPage() {
   const { lang } = useLanguage();
-  const visitingSpecialities = SPECIALITIES.filter((s) => !s.isCore);
+  // Only pages that are published appear here; unpublished templates stay off.
+  const visitingSpecialities = PUBLISHED_SPECIALITIES.filter((s) => !s.isCore);
 
   return (
     <>

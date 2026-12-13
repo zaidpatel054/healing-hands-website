@@ -1,3 +1,4 @@
+import { isSpecialityPageEnabled } from "../config/features";
 import { STITCH_IMAGES } from "../config/hospital";
 import type { BilingualText } from "./i18n";
 
@@ -344,4 +345,20 @@ export const SPECIALITIES: SpecialityItem[] = [
 
 export function getSpecialityBySlug(slug: string): SpecialityItem | undefined {
   return SPECIALITIES.find((item) => item.slug === slug);
+}
+
+/**
+ * Specialities whose detail pages are published. Everything that lists
+ * specialities (navigation, footer, directory, home and doctor pages) should
+ * use this instead of `SPECIALITIES` so unpublished templates never leak.
+ */
+export const PUBLISHED_SPECIALITIES: SpecialityItem[] = SPECIALITIES.filter(
+  (item) => isSpecialityPageEnabled(item.slug)
+);
+
+export function getPublishedSpecialityBySlug(
+  slug: string
+): SpecialityItem | undefined {
+  const item = getSpecialityBySlug(slug);
+  return item && isSpecialityPageEnabled(item.slug) ? item : undefined;
 }

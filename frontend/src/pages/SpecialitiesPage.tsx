@@ -4,16 +4,21 @@ import { SeoHead } from "../components/ui/SeoHead";
 import { SpecialistNotice } from "../components/ui/SpecialistNotice";
 import { useLanguage } from "../context/useLanguage";
 import { SHARED_COPY, pickText } from "../data/i18n";
-import { SPECIALITIES } from "../data/specialities";
+import { PUBLISHED_SPECIALITIES } from "../data/specialities";
 
 export function SpecialitiesPage() {
   const { lang } = useLanguage();
+  const publishedTitles = PUBLISHED_SPECIALITIES.map((spec) => spec.title.en);
+  const publishedTitleList =
+    publishedTitles.length > 1
+      ? `${publishedTitles.slice(0, -1).join(", ")} and ${publishedTitles[publishedTitles.length - 1]}`
+      : (publishedTitles[0] ?? "our specialities");
 
   return (
     <>
       <SeoHead
         title="Our Specialities — Healing Hands Multispeciality Hospital"
-        description="Explore General Surgery led by Dr. Mohammed Saquib Patel alongside visiting specialist consultations in Gynaecology, Orthopaedics, General Medicine, Paediatrics, and Oncosurgery."
+        description={`Surgical and visiting consultant care at Healing Hands Multispeciality Hospital, Vijayapura: ${publishedTitleList}.`}
       />
 
       <section className="bg-surface-container-low px-gutter-md py-gutter-xl md:px-0 md:py-section-sm border-b border-outline-variant">
@@ -30,8 +35,8 @@ export function SpecialitiesPage() {
           </h1>
           <p className="font-body text-body-md md:text-body-lg text-on-surface-variant max-w-3xl">
             {lang === "kn"
-              ? "ಡಾ. ಮೊಹಮ್ಮದ್ ಸಾಕಿಬ್ ಪಟೇಲ್ ಅವರ ಶಸ್ತ್ರಚಿಕಿತ್ಸಾ ಆರೈಕೆ ಮತ್ತು ಐದು ವಿಭಾಗಗಳಲ್ಲಿ ತಜ್ಞ ವೈದ್ಯರ ಸಮಾಲೋಚನೆ."
-              : "Core surgical care led by Dr. Mohammed Saquib Patel alongside visiting specialist consultations across five disciplines."}
+              ? "ಡಾ. ಮೊಹಮ್ಮದ್ ಸಾಕಿಬ್ ಪಟೇಲ್ ಅವರ ಶಸ್ತ್ರಚಿಕಿತ್ಸಾ ಆರೈಕೆ ಮತ್ತು ಭೇಟಿ ನೀಡುವ ತಜ್ಞ ವೈದ್ಯರ ಸಮಾಲೋಚನೆ."
+              : "Core surgical care led by Dr. Mohammed Saquib Patel, alongside visiting specialist consultations by appointment."}
           </p>
         </div>
       </section>
@@ -41,7 +46,7 @@ export function SpecialitiesPage() {
           <SpecialistNotice variant="low" compact className="mb-gutter-md md:mb-gutter-xl" />
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md md:gap-gutter-lg">
-            {SPECIALITIES.map((spec) => (
+            {PUBLISHED_SPECIALITIES.map((spec) => (
               <Link
                 key={spec.slug}
                 to={spec.route}

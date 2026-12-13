@@ -9,6 +9,11 @@ interface SeoHeadProps {
   image?: string;
   /** Optional page-specific JSON-LD (for example breadcrumbs or a physician profile). */
   structuredData?: Record<string, unknown> | Record<string, unknown>[];
+  /**
+   * Keeps the page out of search results. Used by the 404 page and by routes
+   * that are switched off behind a feature flag.
+   */
+  noindex?: boolean;
 }
 
 function upsertMeta(selector: string, attrName: "name" | "property", attrValue: string, content: string) {
@@ -26,6 +31,7 @@ export function SeoHead({
   description,
   image,
   structuredData: pageStructuredData,
+  noindex = false,
 }: SeoHeadProps) {
   const { pathname } = useLocation();
 
@@ -64,6 +70,15 @@ export function SeoHead({
       document.head.appendChild(canonical);
     }
     canonical.setAttribute("href", canonicalUrl);
+
+    // Unpublished or missing pages must not be indexed, and must not advertise
+    // a canonical URL that search engines should keep.
+    if (noindex) {
+      upsertMeta('meta[name="robots"]', "name", "robots", "noindex, follow");
+      canonical.remove();
+    } else {
+      document.querySelector('meta[name="robots"]')?.remove();
+    }
 
     // Structured data using verified hospital facts only
     const ldId = "hh-hospital-jsonld";
@@ -119,7 +134,7 @@ export function SeoHead({
     } else if (existingPageLd) {
       existingPageLd.remove();
     }
-  }, [title, description, image, pathname, pageStructuredData]);
+  }, [title, description, image, pathname, pageStructuredData, noindex]);
 
   return null;
 }

@@ -1,6 +1,6 @@
 import { ROUTES } from "../config/hospital";
 import type { BilingualText } from "./i18n";
-import { SPECIALITIES } from "./specialities";
+import { PUBLISHED_SPECIALITIES } from "./specialities";
 
 export interface NavItem {
   to: string;
@@ -16,7 +16,7 @@ export const PRIMARY_NAV_ITEMS: NavItem[] = [
     label: { en: "Our Specialities", kn: "ವಿಭಾಗಗಳು" },
     children: [
       { to: ROUTES.specialities, label: { en: "All Specialities", kn: "ಎಲ್ಲಾ ವಿಭಾಗಗಳು" } },
-      ...SPECIALITIES.map((spec) => ({
+      ...PUBLISHED_SPECIALITIES.map((spec) => ({
         to: spec.route,
         label: spec.title,
       })),
@@ -50,7 +50,9 @@ export const MOBILE_DRAWER_ITEMS: { to: string; label: BilingualText }[] = [
 export const FOOTER_SURGICAL_LINKS: { to: string; label: BilingualText }[] = [
   { to: ROUTES.laparoscopic, label: { en: "Laparoscopic Surgery", kn: "ಲ್ಯಾಪರೊಸ್ಕೋಪಿಕ್ ಶಸ್ತ್ರಚಿಕಿತ್ಸೆ" } },
   { to: ROUTES.laserProctology, label: { en: "Laser Surgery & Proctology", kn: "ಲೇಸರ್ ಶಸ್ತ್ರಚಿಕಿತ್ಸೆ ಮತ್ತು ಪ್ರಾಕ್ಟಾಲಜಿ" } },
-  { to: "/specialities/general-surgery", label: { en: "General Surgery", kn: "ಸಾಮಾನ್ಯ ಶಸ್ತ್ರಚಿಕಿತ್ಸೆ" } },
-  { to: "/specialities/gynaecology", label: { en: "Gynaecology", kn: "ಸ್ತ್ರೀರೋಗ ವಿಭಾಗ" } },
-  { to: "/specialities/orthopaedics", label: { en: "Orthopaedics", kn: "ಮೂಳೆ ಮತ್ತು ಕೀಲು ವಿಭಾಗ" } },
+  // Only published speciality pages are linked; unpublished templates stay hidden.
+  ...PUBLISHED_SPECIALITIES.map((spec) => ({
+    to: spec.route,
+    label: spec.title,
+  })),
 ];

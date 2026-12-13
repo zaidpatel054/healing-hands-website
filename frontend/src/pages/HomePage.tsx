@@ -41,7 +41,7 @@ import {
   WHY_CHOOSE_ITEMS,
 } from "../data/faqs";
 import { SHARED_COPY, pickText } from "../data/i18n";
-import { SPECIALITIES } from "../data/specialities";
+import { PUBLISHED_SPECIALITIES } from "../data/specialities";
 import { SURGICAL_CATEGORIES } from "../data/treatments";
 
 const WHY_ICONS = [
@@ -472,7 +472,7 @@ export function HomePage() {
 
           {/* Desktop 3-column grid */}
           <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
-            {SPECIALITIES.map((spec) => (
+            {PUBLISHED_SPECIALITIES.map((spec) => (
               <Link
                 key={spec.slug}
                 to={spec.route}
@@ -521,7 +521,7 @@ export function HomePage() {
 
           {/* Mobile compact list matching Stitch HomeMobile */}
           <div className="grid md:hidden grid-cols-1 gap-gutter-md">
-            {SPECIALITIES.map((spec) => (
+            {PUBLISHED_SPECIALITIES.map((spec) => (
               <Link
                 key={spec.slug}
                 to={spec.route}

@@ -12,6 +12,7 @@ export function NotFoundPage() {
       <SeoHead
         title="Page Not Found — Healing Hands Multispeciality Hospital"
         description="The requested page could not be found on Healing Hands Multispeciality Hospital website."
+        noindex
       />
       <section className="bg-surface px-gutter-md py-section-lg">
         <div className="mx-auto max-w-2xl text-center flex flex-col items-center gap-gutter-md">

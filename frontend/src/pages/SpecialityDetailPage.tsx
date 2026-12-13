@@ -10,13 +10,13 @@ import {
 } from "../config/hospital";
 import { useLanguage } from "../context/useLanguage";
 import { SHARED_COPY, pickText } from "../data/i18n";
-import { getSpecialityBySlug } from "../data/specialities";
+import { getPublishedSpecialityBySlug } from "../data/specialities";
 import { NotFoundPage } from "./NotFoundPage";
 
 export function SpecialityDetailPage() {
   const { slug = "" } = useParams();
   const { lang } = useLanguage();
-  const speciality = getSpecialityBySlug(slug);
+  const speciality = getPublishedSpecialityBySlug(slug);
 
   if (!speciality) {
     return <NotFoundPage />;
