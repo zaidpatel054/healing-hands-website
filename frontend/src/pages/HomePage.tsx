@@ -24,6 +24,7 @@ import { AppointmentEnquiryForm } from "../components/forms/AppointmentEnquiryFo
 import { AccordionGroup } from "../components/ui/Accordion";
 import { DoctorPortraitPlaceholder } from "../components/ui/DoctorPortraitPlaceholder";
 import { ImageWithFallback } from "../components/ui/ImageWithFallback";
+import { ConsentMap } from "../components/ui/ConsentMap";
 import { SeoHead } from "../components/ui/SeoHead";
 import { SpecialistNotice } from "../components/ui/SpecialistNotice";
 import { SpecialityIcon } from "../components/ui/SpecialityIcon";
@@ -930,15 +931,10 @@ export function HomePage() {
               </div>
             </div>
 
-            <iframe
+            <ConsentMap
               id="map"
               title={pickText(SHARED_COPY.locationMapTitle, lang)}
-              src={HOSPITAL_CONFIG.googleMapsEmbedUrl}
               className="h-48 w-full rounded-lg border border-outline-variant"
-              style={{ border: 0 }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="strict-origin-when-cross-origin"
             />
           </div>
 

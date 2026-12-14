@@ -1,7 +1,9 @@
 import { Suspense, lazy } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
+import { ConsentBanner } from "./components/Consent/ConsentBanner";
 import { Layout } from "./components/Layout/Layout";
 import { ROUTES } from "./config/hospital";
+import { ConsentProvider } from "./context/ConsentContext";
 import { LanguageProvider } from "./context/LanguageContext";
 import { HomePage } from "./pages/HomePage";
 
@@ -56,6 +58,11 @@ const PatientInformationPage = lazy(() =>
 const ContactPage = lazy(() =>
   import("./pages/ContactPage").then((m) => ({ default: m.ContactPage }))
 );
+const PrivacyPolicyPage = lazy(() =>
+  import("./pages/PrivacyPolicyPage").then((m) => ({
+    default: m.PrivacyPolicyPage,
+  }))
+);
 const NotFoundPage = lazy(() =>
   import("./pages/NotFoundPage").then((m) => ({ default: m.NotFoundPage }))
 );
@@ -70,58 +77,62 @@ function RouteFallback() {
 
 export default function App() {
   return (
-    <LanguageProvider>
-      <Layout>
-        <Suspense fallback={<RouteFallback />}>
-          <Routes>
-            <Route path={ROUTES.home} element={<HomePage />} />
-            <Route path={ROUTES.about} element={<AboutUsPage />} />
-            <Route path={ROUTES.doctor} element={<OurDoctorPage />} />
-            <Route path={ROUTES.specialities} element={<SpecialitiesPage />} />
-            <Route
-              path={ROUTES.generalSurgery}
-              element={<GeneralSurgeryPage />}
-            />
-            <Route path={ROUTES.gynaecology} element={<GynaecologyPage />} />
-            <Route
-              path={ROUTES.specialityDetail}
-              element={<SpecialityDetailPage />}
-            />
-            <Route path={ROUTES.treatments} element={<TreatmentsPage />} />
-            <Route
-              path={ROUTES.laparoscopic}
-              element={<LaparoscopicSurgeryPage />}
-            />
-            <Route
-              path={ROUTES.laserProctology}
-              element={<LaserProctologyPage />}
-            />
-            <Route path={ROUTES.facilities} element={<FacilitiesPage />} />
-            <Route
-              path={ROUTES.patientInfo}
-              element={<PatientInformationPage />}
-            />
-            <Route path={ROUTES.contact} element={<ContactPage />} />
+    <ConsentProvider>
+      <LanguageProvider>
+        <Layout>
+          <Suspense fallback={<RouteFallback />}>
+            <Routes>
+              <Route path={ROUTES.home} element={<HomePage />} />
+              <Route path={ROUTES.about} element={<AboutUsPage />} />
+              <Route path={ROUTES.doctor} element={<OurDoctorPage />} />
+              <Route path={ROUTES.specialities} element={<SpecialitiesPage />} />
+              <Route
+                path={ROUTES.generalSurgery}
+                element={<GeneralSurgeryPage />}
+              />
+              <Route path={ROUTES.gynaecology} element={<GynaecologyPage />} />
+              <Route
+                path={ROUTES.specialityDetail}
+                element={<SpecialityDetailPage />}
+              />
+              <Route path={ROUTES.treatments} element={<TreatmentsPage />} />
+              <Route
+                path={ROUTES.laparoscopic}
+                element={<LaparoscopicSurgeryPage />}
+              />
+              <Route
+                path={ROUTES.laserProctology}
+                element={<LaserProctologyPage />}
+              />
+              <Route path={ROUTES.facilities} element={<FacilitiesPage />} />
+              <Route
+                path={ROUTES.patientInfo}
+                element={<PatientInformationPage />}
+              />
+              <Route path={ROUTES.contact} element={<ContactPage />} />
+              <Route path={ROUTES.privacy} element={<PrivacyPolicyPage />} />
 
-            {/* Canonical redirects for legacy routes */}
-            <Route
-              path="/doctors"
-              element={<Navigate to={ROUTES.doctor} replace />}
-            />
-            <Route
-              path="/services"
-              element={<Navigate to={ROUTES.specialities} replace />}
-            />
-            <Route
-              path="/appointments"
-              element={<Navigate to={ROUTES.contact} replace />}
-            />
+              {/* Canonical redirects for legacy routes */}
+              <Route
+                path="/doctors"
+                element={<Navigate to={ROUTES.doctor} replace />}
+              />
+              <Route
+                path="/services"
+                element={<Navigate to={ROUTES.specialities} replace />}
+              />
+              <Route
+                path="/appointments"
+                element={<Navigate to={ROUTES.contact} replace />}
+              />
 
-            {/* 404 Catch-all */}
-            <Route path="*" element={<NotFoundPage />} />
-          </Routes>
-        </Suspense>
-      </Layout>
-    </LanguageProvider>
+              {/* 404 Catch-all */}
+              <Route path="*" element={<NotFoundPage />} />
+            </Routes>
+          </Suspense>
+        </Layout>
+        <ConsentBanner />
+      </LanguageProvider>
+    </ConsentProvider>
   );
 }

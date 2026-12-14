@@ -4,12 +4,15 @@ import {
   OPTIMIZED_LOGO,
   OPTIMIZED_LOGO_SRCSET,
 } from "../../config/optimizedImages";
+import { useConsent } from "../../context/useConsent";
 import { useLanguage } from "../../context/useLanguage";
 import { SHARED_COPY, pickText } from "../../data/i18n";
 import { FOOTER_SURGICAL_LINKS, MOBILE_DRAWER_ITEMS } from "../../data/navigation";
+import { CookiePreferencesButton } from "../Consent/CookiePreferencesButton";
 
 export function Footer() {
   const { lang, setLanguage } = useLanguage();
+  const { analyticsAvailable } = useConsent();
 
   return (
     <footer className="bg-on-primary-container text-on-primary py-gutter-xl md:py-section-lg border-t border-outline-variant">
@@ -130,19 +133,37 @@ export function Footer() {
       </div>
 
       <div className="mx-auto max-w-7xl px-gutter-md md:px-gutter-xl mt-gutter-xl pt-gutter-lg border-t border-primary-container/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
-        <p className="font-body text-body-sm text-primary-container">
-          {lang === "kn" ? (
-            <>
-              © {new Date().getFullYear()} {HOSPITAL_CONFIG.name}, ವಿಜಯಪುರ.
-              ಎಲ್ಲಾ ಹಕ್ಕುಗಳು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ.
-            </>
-          ) : (
-            <>
-              © {new Date().getFullYear()} {HOSPITAL_CONFIG.name},{" "}
-              {HOSPITAL_CONFIG.city}. All rights reserved.
-            </>
-          )}
-        </p>
+        <div className="flex flex-col gap-1">
+          <p className="font-body text-body-sm text-primary-container">
+            {lang === "kn" ? (
+              <>
+                © {new Date().getFullYear()} {HOSPITAL_CONFIG.name}, ವಿಜಯಪುರ.
+                ಎಲ್ಲಾ ಹಕ್ಕುಗಳು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ.
+              </>
+            ) : (
+              <>
+                © {new Date().getFullYear()} {HOSPITAL_CONFIG.name},{" "}
+                {HOSPITAL_CONFIG.city}. All rights reserved.
+              </>
+            )}
+          </p>
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-label text-label-sm">
+            <Link
+              to={ROUTES.privacy}
+              className="text-primary-container underline underline-offset-2 hover:text-on-primary transition-colors duration-state-change"
+            >
+              {lang === "kn" ? "ಗೌಪ್ಯತಾ ನೀತಿ" : "Privacy Policy"}
+            </Link>
+            {analyticsAvailable && (
+              <>
+                <span aria-hidden="true" className="text-primary-container/60">
+                  ·
+                </span>
+                <CookiePreferencesButton className="text-left text-primary-container underline underline-offset-2 hover:text-on-primary transition-colors duration-state-change cursor-pointer" />
+              </>
+            )}
+          </div>
+        </div>
         <p className="font-body text-body-sm text-primary-container">
           {pickText(SHARED_COPY.footerDisclaimer, lang)}
         </p>

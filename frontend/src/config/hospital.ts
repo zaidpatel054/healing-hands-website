@@ -56,6 +56,7 @@ export const ROUTES = {
   facilities: "/facilities",
   patientInfo: "/patient-information",
   contact: "/contact",
+  privacy: "/privacy-policy",
 } as const;
 
 /**

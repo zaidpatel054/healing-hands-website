@@ -1,5 +1,6 @@
 import { Clock, MapPin, MessageCircle, Navigation, Phone } from "lucide-react";
 import { AppointmentEnquiryForm } from "../components/forms/AppointmentEnquiryForm";
+import { ConsentMap } from "../components/ui/ConsentMap";
 import { SeoHead } from "../components/ui/SeoHead";
 import { HOSPITAL_CONFIG, buildWhatsAppUrl } from "../config/hospital";
 import { useLanguage } from "../context/useLanguage";
@@ -110,14 +111,9 @@ export function ContactPage() {
               </div>
             </div>
 
-            <iframe
+            <ConsentMap
               title={pickText(SHARED_COPY.locationMapTitle, lang)}
-              src={HOSPITAL_CONFIG.googleMapsEmbedUrl}
               className="hidden md:block h-48 w-full rounded-lg border border-outline-variant"
-              style={{ border: 0 }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="strict-origin-when-cross-origin"
             />
           </div>
         </div>
