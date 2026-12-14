@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { ArrowLeft, ChevronDown, Menu, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import { ROUTES } from "../../config/hospital";
 import {
   OPTIMIZED_LOGO,
@@ -44,18 +44,21 @@ export function Header() {
     };
   }, []);
 
+  /**
+   * Parents for the compact header. Reduced to a plain back arrow so the brand
+   * lockup, which is the home affordance, can stay visible at every width.
+   * Derived from the route rather than history, so visitors arriving from a
+   * search result still get a sensible destination.
+   */
   const mobileBackInfo = (() => {
-    if (pathname.startsWith("/specialities/")) {
-      return {
-        to: ROUTES.specialities,
-        label: pickText(SHARED_COPY.navSpecialities, lang),
-      };
+    if (pathname.startsWith(`${ROUTES.specialities}/`)) {
+      return { to: ROUTES.specialities, label: SHARED_COPY.navSpecialities };
     }
-    if (pathname.startsWith("/treatments/")) {
-      return {
-        to: ROUTES.treatments,
-        label: lang === "kn" ? "ಶಸ್ತ್ರಚಿಕಿತ್ಸೆ" : "Surgeries",
-      };
+    if (pathname.startsWith(`${ROUTES.treatments}/`)) {
+      return { to: ROUTES.treatments, label: SHARED_COPY.navTreatments };
+    }
+    if (pathname !== ROUTES.home) {
+      return { to: ROUTES.home, label: SHARED_COPY.navHome };
     }
     return null;
   })();
@@ -68,24 +71,24 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-outline-variant bg-surface">
       {/* DESKTOP HEADER — only from 1360px, where the full navigation row fits */}
-      <div className="hidden min-[1360px]:flex mx-auto w-full max-w-[1360px] items-center justify-between gap-gutter-md px-gutter-xl py-3">
-        <Link to={ROUTES.home} className="flex items-center gap-3 shrink-0">
-            <img
-              src={OPTIMIZED_LOGO}
-              srcSet={OPTIMIZED_LOGO_SRCSET}
-              sizes="176px"
-              width={400}
-              height={362}
-              alt={pickText(SHARED_COPY.hospitalLogoAlt, lang)}
-              loading="eager"
-              decoding="async"
-              className="h-11 w-auto object-contain"
-            />
+      <div className="hidden min-[1360px]:grid mx-auto w-full max-w-[1360px] grid-cols-[auto_1fr_auto] items-center gap-gutter-lg px-gutter-lg min-[1440px]:px-gutter-xl py-3.5">
+        <Link to={ROUTES.home} className="flex shrink-0 items-center gap-3">
+          <img
+            src={OPTIMIZED_LOGO}
+            srcSet={OPTIMIZED_LOGO_SRCSET}
+            sizes="176px"
+            width={400}
+            height={362}
+            alt={pickText(SHARED_COPY.hospitalLogoAlt, lang)}
+            loading="eager"
+            decoding="async"
+            className="h-10 w-auto object-contain"
+          />
           <div className="flex flex-col">
-            <span className="font-headline text-title-md text-brand-navy leading-tight">
+            <span className="font-headline text-title-md leading-tight text-brand-navy">
               {pickText(SHARED_COPY.brandName, lang)}
             </span>
-            <span className="font-label text-label-sm text-secondary tracking-wide">
+            <span className="mt-0.5 font-label text-label-sm tracking-[0.08em] text-secondary">
               {pickText(SHARED_COPY.brandSub, lang)}
             </span>
           </div>
@@ -94,12 +97,13 @@ export function Header() {
         <nav
           ref={navRef}
           aria-label={pickText(SHARED_COPY.a11yPrimaryNav, lang)}
-          className="flex items-center gap-2"
+          className="flex min-w-0 items-center justify-center gap-0.5 min-[1440px]:gap-1"
         >
-          {PRIMARY_NAV_ITEMS.map((item) => {
+          {PRIMARY_NAV_ITEMS.map((item, index) => {
             const active = isNavItemActive(item.to);
             const hasChildren = Boolean(item.children && item.children.length > 0);
             const isOpen = openDropdown === item.to;
+            const menuId = `nav-dropdown-${index}`;
 
             if (!hasChildren) {
               return (
@@ -107,10 +111,10 @@ export function Header() {
                   key={item.to}
                   to={item.to}
                   end={item.to === ROUTES.home}
-                  className={`font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ${
+                  className={`inline-flex items-center whitespace-nowrap rounded-full px-3 py-2 font-label text-label-md transition-colors duration-state-change min-[1440px]:px-3.5 ${
                     active
-                      ? "text-primary border-b-2 border-primary pb-0.5"
-                      : "text-on-surface-variant hover:text-primary"
+                      ? "bg-surface-container text-brand-navy"
+                      : "text-on-surface-variant hover:bg-surface-container-low hover:text-brand-navy"
                   }`}
                 >
                   {pickText(item.label, lang)}
@@ -127,13 +131,19 @@ export function Header() {
                 }
                 onMouseLeave={() => setDropdownState(null)}
               >
-                <div className="flex items-center gap-0.5">
+                <div
+                  className={`flex items-center rounded-full transition-colors duration-state-change ${
+                    active || isOpen
+                      ? "bg-surface-container"
+                      : "hover:bg-surface-container-low"
+                  }`}
+                >
                   <NavLink
                     to={item.to}
-                    className={`font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ${
-                      active
-                        ? "text-primary border-b-2 border-primary pb-0.5"
-                        : "text-on-surface-variant hover:text-primary"
+                    className={`inline-flex items-center whitespace-nowrap py-2 pl-3 pr-1 font-label text-label-md transition-colors duration-state-change min-[1440px]:pl-3.5 ${
+                      active || isOpen
+                        ? "text-brand-navy"
+                        : "text-on-surface-variant hover:text-brand-navy"
                     }`}
                   >
                     {pickText(item.label, lang)}
@@ -146,6 +156,7 @@ export function Header() {
                         : `Toggle ${item.label.en} menu`
                     }
                     aria-expanded={isOpen}
+                    aria-controls={menuId}
                     onClick={() =>
                       setDropdownState((prev) =>
                         prev && prev.key === item.to && prev.path === pathname
@@ -153,10 +164,14 @@ export function Header() {
                           : { key: item.to, path: pathname }
                       )
                     }
-                    className="p-0.5 text-on-surface-variant hover:text-primary cursor-pointer"
+                    className={`mr-1 inline-flex h-8 w-6 items-center justify-center rounded-full transition-colors duration-state-change hover:text-brand-navy cursor-pointer min-[1440px]:mr-1.5 ${
+                      active || isOpen
+                        ? "text-brand-navy"
+                        : "text-on-surface-variant"
+                    }`}
                   >
                     <ChevronDown
-                      size={15}
+                      size={16}
                       className={`transition-transform duration-state-change ${
                         isOpen ? "rotate-180" : ""
                       }`}
@@ -166,24 +181,36 @@ export function Header() {
                 </div>
 
                 {isOpen && item.children && (
-                  <div className="absolute left-0 top-full pt-2 z-50 min-w-60">
-                    <div className="rounded-lg border border-outline-variant bg-surface py-2 shadow-lg flex flex-col">
-                      {item.children.map((child, idx) => (
+                  <div
+                    id={menuId}
+                    className="absolute left-0 top-full z-50 pt-2"
+                  >
+                    <div className="flex w-max min-w-60 flex-col rounded-xl border border-outline-variant bg-surface p-2 shadow-[0_20px_45px_-20px_rgba(10,59,125,0.35)]">
+                      <span className="px-3 pb-1 pt-1.5 font-label text-label-sm uppercase tracking-[0.1em] text-secondary">
+                        {pickText(item.label, lang)}
+                      </span>
+                      {item.children.map((child) => (
                         <Link
                           key={child.to}
                           to={child.to}
                           onClick={() => setDropdownState(null)}
-                          className={`px-4 py-2 font-label text-label-md transition-colors duration-state-change ${
-                            idx === 0
-                              ? "text-primary font-semibold border-b border-outline-variant mb-1 pb-2.5"
-                              : pathname === child.to
-                                ? "bg-surface-container-low text-primary"
-                                : "text-on-surface hover:bg-surface-container-low hover:text-primary"
+                          className={`rounded-lg px-3 py-2.5 font-label text-label-md transition-colors duration-state-change ${
+                            pathname === child.to
+                              ? "bg-surface-container text-brand-navy"
+                              : "text-on-surface hover:bg-surface-container-low hover:text-brand-navy"
                           }`}
                         >
                           {pickText(child.label, lang)}
                         </Link>
                       ))}
+                      <Link
+                        to={item.to}
+                        onClick={() => setDropdownState(null)}
+                        className="mt-1 flex items-center justify-between gap-3 rounded-lg border-t border-outline-variant px-3 pb-1.5 pt-2.5 font-label text-label-sm text-primary transition-colors duration-state-change hover:bg-surface-container-low"
+                      >
+                        <span>{lang === "kn" ? "ಎಲ್ಲವನ್ನೂ ನೋಡಿ" : "View all"}</span>
+                        <ArrowRight size={14} aria-hidden="true" />
+                      </Link>
                     </div>
                   </div>
                 )}
@@ -192,9 +219,9 @@ export function Header() {
           })}
         </nav>
 
-        <div className="flex items-center gap-gutter-md shrink-0">
+        <div className="flex shrink-0 items-center gap-gutter-lg">
           <div
-            className="inline-flex items-center rounded-full border border-outline-variant bg-surface-container-low p-1"
+            className="inline-flex items-center rounded-full border border-outline-variant bg-surface"
             role="group"
             aria-label={pickText(SHARED_COPY.a11yLanguageSwitcher, lang)}
           >
@@ -202,22 +229,23 @@ export function Header() {
               type="button"
               onClick={() => setLanguage("en")}
               aria-pressed={lang === "en"}
-              className={`-my-2.5 inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-3 py-1 font-label text-label-sm transition-colors duration-state-change cursor-pointer ${
+              className={`inline-flex min-h-11 items-center justify-center rounded-l-full px-3.5 font-label text-label-sm transition-colors duration-state-change cursor-pointer ${
                 lang === "en"
-                  ? "bg-primary text-on-primary"
-                  : "text-on-surface-variant hover:text-on-surface"
+                  ? "bg-surface-container text-brand-navy"
+                  : "text-on-surface-variant hover:bg-surface-container-low hover:text-brand-navy"
               }`}
             >
               EN
             </button>
+            <span aria-hidden="true" className="h-4 w-px bg-outline-variant" />
             <button
               type="button"
               onClick={() => setLanguage("kn")}
               aria-pressed={lang === "kn"}
-              className={`-my-2.5 inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-3 py-1 font-label text-label-sm transition-colors duration-state-change cursor-pointer ${
+              className={`inline-flex min-h-11 items-center justify-center rounded-r-full px-3.5 font-label text-label-sm transition-colors duration-state-change cursor-pointer ${
                 lang === "kn"
-                  ? "bg-primary text-on-primary"
-                  : "text-on-surface-variant hover:text-on-surface"
+                  ? "bg-surface-container text-brand-navy"
+                  : "text-on-surface-variant hover:bg-surface-container-low hover:text-brand-navy"
               }`}
             >
               ಕನ್ನಡ
@@ -229,7 +257,7 @@ export function Header() {
             data-component-id="button-primary"
             data-component-type="button"
             data-component-variant="primary"
-            className="inline-flex items-center justify-center gap-gutter-sm rounded bg-primary px-gutter-lg py-3 font-label text-label-lg text-on-primary shadow-sm transition-colors duration-state-change ease-state-change hover:bg-on-primary-container whitespace-nowrap"
+            className="inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded bg-primary px-5 py-2.5 font-label text-label-lg text-on-primary shadow-sm transition-colors duration-state-change ease-state-change hover:bg-on-primary-container"
           >
             <span>{pickText(SHARED_COPY.ctaBookShort, lang)}</span>
           </Link>
@@ -239,37 +267,49 @@ export function Header() {
       {/* MOBILE & TABLET HEADER — up to 1359px */}
       <div className="min-[1360px]:hidden">
         <div className="flex items-center justify-between gap-gutter-sm px-gutter-md py-3">
-          {mobileBackInfo ? (
+          <div className="flex min-w-0 items-center gap-1 min-[400px]:gap-2">
+            {mobileBackInfo && (
+              <Link
+                to={mobileBackInfo.to}
+                aria-label={
+                  lang === "kn"
+                    ? `${pickText(mobileBackInfo.label, lang)} — ಹಿಂದಕ್ಕೆ ಹೋಗಿ`
+                    : `Back to ${pickText(mobileBackInfo.label, lang)}`
+                }
+                className="-ml-3 inline-flex h-11 w-10 shrink-0 items-center justify-center rounded-full text-primary transition-colors duration-state-change ease-state-change hover:bg-surface-container-low active:bg-surface-container min-[400px]:w-11"
+              >
+                <ArrowLeft size={20} aria-hidden="true" />
+              </Link>
+            )}
             <Link
-              to={mobileBackInfo.to}
-              className="inline-flex items-center gap-1.5 font-label text-label-lg text-primary min-w-0"
+              to={ROUTES.home}
+              className="flex min-h-11 min-w-0 items-center gap-1 min-[400px]:gap-2"
             >
-              <ArrowLeft size={18} className="shrink-0" aria-hidden="true" />
-              <span className="truncate">{mobileBackInfo.label}</span>
-            </Link>
-          ) : (
-            <Link to={ROUTES.home} className="flex items-center gap-2.5 min-w-0">
-            <img
-              src={OPTIMIZED_LOGO}
-              srcSet={OPTIMIZED_LOGO_SRCSET}
-              sizes="120px"
-              width={400}
-              height={362}
-              alt={pickText(SHARED_COPY.hospitalLogoShortAlt, lang)}
-              loading="eager"
-              decoding="async"
-              className="h-9 w-auto shrink-0 object-contain"
-            />
-              <div className="flex flex-col min-w-0">
-                <span className="font-headline text-title-md text-brand-navy leading-tight truncate">
+              <img
+                src={OPTIMIZED_LOGO}
+                srcSet={OPTIMIZED_LOGO_SRCSET}
+                sizes="120px"
+                width={400}
+                height={362}
+                alt={pickText(SHARED_COPY.hospitalLogoShortAlt, lang)}
+                loading="eager"
+                decoding="async"
+                className="h-8 w-auto shrink-0 object-contain min-[400px]:h-9"
+              />
+              <div className="hidden min-w-0 flex-col min-[340px]:flex">
+                <span className="font-headline text-[14px] text-brand-navy leading-tight truncate min-[400px]:text-title-md">
                   {pickText(SHARED_COPY.brandName, lang)}
                 </span>
-                <span className="font-label text-label-sm text-secondary leading-tight truncate">
+                <span
+                  className={`font-label text-label-sm text-secondary leading-tight truncate ${
+                    mobileBackInfo ? "hidden min-[400px]:block" : ""
+                  }`}
+                >
                   {pickText(SHARED_COPY.brandSub, lang)}
                 </span>
               </div>
             </Link>
-          )}
+          </div>
 
           <div className="flex items-center gap-gutter-sm shrink-0">
             <div

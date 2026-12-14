@@ -812,17 +812,10 @@ export function HomePage() {
           </div>
 
           <div className="hidden md:block">
-            <AccordionGroup
-              items={desktopFaqs}
-              defaultOpenId="book-appointment"
-            />
+            <AccordionGroup items={desktopFaqs} />
           </div>
           <div className="md:hidden">
-            <AccordionGroup
-              items={mobileFaqs}
-              defaultOpenId="m-book-appointment"
-              compact
-            />
+            <AccordionGroup items={mobileFaqs} compact />
           </div>
         </div>
       </section>
