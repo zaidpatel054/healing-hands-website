@@ -18,12 +18,14 @@ import {
   Stethoscope,
   UserCheck,
   Users,
+  type LucideIcon,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { AppointmentEnquiryForm } from "../components/forms/AppointmentEnquiryForm";
 import { AccordionGroup } from "../components/ui/Accordion";
 import { DoctorPortraitPlaceholder } from "../components/ui/DoctorPortraitPlaceholder";
 import { ImageWithFallback } from "../components/ui/ImageWithFallback";
+import { SnapCarousel } from "../components/ui/SnapCarousel";
 import { ConsentMap } from "../components/ui/ConsentMap";
 import { SeoHead } from "../components/ui/SeoHead";
 import { SpecialistNotice } from "../components/ui/SpecialistNotice";
@@ -41,7 +43,7 @@ import {
   TESTIMONIAL_PLACEHOLDERS,
   WHY_CHOOSE_ITEMS,
 } from "../data/faqs";
-import { SHARED_COPY, pickText } from "../data/i18n";
+import { SHARED_COPY, pickText, type BilingualText } from "../data/i18n";
 import { PUBLISHED_SPECIALITIES } from "../data/specialities";
 import { SURGICAL_CATEGORIES } from "../data/treatments";
 
@@ -53,6 +55,94 @@ const WHY_ICONS = [
   Heart,
   CalendarCheck,
 ];
+
+interface TrustCardItem {
+  id: string;
+  Icon: LucideIcon;
+  tone: "primary" | "secondary";
+  title: BilingualText;
+  description: BilingualText;
+}
+
+const TRUST_CARDS: TrustCardItem[] = [
+  {
+    id: "surgeon",
+    Icon: UserCheck,
+    tone: "primary",
+    title: {
+      en: "Led by Dr. Mohammed Saquib Patel",
+      kn: "ಡಾ. ಮೊಹಮ್ಮದ್ ಸಾಕಿಬ್ ಪಟೇಲ್ ನೇತೃತ್ವ",
+    },
+    description: {
+      en: HOSPITAL_CONFIG.leadSurgeon.credentials,
+      kn: HOSPITAL_CONFIG.leadSurgeon.credentials,
+    },
+  },
+  {
+    id: "surgical-expertise",
+    Icon: Activity,
+    tone: "secondary",
+    title: {
+      en: "Advanced Surgical Expertise",
+      kn: "ಸುಧಾರಿತ ಶಸ್ತ್ರಚಿಕಿತ್ಸಾ ಪರಿಣತಿ",
+    },
+    description: {
+      en: "Laparoscopic & laser procedures",
+      kn: "ಲ್ಯಾಪರೊಸ್ಕೋಪಿಕ್ ಮತ್ತು ಲೇಸರ್ ಚಿಕಿತ್ಸೆಗಳು",
+    },
+  },
+  {
+    id: "consultations",
+    Icon: Stethoscope,
+    tone: "primary",
+    title: {
+      en: "Multispeciality Consultations",
+      kn: "ಮಲ್ಟಿಸ್ಪೆಷಾಲಿಟಿ ಸಮಾಲೋಚನೆಗಳು",
+    },
+    description: {
+      en: "Coordinated visiting specialists",
+      kn: "ಭೇಟಿ ನೀಡುವ ತಜ್ಞ ವೈದ್ಯರ ಸೇವೆ",
+    },
+  },
+  {
+    id: "patient-care",
+    Icon: HeartHandshake,
+    tone: "secondary",
+    title: {
+      en: "Patient-Centred Care",
+      kn: "ರೋಗಿ-ಕೇಂದ್ರಿತ ಆರೈಕೆ",
+    },
+    description: {
+      en: "Compassionate & clear guidance",
+      kn: "ಸಹಾನುಭೂತಿ ಮತ್ತು ಸ್ಪಷ್ಟ ಮಾರ್ಗದರ್ಶನ",
+    },
+  },
+];
+
+function TrustCard({ item, lang }: { item: TrustCardItem; lang: "en" | "kn" }) {
+  const { Icon } = item;
+  return (
+    <article className="flex h-full flex-row items-center gap-gutter-md rounded-lg border border-outline-variant bg-surface p-gutter-md shadow-sm md:flex-col md:items-start md:gap-gutter-sm md:p-gutter-lg">
+      <div
+        className={`flex h-10 w-10 md:h-11 md:w-11 shrink-0 items-center justify-center rounded-md ${
+          item.tone === "primary"
+            ? "bg-primary-container text-primary"
+            : "bg-secondary-container text-secondary"
+        }`}
+      >
+        <Icon size={22} aria-hidden="true" />
+      </div>
+      <div>
+        <p className="font-headline text-title-md text-on-surface text-balance">
+          {pickText(item.title, lang)}
+        </p>
+        <p className="font-body text-body-sm text-on-surface-variant md:mt-1">
+          {pickText(item.description, lang)}
+        </p>
+      </div>
+    </article>
+  );
+}
 
 export function HomePage() {
   const { lang } = useLanguage();
@@ -185,76 +275,45 @@ export function HomePage() {
       {/* SECTION B: TRUST AND EXPERTISE */}
       <section className="bg-surface-container-low px-gutter-md py-gutter-xl md:px-0 md:py-section-sm border-b border-outline-variant">
         <div className="mx-auto max-w-7xl md:px-gutter-xl">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md lg:gap-gutter-lg items-stretch">
-            <article className="flex h-full flex-row md:flex-col items-center md:items-start gap-gutter-md md:gap-gutter-sm rounded-lg border border-outline-variant bg-surface p-gutter-md md:p-gutter-lg shadow-sm">
-              <div className="flex h-10 w-10 md:h-11 md:w-11 shrink-0 items-center justify-center rounded-md bg-primary-container text-primary">
-                <UserCheck size={22} aria-hidden="true" />
-              </div>
-              <div>
-                <p className="font-headline text-title-md md:text-label-lg text-on-surface text-balance">
-                  {lang === "kn"
-                    ? "ಡಾ. ಮೊಹಮ್ಮದ್ ಸಾಕಿಬ್ ಪಟೇಲ್ ನೇತೃತ್ವ"
-                    : "Led by Dr. Mohammed Saquib Patel"}
-                </p>
-                <p className="font-body text-body-sm text-on-surface-variant md:mt-1">
-                  {HOSPITAL_CONFIG.leadSurgeon.credentials}
-                </p>
-              </div>
-            </article>
+          {/* Tablet and desktop keep the existing grid */}
+          <div className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md lg:gap-gutter-lg items-stretch">
+            {TRUST_CARDS.map((item) => (
+              <TrustCard key={item.id} item={item} lang={lang} />
+            ))}
+          </div>
 
-            <article className="flex h-full flex-row md:flex-col items-center md:items-start gap-gutter-md md:gap-gutter-sm rounded-lg border border-outline-variant bg-surface p-gutter-md md:p-gutter-lg shadow-sm">
-              <div className="flex h-10 w-10 md:h-11 md:w-11 shrink-0 items-center justify-center rounded-md bg-secondary-container text-secondary">
-                <Activity size={22} aria-hidden="true" />
+          {/* Mobile: continuously scrolling commitment cards (pauses on hover) */}
+          <div
+            role="region"
+            aria-label={
+              lang === "kn" ? "ನಮ್ಮ ಬದ್ಧತೆ" : "Our commitment"
+            }
+            className="sm:hidden"
+          >
+            <div className="-mx-gutter-md snap-x snap-mandatory overflow-x-auto overscroll-x-contain scroll-px-gutter-md px-gutter-md py-1 no-scrollbar motion-safe:overflow-hidden">
+              <div className="flex w-max motion-safe:animate-marquee hover:[animation-play-state:paused]">
+                <ul className="flex items-stretch">
+                  {TRUST_CARDS.map((item) => (
+                    <li
+                      key={item.id}
+                      className="mr-gutter-md w-[82vw] max-w-[20rem] shrink-0 snap-start"
+                    >
+                      <TrustCard item={item} lang={lang} />
+                    </li>
+                  ))}
+                </ul>
+                <ul aria-hidden="true" className="flex items-stretch motion-reduce:hidden">
+                  {TRUST_CARDS.map((item) => (
+                    <li
+                      key={`clone-${item.id}`}
+                      className="mr-gutter-md w-[82vw] max-w-[20rem] shrink-0"
+                    >
+                      <TrustCard item={item} lang={lang} />
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <div>
-                <p className="font-headline text-title-md text-on-surface">
-                  {lang === "kn"
-                    ? "ಸುಧಾರಿತ ಶಸ್ತ್ರಚಿಕಿತ್ಸಾ ಪರಿಣತಿ"
-                    : "Advanced Surgical Expertise"}
-                </p>
-                <p className="font-body text-body-sm text-on-surface-variant md:mt-1">
-                  {lang === "kn"
-                    ? "ಲ್ಯಾಪರೊಸ್ಕೋಪಿಕ್ ಮತ್ತು ಲೇಸರ್ ಚಿಕಿತ್ಸೆಗಳು"
-                    : "Laparoscopic & laser procedures"}
-                </p>
-              </div>
-            </article>
-
-            <article className="flex h-full flex-row md:flex-col items-center md:items-start gap-gutter-md md:gap-gutter-sm rounded-lg border border-outline-variant bg-surface p-gutter-md md:p-gutter-lg shadow-sm">
-              <div className="flex h-10 w-10 md:h-11 md:w-11 shrink-0 items-center justify-center rounded-md bg-primary-container text-primary">
-                <Stethoscope size={22} aria-hidden="true" />
-              </div>
-              <div>
-                <p className="font-headline text-title-md text-on-surface">
-                  {lang === "kn"
-                    ? "ಮಲ್ಟಿಸ್ಪೆಷಾಲಿಟಿ ಸಮಾಲೋಚನೆಗಳು"
-                    : "Multispeciality Consultations"}
-                </p>
-                <p className="font-body text-body-sm text-on-surface-variant md:mt-1">
-                  {lang === "kn"
-                    ? "ಭೇಟಿ ನೀಡುವ ತಜ್ಞ ವೈದ್ಯರ ಸೇವೆ"
-                    : "Coordinated visiting specialists"}
-                </p>
-              </div>
-            </article>
-
-            <article className="flex h-full flex-row md:flex-col items-center md:items-start gap-gutter-md md:gap-gutter-sm rounded-lg border border-outline-variant bg-surface p-gutter-md md:p-gutter-lg shadow-sm">
-              <div className="flex h-10 w-10 md:h-11 md:w-11 shrink-0 items-center justify-center rounded-md bg-secondary-container text-secondary">
-                <HeartHandshake size={22} aria-hidden="true" />
-              </div>
-              <div>
-                <p className="font-headline text-title-md text-on-surface">
-                  {lang === "kn"
-                    ? "ರೋಗಿ-ಕೇಂದ್ರಿತ ಆರೈಕೆ"
-                    : "Patient-Centred Care"}
-                </p>
-                <p className="font-body text-body-sm text-on-surface-variant md:mt-1">
-                  {lang === "kn"
-                    ? "ಸಹಾನುಭೂತಿ ಮತ್ತು ಸ್ಪಷ್ಟ ಮಾರ್ಗದರ್ಶನ"
-                    : "Compassionate & clear guidance"}
-                </p>
-              </div>
-            </article>
+            </div>
           </div>
         </div>
       </section>
@@ -520,26 +579,36 @@ export function HomePage() {
             ))}
           </div>
 
-          {/* Mobile compact list matching Stitch HomeMobile */}
-          <div className="grid md:hidden grid-cols-1 gap-gutter-md">
+          {/* Mobile: swipeable department cards */}
+          <SnapCarousel
+            label={lang === "kn" ? "ಆಸ್ಪತ್ರೆ ವಿಭಾಗಗಳು" : "Hospital departments"}
+          >
             {PUBLISHED_SPECIALITIES.map((spec) => (
-              <Link
+              <li
                 key={spec.slug}
-                to={spec.route}
-                className="flex items-center justify-between rounded-lg border border-outline-variant bg-surface p-gutter-md hover:border-primary transition-colors duration-state-change"
+                className="w-[82vw] max-w-[20rem] shrink-0 snap-start"
               >
-                <div>
-                  <h3 className="font-headline text-title-md text-on-surface">
-                    {pickText(spec.title, lang)}
-                  </h3>
-                  <p className="font-body text-body-sm text-on-surface-variant">
-                    {pickText(spec.mobileHomeDesc, lang)}
-                  </p>
-                </div>
-                <ArrowRight size={18} className="text-primary shrink-0" aria-hidden="true" />
-              </Link>
+                <Link
+                  to={spec.route}
+                  className="flex h-full flex-col overflow-hidden rounded-lg border border-outline-variant bg-surface shadow-sm transition-colors duration-state-change hover:border-primary hover:bg-surface-container-low"
+                >
+                  <ImageWithFallback
+                    src={spec.image}
+                    alt={pickText(spec.imageAlt, lang)}
+                    className="aspect-[16/9] w-full object-cover"
+                  />
+                  <div className="flex flex-col gap-1 p-gutter-md">
+                    <h3 className="font-headline text-title-md text-on-surface">
+                      {pickText(spec.title, lang)}
+                    </h3>
+                    <p className="line-clamp-2 font-body text-body-sm text-on-surface-variant">
+                      {pickText(spec.mobileHomeDesc, lang)}
+                    </p>
+                  </div>
+                </Link>
+              </li>
             ))}
-          </div>
+          </SnapCarousel>
         </div>
       </section>
 
@@ -595,40 +664,33 @@ export function HomePage() {
             ))}
           </div>
 
-          {/* Mobile 2 featured + 2x2 grid matching Stitch HomeMobile */}
-          <div className="grid md:hidden grid-cols-1 gap-gutter-md">
-            {FACILITIES.slice(0, 2).map((fac) => (
-              <article
+          {/* Mobile: swipeable facility cards */}
+          <SnapCarousel
+            label={lang === "kn" ? "ಆಸ್ಪತ್ರೆ ಸೌಲಭ್ಯಗಳು" : "Hospital facilities"}
+          >
+            {FACILITIES.map((fac) => (
+              <li
                 key={fac.id}
-                className="overflow-hidden rounded-lg border border-outline-variant bg-surface shadow-sm"
+                className="w-[82vw] max-w-[20rem] shrink-0 snap-start"
               >
-                <ImageWithFallback
-                  src={fac.image}
-                  alt={pickText(fac.imageAlt, lang)}
-                  className="aspect-[16/9] w-full object-cover"
-                />
-                <div className="p-gutter-md">
-                  <h3 className="font-headline text-title-md text-brand-navy">
-                    {pickText(fac.title, lang)}
-                  </h3>
-                </div>
-              </article>
-            ))}
-
-            <div className="grid grid-cols-2 gap-gutter-sm">
-              {FACILITIES.slice(2).map((fac) => (
                 <Link
-                  key={fac.id}
                   to={ROUTES.facilities}
-                  className="rounded-lg border border-outline-variant bg-surface p-gutter-md hover:border-primary transition-colors duration-state-change"
+                  className="flex h-full flex-col overflow-hidden rounded-lg border border-outline-variant bg-surface shadow-sm transition-colors duration-state-change hover:border-primary hover:bg-surface-container-low"
                 >
-                  <h3 className="font-headline text-title-md text-brand-navy">
-                    {pickText(fac.shortMobileLabel, lang)}
-                  </h3>
+                  <ImageWithFallback
+                    src={fac.image}
+                    alt={pickText(fac.imageAlt, lang)}
+                    className="aspect-[16/9] w-full object-cover"
+                  />
+                  <div className="p-gutter-md">
+                    <h3 className="font-headline text-title-md text-brand-navy">
+                      {pickText(fac.title, lang)}
+                    </h3>
+                  </div>
                 </Link>
-              ))}
-            </div>
-          </div>
+              </li>
+            ))}
+          </SnapCarousel>
         </div>
       </section>
 
