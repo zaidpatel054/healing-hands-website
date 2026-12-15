@@ -171,6 +171,21 @@ const LABELS = {
   ),
 };
 
+/**
+ * The two approaches compared in the table, one card each below md where the
+ * three-column layout cannot carry its own headings. `column` is the field of
+ * that approach's value in LP_COMPARISON_ROWS, so the feature order and the
+ * wording stay shared with the table.
+ */
+const COMPARISON_OPTIONS: {
+  key: string;
+  title: BilingualText;
+  column: "laser" | "conventional";
+}[] = [
+  { key: "laser", title: LABELS.compareHeadB, column: "laser" },
+  { key: "conventional", title: LABELS.compareHeadC, column: "conventional" },
+];
+
 export function LaserProctologyPage() {
   const { lang } = useLanguage();
   const faqItems = LP_FAQS.map((faq) => ({
@@ -468,8 +483,39 @@ export function LaserProctologyPage() {
           <h2 className="mt-2 font-headline text-headline-lg-mobile text-brand-navy md:text-headline-lg">
             {pickText(LABELS.compareTitle, lang)}
           </h2>
-          <div className="mt-gutter-lg overflow-hidden rounded-xl border border-outline-variant bg-surface shadow-sm">
-            <div className="hidden grid-cols-[1.1fr_1fr_1fr] bg-surface-container-low font-label text-label-md text-brand-navy md:grid">
+          {/*
+           * Below md each approach gets its own card with every value under its
+           * feature label; the three-column table returns at md. Both layouts
+           * read LP_COMPARISON_ROWS, so the wording and the feature order cannot
+           * drift between them.
+           */}
+          <div className="mt-gutter-lg flex flex-col gap-gutter-md md:hidden">
+            {COMPARISON_OPTIONS.map((option) => (
+              <article
+                key={option.key}
+                className="overflow-hidden rounded-xl border border-outline-variant bg-surface shadow-sm"
+              >
+                <h3 className="border-b border-outline-variant bg-surface-container-low px-gutter-md py-gutter-sm font-headline text-title-md text-brand-navy">
+                  {pickText(option.title, lang)}
+                </h3>
+                <dl className="divide-y divide-outline-variant">
+                  {LP_COMPARISON_ROWS.map((row) => (
+                    <div key={row.label.en} className="px-gutter-md py-gutter-sm">
+                      <dt className="font-label text-label-sm uppercase tracking-wider text-secondary">
+                        {pickText(row.label, lang)}
+                      </dt>
+                      <dd className="mt-1 font-body text-body-sm text-on-surface-variant">
+                        {pickText(row[option.column], lang)}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-gutter-lg hidden overflow-hidden rounded-xl border border-outline-variant bg-surface shadow-sm md:block">
+            <div className="grid grid-cols-[1.1fr_1fr_1fr] bg-surface-container-low font-label text-label-md text-brand-navy">
               <div className="p-gutter-md">{pickText(LABELS.compareHeadA, lang)}</div>
               <div className="border-l border-outline-variant p-gutter-md">
                 {pickText(LABELS.compareHeadB, lang)}
@@ -481,26 +527,16 @@ export function LaserProctologyPage() {
             {LP_COMPARISON_ROWS.map((row) => (
               <div
                 key={row.label.en}
-                className="grid grid-cols-1 border-t border-outline-variant md:grid-cols-[1.1fr_1fr_1fr]"
+                className="grid grid-cols-[1.1fr_1fr_1fr] border-t border-outline-variant"
               >
                 <div className="bg-surface-container-low p-gutter-md font-title text-title-md text-brand-navy">
                   {pickText(row.label, lang)}
                 </div>
-                <div className="border-t border-outline-variant p-gutter-md md:border-l md:border-t-0">
-                  <span className="mb-1 block font-label text-label-sm uppercase tracking-wider text-secondary md:hidden">
-                    {pickText(LABELS.compareHeadB, lang)}
-                  </span>
-                  <span className="font-body text-body-sm text-on-surface-variant">
-                    {pickText(row.laser, lang)}
-                  </span>
+                <div className="border-l border-outline-variant p-gutter-md font-body text-body-sm text-on-surface-variant">
+                  {pickText(row.laser, lang)}
                 </div>
-                <div className="border-t border-outline-variant p-gutter-md md:border-l">
-                  <span className="mb-1 block font-label text-label-sm uppercase tracking-wider text-secondary md:hidden">
-                    {pickText(LABELS.compareHeadC, lang)}
-                  </span>
-                  <span className="font-body text-body-sm text-on-surface-variant">
-                    {pickText(row.conventional, lang)}
-                  </span>
+                <div className="border-l border-outline-variant p-gutter-md font-body text-body-sm text-on-surface-variant">
+                  {pickText(row.conventional, lang)}
                 </div>
               </div>
             ))}
