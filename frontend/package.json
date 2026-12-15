@@ -8,6 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "images:optimize": "node scripts/optimize-images.mjs",
+    "reviews:fetch": "node scripts/fetch-google-reviews.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

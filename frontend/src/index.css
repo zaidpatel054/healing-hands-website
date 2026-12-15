@@ -135,6 +135,9 @@
   /* Continuous horizontal marquee (trust cards carousel on mobile) */
   --animate-marquee: marquee-x 32s linear infinite;
 
+  /* Slower variant for text-heavy rows such as patient reviews */
+  --animate-marquee-slow: marquee-x 90s linear infinite;
+
   @keyframes marquee-x {
     from {
       transform: translateX(0);

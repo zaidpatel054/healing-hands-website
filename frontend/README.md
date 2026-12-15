@@ -14,6 +14,37 @@ Set a flag to `true` only after the page has been reviewed (content, clinical
 accuracy, English + Kannada copy, responsive layout), and update
 `public/sitemap.xml` in the same change.
 
+## Google reviews
+
+The "Patient Experiences & Reviews" section on the home page renders a
+committed snapshot of the hospital's Google listing. Visitors make no API
+requests: the data is static JSON in the bundle, so there is no key, no
+third-party script and no consent requirement at runtime.
+
+- Snapshot: `src/data/googleReviews.json` (empty by design until fetched).
+- Types and read-only accessors: `src/data/googleReviews.ts`.
+- Fetch script: `npm run reviews:fetch`
+  (`scripts/fetch-google-reviews.mjs`, Places API (New), two calls per run).
+
+The script reads the key from `GOOGLE_PLACES_API_KEY` or from a git-ignored
+`frontend/.env.local`. Never prefix it with `VITE_`: Vite inlines those into
+the public bundle.
+
+Behaviour when the snapshot is empty or the key is missing:
+
+- the script prints a warning, keeps the existing snapshot and exits `0`, so a
+  deploy never fails;
+- the section is omitted from the page. It never falls back to placeholder or
+  invented reviews.
+
+Google returns at most five reviews per place and chooses which ones, so the
+section shows those five verbatim plus the live aggregate rating and a link to
+the full listing. Review text is never edited or translated; only the heading,
+buttons and disclaimer are bilingual.
+
+Keep the snapshot fresh (Google caps how long Places content may be stored).
+After fetching, commit the JSON and review the diff before deploying.
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:

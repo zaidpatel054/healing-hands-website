@@ -38,11 +38,13 @@ import {
 } from "../config/hospital";
 import { useLanguage } from "../context/useLanguage";
 import { FACILITIES } from "../data/facilities";
+import { HOME_FAQS, WHY_CHOOSE_ITEMS } from "../data/faqs";
 import {
-  HOME_FAQS,
-  TESTIMONIAL_PLACEHOLDERS,
-  WHY_CHOOSE_ITEMS,
-} from "../data/faqs";
+  GOOGLE_REVIEWS,
+  HAS_GOOGLE_REVIEWS,
+  SHOW_GOOGLE_REVIEWS,
+  type GoogleReview,
+} from "../data/googleReviews";
 import { SHARED_COPY, pickText, type BilingualText } from "../data/i18n";
 import { PUBLISHED_SPECIALITIES } from "../data/specialities";
 import { SURGICAL_CATEGORIES } from "../data/treatments";
@@ -140,6 +142,82 @@ function TrustCard({ item, lang }: { item: TrustCardItem; lang: "en" | "kn" }) {
           {pickText(item.description, lang)}
         </p>
       </div>
+    </article>
+  );
+}
+
+function ReviewStars({ rating, lang }: { rating: number; lang: "en" | "kn" }) {
+  const filled = Math.max(0, Math.min(5, Math.round(rating)));
+  return (
+    <span
+      role="img"
+      aria-label={
+        lang === "kn" ? `5 ರಲ್ಲಿ ${rating} ರೇಟಿಂಗ್` : `Rated ${rating} out of 5`
+      }
+      className="inline-flex shrink-0 items-center gap-0.5"
+    >
+      {[0, 1, 2, 3, 4].map((index) => (
+        <Star
+          key={index}
+          size={14}
+          aria-hidden="true"
+          className={index < filled ? "text-brand-green" : "text-outline-variant"}
+          fill={index < filled ? "currentColor" : "none"}
+        />
+      ))}
+    </span>
+  );
+}
+
+/**
+ * A single Google review, rendered verbatim. Text is visually clamped so the
+ * cards stay even, but the full review always remains in the DOM and is never
+ * edited: Google's display terms forbid altering review content.
+ */
+function ReviewCard({ review, lang }: { review: GoogleReview; lang: "en" | "kn" }) {
+  const initial = review.author.trim().charAt(0).toUpperCase() || "G";
+
+  return (
+    <article className="flex h-full flex-col gap-gutter-sm rounded-lg border border-outline-variant bg-surface p-gutter-lg shadow-sm">
+      <div className="flex items-start justify-between gap-gutter-sm">
+        <div className="flex min-w-0 items-center gap-gutter-sm">
+          <span
+            aria-hidden="true"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-container font-label text-label-lg text-primary"
+          >
+            {initial}
+          </span>
+          <span className="min-w-0">
+            <span className="block truncate font-label text-label-md text-on-surface">
+              {review.author}
+            </span>
+            <span className="block font-body text-body-sm text-on-surface-variant">
+              {review.relativeTime}
+            </span>
+          </span>
+        </div>
+        <ReviewStars rating={review.rating} lang={lang} />
+      </div>
+
+      <p className="line-clamp-6 whitespace-pre-line font-body text-body-md text-on-surface-variant">
+        {review.text}
+      </p>
+
+      {review.translated && (
+        <span className="font-label text-label-sm text-on-surface-variant">
+          {lang === "kn" ? "ಗೂಗಲ್‌ನಿಂದ ಅನುವಾದಿಸಲಾಗಿದೆ" : "Translated by Google"}
+        </span>
+      )}
+
+      <a
+        href={review.authorUrl ?? HOSPITAL_CONFIG.googleMapsUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-auto inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:underline"
+      >
+        {lang === "kn" ? "ಪೂರ್ಣ ವಿಮರ್ಶೆ ಓದಿ" : "Read full review"}
+        <ArrowRight size={14} aria-hidden="true" />
+      </a>
     </article>
   );
 }
@@ -810,54 +888,118 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* SECTION I: PATIENT TESTIMONIALS (PLACEHOLDER, Desktop reference) */}
-      <section className="hidden md:block bg-surface-container-low py-section-lg border-b border-outline-variant">
-        <div className="mx-auto max-w-7xl px-gutter-xl">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
-            <div>
-              <span className="font-label text-label-sm uppercase tracking-wider text-secondary">
-                {lang === "kn" ? "ರೋಗಿಗಳ ಪ್ರತಿಕ್ರಿಯೆ" : "PATIENT FEEDBACK"}
-              </span>
-              <h2 className="font-headline text-headline-lg text-brand-navy mt-gutter-xs">
-                {lang === "kn"
-                  ? "ರೋಗಿಗಳ ಅನುಭವಗಳು ಮತ್ತು ವಿಮರ್ಶೆಗಳು"
-                  : "Patient Experiences & Reviews"}
-              </h2>
-            </div>
-            <span className="font-body text-body-sm text-on-surface-variant">
-              {lang === "kn"
-                ? "ರೋಗಿಗಳ ಅನುಮತಿಯೊಂದಿಗೆ ಪರಿಶೀಲಿಸಿದ ಗೂಗಲ್ ವಿಮರ್ಶೆಗಳನ್ನು ಇಲ್ಲಿ ಪ್ರಕಟಿಸಲಾಗುತ್ತದೆ."
-                : "Verified Google Reviews will be published here with patient consent."}
-            </span>
-          </div>
+      {/* SECTION I: PATIENT REVIEWS FROM GOOGLE */}
+      {SHOW_GOOGLE_REVIEWS && (
+        <section className="bg-surface-container-low px-gutter-md py-gutter-xl md:px-0 md:py-section-lg border-b border-outline-variant">
+          <div className="mx-auto max-w-7xl md:px-gutter-xl">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-lg md:mb-gutter-xl">
+              <div className="max-w-2xl">
+                <span className="font-label text-label-sm uppercase tracking-wider text-secondary">
+                  {lang === "kn" ? "ರೋಗಿಗಳ ಪ್ರತಿಕ್ರಿಯೆ" : "PATIENT FEEDBACK"}
+                </span>
+                <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-brand-navy mt-1 md:mt-gutter-xs">
+                  {lang === "kn"
+                    ? "ರೋಗಿಗಳ ಅನುಭವಗಳು ಮತ್ತು ವಿಮರ್ಶೆಗಳು"
+                    : "Patient Experiences & Reviews"}
+                </h2>
+              </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
-            {TESTIMONIAL_PLACEHOLDERS.map((review) => (
-              <article
-                key={review.id}
-                className="rounded-lg border border-outline-variant bg-surface p-gutter-lg flex flex-col justify-between gap-gutter-md"
-              >
-                <div className="flex items-center gap-1 text-brand-green">
-                  {[0, 1, 2, 3, 4].map((starIdx) => (
+              <div className="flex shrink-0 flex-col items-start gap-gutter-sm md:items-end">
+                {GOOGLE_REVIEWS.rating !== null && (
+                  <span className="inline-flex items-center gap-gutter-xs font-label text-label-lg text-on-surface">
                     <Star
-                      key={starIdx}
                       size={16}
+                      className="text-brand-green"
                       fill="currentColor"
                       aria-hidden="true"
                     />
+                    {GOOGLE_REVIEWS.rating.toFixed(1)}
+                    {GOOGLE_REVIEWS.userRatingCount !== null && (
+                      <span className="font-body text-body-sm text-on-surface-variant">
+                        ·{" "}
+                        {lang === "kn"
+                          ? `${GOOGLE_REVIEWS.userRatingCount} ಗೂಗಲ್ ವಿಮರ್ಶೆಗಳು`
+                          : `${GOOGLE_REVIEWS.userRatingCount} Google reviews`}
+                      </span>
+                    )}
+                  </span>
+                )}
+
+                <a
+                  href={HOSPITAL_CONFIG.googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center justify-center gap-gutter-xs rounded border border-primary bg-surface px-gutter-sm py-2 font-label text-label-lg text-primary transition-colors duration-state-change hover:bg-surface-container-high"
+                >
+                  {lang === "kn"
+                    ? "ಗೂಗಲ್‌ನಲ್ಲಿ ಎಲ್ಲಾ ವಿಮರ್ಶೆಗಳನ್ನು ಓದಿ"
+                    : "Read all reviews on Google"}
+                  <ArrowRight size={16} aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+
+            {HAS_GOOGLE_REVIEWS && (
+              <>
+                {/* Desktop: 2 or 3 column grid */}
+                <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+                  {GOOGLE_REVIEWS.reviews.map((review) => (
+                    <ReviewCard
+                      key={`${review.author}-${review.publishTime ?? review.relativeTime}`}
+                      review={review}
+                      lang={lang}
+                    />
                   ))}
                 </div>
-                <p className="font-body text-body-md text-on-surface-variant italic">
-                  {pickText(review.quote, lang)}
-                </p>
-                <span className="font-label text-label-md text-on-surface">
-                  {pickText(review.label, lang)}
-                </span>
-              </article>
-            ))}
+
+                {/* Mobile: slowly scrolling row; clones are inert and hidden from AT */}
+                <div
+                  role="region"
+                  aria-label={
+                    lang === "kn" ? "ರೋಗಿಗಳ ವಿಮರ್ಶೆಗಳು" : "Patient reviews"
+                  }
+                  className="md:hidden"
+                >
+                  <div className="-mx-gutter-md snap-x snap-mandatory overflow-x-auto overscroll-x-contain scroll-px-gutter-md px-gutter-md py-1 no-scrollbar motion-safe:overflow-hidden">
+                    <div className="flex w-max motion-safe:animate-marquee-slow hover:[animation-play-state:paused]">
+                      <ul className="flex items-stretch">
+                        {GOOGLE_REVIEWS.reviews.map((review) => (
+                          <li
+                            key={`m-${review.author}-${review.publishTime ?? review.relativeTime}`}
+                            className="mr-gutter-md w-[82vw] max-w-[20rem] shrink-0 snap-start"
+                          >
+                            <ReviewCard review={review} lang={lang} />
+                          </li>
+                        ))}
+                      </ul>
+                      <ul
+                        aria-hidden="true"
+                        inert
+                        className="flex items-stretch motion-reduce:hidden"
+                      >
+                        {GOOGLE_REVIEWS.reviews.map((review) => (
+                          <li
+                            key={`clone-${review.author}-${review.publishTime ?? review.relativeTime}`}
+                            className="mr-gutter-md w-[82vw] max-w-[20rem] shrink-0"
+                          >
+                            <ReviewCard review={review} lang={lang} />
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </>
+            )}
+
+            <p className="mt-gutter-md font-body text-body-sm text-on-surface-variant">
+              {lang === "kn"
+                ? "ಗೂಗಲ್‌ನಿಂದ ವಿಮರ್ಶೆಗಳು. ಪ್ರತಿಯೊಬ್ಬರ ಅನುಭವ ಬೇರೆಯಾಗಿರುತ್ತದೆ; ವಿಮರ್ಶೆಗಳನ್ನು ಗೂಗಲ್ ಬಳಕೆದಾರರು ಬರೆದಿದ್ದಾರೆ, ಅವು ವೈದ್ಯಕೀಯ ಸಲಹೆಯಲ್ಲ ಮತ್ತು ಚಿಕಿತ್ಸೆಯ ಫಲಿತಾಂಶದ ಖಾತರಿ ಇಲ್ಲ."
+                : "Reviews from Google. Individual experiences vary; reviews are written by Google users, are not medical advice, and no treatment outcome is guaranteed."}
+            </p>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* SECTION J: FAQS */}
       <section className="bg-surface px-gutter-md py-gutter-xl md:px-0 md:py-section-lg border-b border-outline-variant">
