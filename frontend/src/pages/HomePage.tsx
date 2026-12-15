@@ -170,6 +170,20 @@ function ReviewStars({ rating, lang }: { rating: number; lang: "en" | "kn" }) {
 }
 
 /**
+ * Copies of the review list inside the marquee track.
+ *
+ * The track is two identical halves so translating it by -50% loops without a
+ * seam, and one half has to stay at least as wide as the window it scrolls
+ * through. Five cards plus gaps do that at every width, because the desktop card
+ * is at least 21vw wide: a half is therefore 1.05x the viewport, or 1920px with
+ * the 23rem floor, which covers everything below 1752px. The same rule keeps the
+ * loop point off screen, so the same review is never visible twice at once.
+ * The second half is inert and hidden from assistive technology: a screen
+ * reader hears five reviews.
+ */
+const REVIEW_COPIES = [0, 1] as const;
+
+/**
  * A single Google review, rendered verbatim. Text is visually clamped so the
  * cards stay even, but the full review always remains in the DOM and is never
  * edited: Google's display terms forbid altering review content.
@@ -890,9 +904,9 @@ export function HomePage() {
 
       {/* SECTION I: PATIENT REVIEWS FROM GOOGLE */}
       {SHOW_GOOGLE_REVIEWS && (
-        <section className="bg-surface-container-low px-gutter-md py-gutter-xl md:px-0 md:py-section-lg border-b border-outline-variant">
-          <div className="mx-auto max-w-7xl md:px-gutter-xl">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-lg md:mb-gutter-xl">
+        <section className="bg-surface-container-low border-b border-outline-variant py-gutter-xl md:py-section-lg">
+          <div className="mx-auto max-w-7xl px-gutter-md md:px-gutter-xl">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
               <div className="max-w-2xl">
                 <span className="font-label text-label-sm uppercase tracking-wider text-secondary">
                   {lang === "kn" ? "ರೋಗಿಗಳ ಪ್ರತಿಕ್ರಿಯೆ" : "PATIENT FEEDBACK"}
@@ -938,60 +952,55 @@ export function HomePage() {
                 </a>
               </div>
             </div>
+          </div>
 
-            {HAS_GOOGLE_REVIEWS && (
-              <>
-                {/* Desktop: 2 or 3 column grid */}
-                <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
-                  {GOOGLE_REVIEWS.reviews.map((review) => (
-                    <ReviewCard
-                      key={`${review.author}-${review.publishTime ?? review.relativeTime}`}
-                      review={review}
-                      lang={lang}
-                    />
+          {HAS_GOOGLE_REVIEWS && (
+            /*
+             * One auto-scrolling row at every width, edge to edge.
+             *
+             * The left inset matches the content column above (max-w-7xl plus
+             * its gutter), while the right edge clips at the viewport, so the
+             * row reads as continuing rather than stopping short on wide
+             * screens. The scroller has no right padding for that reason.
+             */
+            <div
+              role="region"
+              aria-label={
+                lang === "kn" ? "ರೋಗಿಗಳ ವಿಮರ್ಶೆಗಳು" : "Patient reviews"
+              }
+              className="mt-gutter-lg md:mt-gutter-xl"
+            >
+              <div className="reviews-marquee snap-x snap-mandatory overflow-x-auto overscroll-x-contain py-1 no-scrollbar motion-safe:overflow-x-clip">
+                <div className="flex w-max motion-safe:animate-marquee-slow hover:[animation-play-state:paused]">
+                  {REVIEW_COPIES.map((copy) => (
+                    <ul
+                      key={copy}
+                      aria-hidden={copy > 0 ? true : undefined}
+                      inert={copy > 0 ? true : undefined}
+                      className={
+                        copy > 0
+                          ? "flex items-stretch motion-reduce:hidden"
+                          : "flex items-stretch"
+                      }
+                    >
+                      {GOOGLE_REVIEWS.reviews.map((review) => (
+                        <li
+                          key={`${copy}-${review.author}-${
+                            review.publishTime ?? review.relativeTime
+                          }`}
+                          className="mr-gutter-md w-[82vw] max-w-[20rem] shrink-0 snap-start md:w-[max(23rem,21vw)] md:max-w-none"
+                        >
+                          <ReviewCard review={review} lang={lang} />
+                        </li>
+                      ))}
+                    </ul>
                   ))}
                 </div>
+              </div>
+            </div>
+          )}
 
-                {/* Mobile: slowly scrolling row; clones are inert and hidden from AT */}
-                <div
-                  role="region"
-                  aria-label={
-                    lang === "kn" ? "ರೋಗಿಗಳ ವಿಮರ್ಶೆಗಳು" : "Patient reviews"
-                  }
-                  className="md:hidden"
-                >
-                  <div className="-mx-gutter-md snap-x snap-mandatory overflow-x-auto overscroll-x-contain scroll-px-gutter-md px-gutter-md py-1 no-scrollbar motion-safe:overflow-hidden">
-                    <div className="flex w-max motion-safe:animate-marquee-slow hover:[animation-play-state:paused]">
-                      <ul className="flex items-stretch">
-                        {GOOGLE_REVIEWS.reviews.map((review) => (
-                          <li
-                            key={`m-${review.author}-${review.publishTime ?? review.relativeTime}`}
-                            className="mr-gutter-md w-[82vw] max-w-[20rem] shrink-0 snap-start"
-                          >
-                            <ReviewCard review={review} lang={lang} />
-                          </li>
-                        ))}
-                      </ul>
-                      <ul
-                        aria-hidden="true"
-                        inert
-                        className="flex items-stretch motion-reduce:hidden"
-                      >
-                        {GOOGLE_REVIEWS.reviews.map((review) => (
-                          <li
-                            key={`clone-${review.author}-${review.publishTime ?? review.relativeTime}`}
-                            className="mr-gutter-md w-[82vw] max-w-[20rem] shrink-0"
-                          >
-                            <ReviewCard review={review} lang={lang} />
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-              </>
-            )}
-
+          <div className="mx-auto max-w-7xl px-gutter-md md:px-gutter-xl">
             <p className="mt-gutter-md font-body text-body-sm text-on-surface-variant">
               {lang === "kn"
                 ? "ಗೂಗಲ್‌ನಿಂದ ವಿಮರ್ಶೆಗಳು. ಪ್ರತಿಯೊಬ್ಬರ ಅನುಭವ ಬೇರೆಯಾಗಿರುತ್ತದೆ; ವಿಮರ್ಶೆಗಳನ್ನು ಗೂಗಲ್ ಬಳಕೆದಾರರು ಬರೆದಿದ್ದಾರೆ, ಅವು ವೈದ್ಯಕೀಯ ಸಲಹೆಯಲ್ಲ ಮತ್ತು ಚಿಕಿತ್ಸೆಯ ಫಲಿತಾಂಶದ ಖಾತರಿ ಇಲ್ಲ."

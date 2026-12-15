@@ -163,6 +163,29 @@
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
+
+  /*
+   * Patient reviews marquee. The left inset matches the max-w-7xl content
+   * column above it (80rem plus its 2rem gutter); the right side has no inset so
+   * the row clips at the viewport edge and reads as continuing rather than
+   * stopping short on wide screens.
+   *
+   * scroll-padding has to follow padding, otherwise mandatory snapping scrolls
+   * the row by the difference on first paint and hides the inset.
+   */
+  .reviews-marquee {
+    padding-left: var(--spacing-gutter-md);
+    scroll-padding-left: var(--spacing-gutter-md);
+    padding-right: var(--spacing-gutter-md);
+  }
+
+  @media (min-width: 48rem) {
+    .reviews-marquee {
+      padding-left: max(2rem, calc((100% - 80rem) / 2 + 2rem));
+      scroll-padding-left: max(2rem, calc((100% - 80rem) / 2 + 2rem));
+      padding-right: 0;
+    }
+  }
 }
 
 @layer base {
