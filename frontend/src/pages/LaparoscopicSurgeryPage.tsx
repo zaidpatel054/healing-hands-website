@@ -645,48 +645,60 @@ export function LaparoscopicSurgeryPage() {
               {text(LABELS.processIntro)}
             </p>
           </div>
-          <div className="grid gap-gutter-md md:grid-cols-2 xl:grid-cols-4">
+          {/*
+           * One list for both layouts: a snap scroller below md, the existing
+           * grid from md up. No timers and no animation, so the steps only move
+           * when the reader swipes. The negative margin bleeds the row to the
+           * screen edges while the padding keeps the first card aligned with the
+           * heading above it.
+           */}
+          <ul
+            aria-label={text(LABELS.processTitle)}
+            className="-mx-gutter-md flex snap-x snap-mandatory gap-gutter-md overflow-x-auto overscroll-x-contain scroll-px-gutter-md px-gutter-md py-1 no-scrollbar md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 md:py-0 md:snap-none xl:grid-cols-4"
+          >
             {PROCESS_STEPS.map((step, index) => (
-              <article
+              <li
                 key={step.number}
-                className="relative rounded-xl border border-outline-variant bg-surface p-gutter-md shadow-sm"
+                className="w-[82vw] max-w-[20rem] shrink-0 snap-start md:w-auto md:max-w-none md:shrink"
               >
-                <div className="mb-gutter-md overflow-hidden rounded-lg bg-surface-container-low">
-                  <img
-                    src={step.image}
-                    alt={`${text(step.title)} ${
-                      lang === "kn"
-                        ? "— ಲ್ಯಾಪರೊಸ್ಕೋಪಿಕ್ ಶಸ್ತ್ರಚಿಕಿತ್ಸೆಯ ಸಮಯದಲ್ಲಿ"
-                        : "during laparoscopic surgery"
-                    }`}
-                    width={step.width}
-                    height={step.height}
-                    loading="lazy"
-                    decoding="async"
-                    className="aspect-[4/3] h-auto w-full object-contain"
-                  />
-                </div>
-                <div className="mb-2 flex items-center gap-2">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary font-label text-label-sm text-on-primary">
-                    {step.number}
-                  </span>
-                  <h3 className="font-headline text-title-lg text-brand-navy">
-                    {text(step.title)}
-                  </h3>
-                </div>
-                <p className="font-body text-body-sm text-on-surface-variant">
-                  {text(step.text)}
-                </p>
-                {index < PROCESS_STEPS.length - 1 && (
-                  <ArrowRight
-                    className="absolute -right-5 top-1/2 z-10 hidden text-secondary xl:block"
-                    size={28}
-                    aria-hidden="true"
-                  />
-                )}
-              </article>
+                <article className="relative h-full rounded-xl border border-outline-variant bg-surface p-gutter-md shadow-sm">
+                  <div className="mb-gutter-md overflow-hidden rounded-lg bg-surface-container-low">
+                    <img
+                      src={step.image}
+                      alt={`${text(step.title)} ${
+                        lang === "kn"
+                          ? "— ಲ್ಯಾಪರೊಸ್ಕೋಪಿಕ್ ಶಸ್ತ್ರಚಿಕಿತ್ಸೆಯ ಸಮಯದಲ್ಲಿ"
+                          : "during laparoscopic surgery"
+                      }`}
+                      width={step.width}
+                      height={step.height}
+                      loading="lazy"
+                      decoding="async"
+                      className="aspect-[4/3] h-auto w-full object-contain"
+                    />
+                  </div>
+                  <div className="mb-2 flex items-center gap-2">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary font-label text-label-sm text-on-primary">
+                      {step.number}
+                    </span>
+                    <h3 className="font-headline text-title-lg text-brand-navy">
+                      {text(step.title)}
+                    </h3>
+                  </div>
+                  <p className="font-body text-body-sm text-on-surface-variant">
+                    {text(step.text)}
+                  </p>
+                  {index < PROCESS_STEPS.length - 1 && (
+                    <ArrowRight
+                      className="absolute -right-5 top-1/2 z-10 hidden text-secondary xl:block"
+                      size={28}
+                      aria-hidden="true"
+                    />
+                  )}
+                </article>
+              </li>
             ))}
-          </div>
+          </ul>
           <p className="mt-gutter-lg rounded-lg border border-secondary/30 bg-secondary-container px-gutter-md py-gutter-sm font-body text-body-sm text-on-secondary-container">
             {text(LABELS.processIntro)}
           </p>
