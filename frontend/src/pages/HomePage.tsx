@@ -224,12 +224,12 @@ function ReviewCard({ review, lang }: { review: GoogleReview; lang: "en" | "kn" 
       )}
 
       <a
-        href={review.authorUrl ?? HOSPITAL_CONFIG.googleMapsUrl}
+        href={HOSPITAL_CONFIG.googleMapsUrl}
         target="_blank"
         rel="noopener noreferrer"
         className="mt-auto inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:underline"
       >
-        {lang === "kn" ? "ಪೂರ್ಣ ವಿಮರ್ಶೆ ಓದಿ" : "Read full review"}
+        {lang === "kn" ? "ಗೂಗಲ್‌ನಲ್ಲಿ ಓದಿ" : "Read on Google"}
         <ArrowRight size={14} aria-hidden="true" />
       </a>
     </article>

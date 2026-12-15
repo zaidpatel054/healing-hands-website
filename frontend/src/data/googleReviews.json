@@ -1,7 +1,53 @@
 {
-  "placeId": "",
-  "rating": null,
-  "userRatingCount": null,
-  "fetchedAt": null,
-  "reviews": []
+  "placeId": "ChIJ-7eBzUP_xjsRfK_WwLFJl98",
+  "rating": 4.5,
+  "userRatingCount": 63,
+  "fetchedAt": "2026-12-15",
+  "reviews": [
+    {
+      "author": "shabbeer makandar",
+      "authorUrl": "https://www.google.com/maps/contrib/105357740031266256372/reviews",
+      "rating": 5,
+      "relativeTime": "3 weeks ago",
+      "text": "Excellent service well experienced doctors and nursing stops , supper treatment",
+      "publishTime": "2026-11-18T12:57:22.702233926Z",
+      "translated": false
+    },
+    {
+      "author": "Mallikarjun Bhimanna Ankalagi",
+      "authorUrl": "https://www.google.com/maps/contrib/117062067631469470500/reviews",
+      "rating": 3,
+      "relativeTime": "a year ago",
+      "text": "I visited \" Healing Hands\" Hospital for my sister's piles operation on 26th October, Doctor was so good and quickly responsed with us .None of patient said a single negetive word about him, But there is no proper timings to come hospital as we know many doctors do.Hospital is so tidy but very small and congestive. Staff is not much co operative, Their behavior is so strict towards the people who became to meet their patients.  The receptionist  and sweeper women were so rude, They show always angry faces. The general ward rent for a day is ₹1000 and ICU ward rent is ₹2000\nEven they can't provide ICU ward due to full of patients,but they charged 2000rs without any hesitation.\n𝘊𝘭𝘦𝘢𝘯𝘭𝘪𝘯𝘦𝘴𝘴  *****\n𝘍𝘢𝘤𝘪𝘭𝘪𝘵𝘪𝘦𝘴        ****\n𝘚𝘵𝘢𝘧𝘧                **",
+      "publishTime": "2025-11-28T05:45:41.710571428Z",
+      "translated": false
+    },
+    {
+      "author": "Huchesab Awati",
+      "authorUrl": "https://www.google.com/maps/contrib/105667339514866330216/reviews",
+      "rating": 5,
+      "relativeTime": "5 months ago",
+      "text": "Hospital is so good and doctor is so good caring and quick response.total is so good hospita in vijayapura.",
+      "publishTime": "2026-06-24T03:05:10.913959596Z",
+      "translated": false
+    },
+    {
+      "author": "Shahid Pathan",
+      "authorUrl": "https://www.google.com/maps/contrib/110822300362060470278/reviews",
+      "rating": 5,
+      "relativeTime": "2 years ago",
+      "text": "I had a positive experience at Healing Hands . The staff were professional and caring, and the facilities were clean and well-maintained. My treatment was handled efficiently, and the medical team kept me well-informed throughout. Overall, I felt well-cared-for and would recommend this hospital for its excellent service and supportive environment.",
+      "publishTime": "2024-09-02T05:36:42.276708Z",
+      "translated": false
+    },
+    {
+      "author": "Jvsrri Jvsrri",
+      "authorUrl": "https://www.google.com/maps/contrib/105314947011443207484/reviews",
+      "rating": 4,
+      "relativeTime": "2 years ago",
+      "text": "I got my piles operation here they use High end tool and technique to perform surgery.doctor explain really well about surgery i am satisfied with the treatment.hospital is neat and clean and hygienic 👍",
+      "publishTime": "2024-09-15T08:34:19.691811Z",
+      "translated": false
+    }
+  ]
 }
