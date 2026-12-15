@@ -224,7 +224,7 @@ function ReviewCard({ review, lang }: { review: GoogleReview; lang: "en" | "kn" 
       )}
 
       <a
-        href={HOSPITAL_CONFIG.googleMapsUrl}
+        href={HOSPITAL_CONFIG.googleReviewsUrl}
         target="_blank"
         rel="noopener noreferrer"
         className="mt-auto inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:underline"
@@ -940,7 +940,7 @@ export function HomePage() {
                 )}
 
                 <a
-                  href={HOSPITAL_CONFIG.googleMapsUrl}
+                  href={HOSPITAL_CONFIG.googleReviewsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex min-h-11 items-center justify-center gap-gutter-xs rounded border border-primary bg-surface px-gutter-sm py-2 font-label text-label-lg text-primary transition-colors duration-state-change hover:bg-surface-container-high"

@@ -3,6 +3,14 @@
  * clearly marked placeholders, and media references.
  */
 
+/**
+ * Google Business Profile identity. The Place ID is stable for this listing,
+ * while a text query is not: a search URL lands on a results list that Google
+ * ranks by proximity, and can resolve to a different business. Both links below
+ * are built from the ID so they land on this hospital's profile.
+ */
+const GOOGLE_PLACE_ID = "ChIJ-7eBzUP_xjsRfK_WwLFJl98";
+
 export const HOSPITAL_CONFIG = {
   name: "Healing Hands Multispeciality Hospital",
   shortName: "Healing Hands",
@@ -28,8 +36,15 @@ export const HOSPITAL_CONFIG = {
   features: {
     appointmentEnquiryToWhatsApp: true,
   },
-  googleMapsUrl:
-    "https://www.google.com/maps/search/?api=1&query=Punekar+Towers+New+Naubagh+Road+Vijayapura+Karnataka+586101",
+  googlePlaceId: GOOGLE_PLACE_ID,
+  /** Opens this listing in Google Maps (directions, place details). */
+  googleMapsUrl: `https://www.google.com/maps/place/?q=place_id:${GOOGLE_PLACE_ID}`,
+  /**
+   * Opens this listing with its reviews panel expanded. Google resolves it to
+   * the business profile rather than to search results, and hands off to the
+   * Maps app on mobile.
+   */
+  googleReviewsUrl: `https://search.google.com/local/reviews?placeid=${GOOGLE_PLACE_ID}`,
   googleMapsEmbedUrl:
     "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2615.8310310964316!2d75.70872939279329!3d16.82351959054527!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc6ff43cd81b7fb%3A0xdf9749b1c0d6af7c!2sHealing%20Hands%20Multispeciality%20Hospital%20in%20Vijayapura!5e0!3m2!1sen!2sin!4v1796387348810!5m2!1sen!2sin",
   googleMapsEmbedPlaceholder: true,
