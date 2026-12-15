@@ -270,6 +270,21 @@ const COMPARISON_ROWS: [BilingualText, BilingualText, BilingualText][] = [
   ],
 ];
 
+/**
+ * The two approaches compared in the table, one card each below md where the
+ * three-column layout cannot carry its own headings. `column` is the index of
+ * that approach's value in a COMPARISON_ROWS tuple, so the feature order and
+ * the wording stay shared with the table.
+ */
+const COMPARISON_OPTIONS: {
+  key: string;
+  title: BilingualText;
+  column: 1 | 2;
+}[] = [
+  { key: "laparoscopic", title: LABELS.comparisonLaparoscopic, column: 1 },
+  { key: "open", title: LABELS.comparisonOpen, column: 2 },
+];
+
 const BENEFITS = [
   [
     Scissors,
@@ -713,8 +728,38 @@ export function LaparoscopicSurgeryPage() {
           <h2 className="mt-2 font-headline text-headline-lg-mobile md:text-headline-lg text-brand-navy">
             {text(LABELS.optionsTitle)}
           </h2>
-          <div className="mt-gutter-lg overflow-hidden rounded-xl border border-outline-variant shadow-sm">
-            <div className="hidden md:grid grid-cols-[1.1fr_1fr_1fr] bg-surface-container-low font-label text-label-md text-brand-navy">
+          {/*
+           * Below md the table loses its column headings, so each approach gets
+           * its own card with every value carrying its feature label. Same rows,
+           * same order, same wording as the table; only the arrangement differs.
+           */}
+          <div className="mt-gutter-lg flex flex-col gap-gutter-md md:hidden">
+            {COMPARISON_OPTIONS.map((option) => (
+              <article
+                key={option.key}
+                className="overflow-hidden rounded-xl border border-outline-variant bg-surface shadow-sm"
+              >
+                <h3 className="border-b border-outline-variant bg-surface-container-low px-gutter-md py-gutter-sm font-headline text-title-md text-brand-navy">
+                  {text(option.title)}
+                </h3>
+                <dl className="divide-y divide-outline-variant">
+                  {COMPARISON_ROWS.map((row) => (
+                    <div key={row[0].en} className="px-gutter-md py-gutter-sm">
+                      <dt className="font-label text-label-sm uppercase tracking-wider text-secondary">
+                        {text(row[0])}
+                      </dt>
+                      <dd className="mt-1 font-body text-body-sm text-on-surface-variant">
+                        {text(row[option.column])}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-gutter-lg hidden overflow-hidden rounded-xl border border-outline-variant shadow-sm md:block">
+            <div className="grid grid-cols-[1.1fr_1fr_1fr] bg-surface-container-low font-label text-label-md text-brand-navy">
               <div className="p-gutter-md">
                 {text(LABELS.comparisonConsideration)}
               </div>
@@ -728,15 +773,15 @@ export function LaparoscopicSurgeryPage() {
             {COMPARISON_ROWS.map(([label, laparoscopic, open]) => (
               <div
                 key={label.en}
-                className="grid grid-cols-1 border-t border-outline-variant md:grid-cols-[1.1fr_1fr_1fr]"
+                className="grid grid-cols-[1.1fr_1fr_1fr] border-t border-outline-variant"
               >
                 <div className="bg-surface-container-low p-gutter-md font-title text-title-md text-brand-navy">
                   {text(label)}
                 </div>
-                <div className="border-t border-outline-variant p-gutter-md font-body text-body-sm text-on-surface-variant md:border-l">
+                <div className="border-l border-outline-variant p-gutter-md font-body text-body-sm text-on-surface-variant">
                   {text(laparoscopic)}
                 </div>
-                <div className="border-t border-outline-variant p-gutter-md font-body text-body-sm text-on-surface-variant md:border-l">
+                <div className="border-l border-outline-variant p-gutter-md font-body text-body-sm text-on-surface-variant">
                   {text(open)}
                 </div>
               </div>
