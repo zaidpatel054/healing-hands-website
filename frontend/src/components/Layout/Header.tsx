@@ -76,7 +76,7 @@ export function Header() {
           <img
             src={OPTIMIZED_LOGO}
             srcSet={OPTIMIZED_LOGO_SRCSET}
-            sizes="176px"
+            sizes="44px"
             width={400}
             height={362}
             alt={pickText(SHARED_COPY.hospitalLogoAlt, lang)}
@@ -288,7 +288,7 @@ export function Header() {
               <img
                 src={OPTIMIZED_LOGO}
                 srcSet={OPTIMIZED_LOGO_SRCSET}
-                sizes="120px"
+                sizes="40px"
                 width={400}
                 height={362}
                 alt={pickText(SHARED_COPY.hospitalLogoShortAlt, lang)}

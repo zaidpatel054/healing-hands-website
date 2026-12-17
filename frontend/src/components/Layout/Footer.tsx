@@ -24,7 +24,7 @@ export function Footer() {
               <img
                 src={OPTIMIZED_LOGO}
                 srcSet={OPTIMIZED_LOGO_SRCSET}
-                sizes="120px"
+                sizes="40px"
                 width={400}
                 height={362}
                 alt={pickText(SHARED_COPY.hospitalLogoShortAlt, lang)}

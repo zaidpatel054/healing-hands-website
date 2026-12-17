@@ -45,6 +45,7 @@ export const OPTIMIZED_IMAGE_METADATA: Record<string, OptimizedImageMetadata> = 
     941,
     [
       "/assets/optimized/laser-proctology/laser-hero-400w.webp 400w",
+      "/assets/optimized/laser-proctology/laser-hero-720w.webp 720w",
       "/assets/optimized/laser-proctology/laser-hero-800w.webp 800w",
       "/assets/optimized/laser-proctology/laser-hero-1200w.webp 1200w",
       "/assets/optimized/laser-proctology/laser-hero-1672w.webp 1672w",
@@ -249,5 +250,5 @@ export const OPTIMIZED_IMAGE_METADATA: Record<string, OptimizedImageMetadata> = 
 
 export const OPTIMIZED_LOGO = "/assets/optimized/icons/hh-logo-400w.png";
 export const OPTIMIZED_LOGO_SRCSET =
-  "/assets/optimized/icons/hh-logo-400w.png 400w, /assets/optimized/icons/hh-logo-800w.png 800w";
+  "/assets/optimized/icons/hh-logo-96w.png 96w, /assets/optimized/icons/hh-logo-160w.png 160w, /assets/optimized/icons/hh-logo-400w.png 400w";
 export const OPTIMIZED_FALLBACK = "/assets/optimized/hospital/hh-hospital-image-1081w.webp";

@@ -31,7 +31,7 @@ export function ImageWithFallback({
       height={rest.height ?? metadata?.height}
       alt={alt}
       loading={priority ? "eager" : "lazy"}
-      fetchPriority={priority ? "high" : undefined}
+      fetchPriority={priority ? "high" : "low"}
       decoding="async"
       onError={() => {
         if (imgSrc !== fallbackSrc) {

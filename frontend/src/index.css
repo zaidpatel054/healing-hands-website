@@ -42,11 +42,11 @@
   --radius-full: 9999px;
 
   /* Font families */
-  --font-display: "Manrope", "Noto Sans Kannada", sans-serif;
-  --font-headline: "Manrope", "Noto Sans Kannada", sans-serif;
-  --font-title: "Inter", "Noto Sans Kannada", sans-serif;
-  --font-body: "Inter", "Noto Sans Kannada", sans-serif;
-  --font-label: "Inter", "Noto Sans Kannada", sans-serif;
+  --font-display: "Manrope", sans-serif;
+  --font-headline: "Manrope", sans-serif;
+  --font-title: "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-label: "Inter", sans-serif;
 
   /* Typography scale */
   --text-display-lg: 48px;
@@ -194,6 +194,19 @@
     font-family: var(--font-body);
     color: var(--color-on-surface);
     background-color: var(--color-surface);
+  }
+
+  /*
+   * Kannada faces are referenced here only. English pages keep the system
+   * Kannada fallback (used by the language toggle label) instead of
+   * downloading the 30 KB Kannada face up front; switching language loads it.
+   */
+  html[lang="kn"] {
+    --font-display: "Noto Sans Kannada", "Manrope", sans-serif;
+    --font-headline: "Noto Sans Kannada", "Manrope", sans-serif;
+    --font-title: "Noto Sans Kannada", "Inter", sans-serif;
+    --font-body: "Noto Sans Kannada", "Inter", sans-serif;
+    --font-label: "Noto Sans Kannada", "Inter", sans-serif;
   }
 
   html[lang="kn"] body {

@@ -482,6 +482,11 @@ export function HomePage() {
                     className="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:text-on-primary-container md:pt-gutter-sm"
                   >
                     <span>{pickText(SHARED_COPY.ctaLearnMore, lang)}</span>
+                    <span className="sr-only">
+                      {lang === "kn"
+                        ? ` — ${pickText(cat.title, lang)}`
+                        : ` about ${pickText(cat.title, lang)}`}
+                    </span>
                     <ArrowRight size={17} aria-hidden="true" />
                   </Link>
                   <Link

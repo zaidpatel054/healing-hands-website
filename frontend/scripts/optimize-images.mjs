@@ -111,7 +111,18 @@ async function optimizeRaster(file) {
   const width = metadata.width ?? 0;
   const height = metadata.height ?? 0;
   const originalBytes = (await stat(file)).size;
-  const requestedWidths = [400, 800, 1200, 1920].filter((candidate) => candidate < width);
+  const requestedWidths = [
+    ...new Set(
+      (name === "favicon.png"
+        ? [32, 48, 180]
+        : name === "hh-logo.png"
+          ? [96, 160, 400]
+          : name === "laser-hero.png"
+            ? [400, 720, 800, 1200, 1672]
+            : [400, 800, 1200, 1920]
+      ).filter((candidate) => candidate < width),
+    ),
+  ];
   const widths = [...new Set([...requestedWidths, width])].sort((a, b) => a - b);
   const outputDir = outputDirectory(file);
   await mkdir(outputDir, { recursive: true });
@@ -140,7 +151,17 @@ async function optimizeRaster(file) {
     if (preservePng) pipeline = pipeline.png({ compressionLevel: 9, effort: 10 });
     else if (isIllustration(name)) pipeline = pipeline.webp({ lossless: true, effort: 6 });
     else {
-      const quality = name.includes("doctor") ? 92 : /hh-(017|018|019|020|021|022|023|024|025)-/.test(name) ? 89 : 90;
+      const quality = name.includes("doctor")
+        ? 92
+        : /hh-(017|018|019|020|021|022|023|024|025)-/.test(name)
+          ? 89
+          : name === "hospital-care-local.png"
+            ? 82
+            : name.startsWith("laser-hero")
+              ? 80
+              : name.startsWith("hh-003-") || name.startsWith("hh-010-")
+                ? 78
+                : 90;
       pipeline = pipeline.webp({ quality, effort: 6, smartSubsample: true });
     }
     await pipeline.toFile(outputPath);

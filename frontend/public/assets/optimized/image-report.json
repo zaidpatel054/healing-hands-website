@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-11T07:47:05.385Z",
+  "generatedAt": "2026-12-15T12:23:30.141Z",
   "originalTotalBytes": 30343430,
-  "optimizedTotalBytes": 5693575,
-  "bytesSaved": 24649855,
-  "percentageReduction": 81.24,
+  "optimizedTotalBytes": 5239585,
+  "bytesSaved": 25103845,
+  "percentageReduction": 82.73,
   "keptOriginalFormat": [
     "hh-005-piles-haemorrhoids-illustration.jpg",
     "hh-006-anal-fissure-illustration.jpg",
@@ -145,7 +145,7 @@
           "path": "assets/optimized/surgery/hh-003-laparoscopic-surgery-294w.webp",
           "width": 294,
           "height": 185,
-          "bytes": 18356,
+          "bytes": 10734,
           "format": "webp",
           "preservedOriginalFormat": false
         }
@@ -158,10 +158,7 @@
       "width": 262,
       "height": 185,
       "originalBytes": 18350,
-      "usage": [
-        "/",
-        "/treatments"
-      ],
+      "usage": [],
       "outputs": [
         {
           "path": "assets/optimized/surgery/hh-004-minimally-invasive-surgery-262w.webp",
@@ -285,7 +282,7 @@
           "path": "assets/optimized/hospital/hh-010-gynaecology-consultation-319w.webp",
           "width": 319,
           "height": 158,
-          "bytes": 12990,
+          "bytes": 7628,
           "format": "webp",
           "preservedOriginalFormat": false
         }
@@ -1172,7 +1169,15 @@
           "path": "assets/optimized/laser-proctology/laser-hero-400w.webp",
           "width": 400,
           "height": 225,
-          "bytes": 23826,
+          "bytes": 15406,
+          "format": "webp",
+          "preservedOriginalFormat": false
+        },
+        {
+          "path": "assets/optimized/laser-proctology/laser-hero-720w.webp",
+          "width": 720,
+          "height": 405,
+          "bytes": 33558,
           "format": "webp",
           "preservedOriginalFormat": false
         },
@@ -1180,7 +1185,7 @@
           "path": "assets/optimized/laser-proctology/laser-hero-800w.webp",
           "width": 800,
           "height": 450,
-          "bytes": 63048,
+          "bytes": 38588,
           "format": "webp",
           "preservedOriginalFormat": false
         },
@@ -1188,7 +1193,7 @@
           "path": "assets/optimized/laser-proctology/laser-hero-1200w.webp",
           "width": 1200,
           "height": 675,
-          "bytes": 111996,
+          "bytes": 66262,
           "format": "webp",
           "preservedOriginalFormat": false
         },
@@ -1196,7 +1201,7 @@
           "path": "assets/optimized/laser-proctology/laser-hero-1672w.webp",
           "width": 1672,
           "height": 941,
-          "bytes": 178388,
+          "bytes": 101762,
           "format": "webp",
           "preservedOriginalFormat": false
         }
@@ -1218,7 +1223,7 @@
           "path": "assets/optimized/hospital/hospital-care-local-400w.webp",
           "width": 400,
           "height": 337,
-          "bytes": 38854,
+          "bytes": 27662,
           "format": "webp",
           "preservedOriginalFormat": false
         },
@@ -1226,7 +1231,7 @@
           "path": "assets/optimized/hospital/hospital-care-local-800w.webp",
           "width": 800,
           "height": 675,
-          "bytes": 119666,
+          "bytes": 81564,
           "format": "webp",
           "preservedOriginalFormat": false
         },
@@ -1234,7 +1239,7 @@
           "path": "assets/optimized/hospital/hospital-care-local-1081w.webp",
           "width": 1081,
           "height": 912,
-          "bytes": 187858,
+          "bytes": 127156,
           "format": "webp",
           "preservedOriginalFormat": false
         }
@@ -1295,26 +1300,26 @@
       ],
       "outputs": [
         {
-          "path": "assets/optimized/icons/favicon-400w.png",
-          "width": 400,
-          "height": 362,
-          "bytes": 19695,
+          "path": "assets/optimized/icons/favicon-32w.png",
+          "width": 32,
+          "height": 29,
+          "bytes": 1588,
           "format": "png",
           "preservedOriginalFormat": true
         },
         {
-          "path": "assets/optimized/icons/favicon-800w.png",
-          "width": 800,
-          "height": 723,
-          "bytes": 41993,
+          "path": "assets/optimized/icons/favicon-48w.png",
+          "width": 48,
+          "height": 43,
+          "bytes": 2208,
           "format": "png",
           "preservedOriginalFormat": true
         },
         {
-          "path": "assets/optimized/icons/favicon-1200w.png",
-          "width": 1200,
-          "height": 1085,
-          "bytes": 65207,
+          "path": "assets/optimized/icons/favicon-180w.png",
+          "width": 180,
+          "height": 163,
+          "bytes": 8800,
           "format": "png",
           "preservedOriginalFormat": true
         },
@@ -1392,26 +1397,26 @@
       ],
       "outputs": [
         {
+          "path": "assets/optimized/icons/hh-logo-96w.png",
+          "width": 96,
+          "height": 87,
+          "bytes": 4460,
+          "format": "png",
+          "preservedOriginalFormat": true
+        },
+        {
+          "path": "assets/optimized/icons/hh-logo-160w.png",
+          "width": 160,
+          "height": 145,
+          "bytes": 7711,
+          "format": "png",
+          "preservedOriginalFormat": true
+        },
+        {
           "path": "assets/optimized/icons/hh-logo-400w.png",
           "width": 400,
           "height": 362,
           "bytes": 19695,
-          "format": "png",
-          "preservedOriginalFormat": true
-        },
-        {
-          "path": "assets/optimized/icons/hh-logo-800w.png",
-          "width": 800,
-          "height": 723,
-          "bytes": 41993,
-          "format": "png",
-          "preservedOriginalFormat": true
-        },
-        {
-          "path": "assets/optimized/icons/hh-logo-1200w.png",
-          "width": 1200,
-          "height": 1085,
-          "bytes": 65207,
           "format": "png",
           "preservedOriginalFormat": true
         },

@@ -15,7 +15,25 @@
       content="Advanced laparoscopic and laser surgical care led by Dr. Mohammed Saquib Patel alongside multispeciality consultations in Vijayapura, Karnataka."
     />
     <meta property="og:locale" content="en_IN" />
-    <link rel="icon" type="image/png" href="/assets/optimized/icons/favicon-400w.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/optimized/icons/favicon-32w.png" />
+    <script>
+      // Start the homepage hero download while the HTML is still parsing, so it
+      // overlaps the CSS, font and bundle requests instead of waiting for React
+      // to mount the image. Other routes skip it because they never show it.
+      if (location.pathname === "/" || location.pathname === "") {
+        var hero = document.createElement("link");
+        hero.rel = "preload";
+        hero.as = "image";
+        hero.href = "/assets/optimized/hospital/hospital-care-local-800w.webp";
+        hero.setAttribute(
+          "imagesrcset",
+          "/assets/optimized/hospital/hospital-care-local-400w.webp 400w, /assets/optimized/hospital/hospital-care-local-800w.webp 800w, /assets/optimized/hospital/hospital-care-local-1081w.webp 1081w"
+        );
+        hero.setAttribute("imagesizes", "(max-width: 1024px) 100vw, 50vw");
+        hero.setAttribute("fetchpriority", "high");
+        document.head.appendChild(hero);
+      }
+    </script>
   </head>
   <body class="bg-surface text-on-surface antialiased">
     <div id="root"></div>
