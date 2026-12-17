@@ -1,0 +1,42 @@
+# Cloudflare Pages routing for the React single-page app.
+#
+# A top-level 404.html disables Cloudflare's implicit SPA fallback, so every
+# valid client-side route needs an explicit rewrite to the app shell. Unknown
+# paths (including old WordPress URLs) then return the static 404 page with an
+# HTTP 404 status instead of the home page with HTTP 200.
+#
+# Keep this list in sync with frontend/src/config/hospital.ts (ROUTES) and the
+# published speciality flags in frontend/src/config/features.ts.
+
+# App shell rewrites (HTTP 200)
+/about-us / 200
+/our-doctor / 200
+/specialities / 200
+/specialities/general-surgery / 200
+/specialities/gynaecology / 200
+/treatments / 200
+/treatments/laparoscopic-surgery / 200
+/treatments/laser-proctology / 200
+/facilities / 200
+/patient-information / 200
+/contact / 200
+/privacy-policy / 200
+
+# Canonical trailing-slash redirects
+/about-us/ /about-us 301
+/our-doctor/ /our-doctor 301
+/specialities/ /specialities 301
+/specialities/general-surgery/ /specialities/general-surgery 301
+/specialities/gynaecology/ /specialities/gynaecology 301
+/treatments/ /treatments 301
+/treatments/laparoscopic-surgery/ /treatments/laparoscopic-surgery 301
+/treatments/laser-proctology/ /treatments/laser-proctology 301
+/facilities/ /facilities 301
+/patient-information/ /patient-information 301
+/contact/ /contact 301
+/privacy-policy/ /privacy-policy 301
+
+# Legacy route aliases
+/doctors /our-doctor 301
+/services /specialities 301
+/appointments /contact 301
