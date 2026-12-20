@@ -1,26 +1,30 @@
-# Cloudflare Pages routing for the React single-page app.
+# Cloudflare Pages / Workers static-asset routing for the React SPA.
 #
 # A top-level 404.html disables Cloudflare's implicit SPA fallback, so every
-# valid client-side route needs an explicit rewrite to the app shell. Unknown
+# valid client-side route needs an explicit rewrite to a route-specific app
+# shell. `scripts/generate-route-html.mjs` builds those shells from
+# `src/config/seo.json` so each indexable route is served with its own title,
+# description and self-referencing canonical URL in the initial HTML. Unknown
 # paths (including old WordPress URLs) then return the static 404 page with an
 # HTTP 404 status instead of the home page with HTTP 200.
 #
-# Keep this list in sync with frontend/src/config/hospital.ts (ROUTES) and the
-# published speciality flags in frontend/src/config/features.ts.
+# Keep this list in sync with frontend/src/config/hospital.ts (ROUTES),
+# frontend/public/sitemap.xml, frontend/src/config/seo.json and the published
+# speciality flags in frontend/src/config/features.ts.
 
-# App shell rewrites (HTTP 200)
-/about-us / 200
-/our-doctor / 200
-/specialities / 200
-/specialities/general-surgery / 200
-/specialities/gynaecology / 200
-/treatments / 200
-/treatments/laparoscopic-surgery / 200
-/treatments/laser-proctology / 200
-/facilities / 200
-/patient-information / 200
-/contact / 200
-/privacy-policy / 200
+# Route-specific app shell rewrites (HTTP 200)
+/about-us /route-shells/about-us 200
+/our-doctor /route-shells/our-doctor 200
+/specialities /route-shells/specialities 200
+/specialities/general-surgery /route-shells/specialities--general-surgery 200
+/specialities/gynaecology /route-shells/specialities--gynaecology 200
+/treatments /route-shells/treatments 200
+/treatments/laparoscopic-surgery /route-shells/treatments--laparoscopic-surgery 200
+/treatments/laser-proctology /route-shells/treatments--laser-proctology 200
+/facilities /route-shells/facilities 200
+/patient-information /route-shells/patient-information 200
+/contact /route-shells/contact 200
+/privacy-policy /route-shells/privacy-policy 200
 
 # Canonical trailing-slash redirects
 /about-us/ /about-us 301

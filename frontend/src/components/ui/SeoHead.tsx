@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { HOSPITAL_CONFIG } from "../../config/hospital";
+import { SITE_ORIGIN } from "../../config/seo";
 
 interface SeoHeadProps {
   title: string;
@@ -41,7 +42,9 @@ export function SeoHead({
     upsertMeta('meta[property="og:title"]', "property", "og:title", title);
     upsertMeta('meta[property="og:description"]', "property", "og:description", description);
 
-    const origin = window.location.origin;
+    // Always point canonical and social metadata at the production origin so
+    // preview and alternate hosts do not create competing canonical URLs.
+    const origin = SITE_ORIGIN;
     const canonicalUrl = `${origin}${pathname}`;
 
     const shareImage = image
@@ -77,7 +80,7 @@ export function SeoHead({
       upsertMeta('meta[name="robots"]', "name", "robots", "noindex, follow");
       canonical.remove();
     } else {
-      document.querySelector('meta[name="robots"]')?.remove();
+      upsertMeta('meta[name="robots"]', "name", "robots", "index, follow");
     }
 
     // Structured data using verified hospital facts only

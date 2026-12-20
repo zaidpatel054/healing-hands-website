@@ -13,9 +13,6 @@ import type { BilingualText } from "./i18n";
 
 export const PRIVACY_PAGE = {
   title: { en: "Privacy Policy", kn: "ಗೌಪ್ಯತಾ ನೀತಿ" },
-  seoTitle: "Privacy Policy | Healing Hands Multispeciality Hospital",
-  seoDescription:
-    "How Healing Hands Multispeciality Hospital handles personal data on this website: consent-based analytics, WhatsApp appointment enquiries, cookies and your rights.",
   updated: {
     en: "Last updated: 14 December 2026",
     kn: "ಕೊನೆಯ ನವೀಕರಣ: 14 ಡಿಸೆಂಬರ್ 2026",

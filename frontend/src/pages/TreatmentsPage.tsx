@@ -2,6 +2,8 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { ImageWithFallback } from "../components/ui/ImageWithFallback";
 import { SeoHead } from "../components/ui/SeoHead";
+import { ROUTES } from "../config/hospital";
+import { ROUTE_SEO } from "../config/seo";
 import { useLanguage } from "../context/useLanguage";
 import { SHARED_COPY, pickText } from "../data/i18n";
 import { SURGICAL_CATEGORIES } from "../data/treatments";
@@ -12,8 +14,8 @@ export function TreatmentsPage() {
   return (
     <>
       <SeoHead
-        title="Advanced Surgical Care — Healing Hands Multispeciality Hospital"
-        description="Minimally invasive laparoscopic surgery and laser proctology led by Dr. Mohammed Saquib Patel at Healing Hands Multispeciality Hospital, Vijayapura."
+        title={ROUTE_SEO[ROUTES.treatments].title}
+        description={ROUTE_SEO[ROUTES.treatments].description}
       />
 
       <section className="bg-surface-container-low px-gutter-md py-gutter-xl md:px-0 md:py-section-sm border-b border-outline-variant">

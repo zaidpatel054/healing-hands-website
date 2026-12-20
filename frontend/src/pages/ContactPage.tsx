@@ -2,7 +2,8 @@ import { Clock, MapPin, MessageCircle, Navigation, Phone } from "lucide-react";
 import { AppointmentEnquiryForm } from "../components/forms/AppointmentEnquiryForm";
 import { ConsentMap } from "../components/ui/ConsentMap";
 import { SeoHead } from "../components/ui/SeoHead";
-import { HOSPITAL_CONFIG, buildWhatsAppUrl } from "../config/hospital";
+import { HOSPITAL_CONFIG, ROUTES, buildWhatsAppUrl } from "../config/hospital";
+import { ROUTE_SEO } from "../config/seo";
 import { useLanguage } from "../context/useLanguage";
 import { SHARED_COPY, pickText } from "../data/i18n";
 
@@ -12,8 +13,8 @@ export function ContactPage() {
   return (
     <>
       <SeoHead
-        title="Contact & Appointments — Healing Hands Multispeciality Hospital"
-        description="Submit an appointment enquiry or contact Healing Hands Multispeciality Hospital in Vijayapura, Karnataka via phone or WhatsApp."
+        title={ROUTE_SEO[ROUTES.contact].title}
+        description={ROUTE_SEO[ROUTES.contact].description}
       />
 
       <section className="bg-surface-container-low px-gutter-md py-gutter-xl md:px-0 md:py-section-sm border-b border-outline-variant">

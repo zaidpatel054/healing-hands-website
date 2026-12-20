@@ -9,8 +9,9 @@
  *
  * Turn a page on only after its content, clinical accuracy, English + Kannada
  * copy and responsive layout have been reviewed. When a flag changes, keep
- * `public/sitemap.xml` and the app-shell route list in `public/_redirects`
- * in sync so only published routes return the SPA shell.
+ * `public/sitemap.xml`, `src/config/seo.json` and the route-shell list in
+ * `public/_redirects` in sync so only published routes return an indexable
+ * HTML shell.
  */
 export const SPECIALITY_PAGE_FLAGS = {
   "general-surgery": true,

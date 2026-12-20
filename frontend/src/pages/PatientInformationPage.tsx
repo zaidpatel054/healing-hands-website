@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { SeoHead } from "../components/ui/SeoHead";
 import { ROUTES } from "../config/hospital";
+import { ROUTE_SEO } from "../config/seo";
 import { useLanguage } from "../context/useLanguage";
 
 const VISIT_STEPS = [
@@ -56,8 +57,8 @@ export function PatientInformationPage() {
   return (
     <>
       <SeoHead
-        title="Patient Information & Visit Planning — Healing Hands Hospital"
-        description="Consultation preparation, surgical education, and pre-travel coordination for patients visiting Healing Hands Multispeciality Hospital in Vijayapura."
+        title={ROUTE_SEO[ROUTES.patientInfo].title}
+        description={ROUTE_SEO[ROUTES.patientInfo].description}
       />
 
       <section className="bg-surface-container-low px-gutter-md py-gutter-xl md:px-0 md:py-section-sm border-b border-outline-variant">

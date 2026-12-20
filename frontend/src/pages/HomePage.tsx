@@ -36,6 +36,7 @@ import {
   STITCH_IMAGES,
   buildWhatsAppUrl,
 } from "../config/hospital";
+import { ROUTE_SEO } from "../config/seo";
 import { useLanguage } from "../context/useLanguage";
 import { FACILITIES } from "../data/facilities";
 import { HOME_FAQS, WHY_CHOOSE_ITEMS } from "../data/faqs";
@@ -254,8 +255,8 @@ export function HomePage() {
   return (
     <>
       <SeoHead
-        title="Healing Hands Multispeciality Hospital — Advanced Surgical Care | Vijayapura"
-        description="Healing Hands Multispeciality Hospital in Vijayapura, Karnataka. Advanced laparoscopic surgery and laser proctology led by Dr. Mohammed Saquib Patel, with multispeciality consultations."
+        title={ROUTE_SEO[ROUTES.home].title}
+        description={ROUTE_SEO[ROUTES.home].description}
       />
 
       {/* SECTION A: HERO */}

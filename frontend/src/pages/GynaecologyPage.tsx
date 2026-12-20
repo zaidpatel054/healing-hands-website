@@ -28,6 +28,7 @@ import {
   ROUTES,
   buildWhatsAppUrl,
 } from "../config/hospital";
+import { ROUTE_SEO } from "../config/seo";
 import { useLanguage } from "../context/useLanguage";
 import {
   GYN_APPOINTMENT_STEPS,
@@ -135,8 +136,8 @@ export function GynaecologyPage() {
   return (
     <>
       <SeoHead
-        title="Gynaecology & Maternity Care in Vijayapura | Healing Hands"
-        description="Gynaecology and maternity care at Healing Hands Multispeciality Hospital, Vijayapura — menstrual problems, PCOS, fibroids, ovarian cysts, endometriosis, antenatal care, normal delivery and caesarean section (LSCS)."
+        title={ROUTE_SEO[ROUTES.gynaecology].title}
+        description={ROUTE_SEO[ROUTES.gynaecology].description}
         image={GYN_IMAGES.hero}
         structuredData={structuredData}
       />

@@ -12,7 +12,21 @@ While a speciality flag is `false`:
 
 Set a flag to `true` only after the page has been reviewed (content, clinical
 accuracy, English + Kannada copy, responsive layout), and update
-`public/sitemap.xml` in the same change.
+`public/sitemap.xml`, `src/config/seo.json` and `public/_redirects` in the same
+change.
+
+## Route SEO and static HTML shells
+
+Each indexable route needs its title, description and self-referencing
+canonical URL in the initial HTML response, not only after React runs. The
+shared metadata lives in `src/config/seo.json` and is used by the page
+components (`SeoHead`) and by `scripts/generate-route-html.mjs`.
+
+`npm run build` runs the generator after Vite. It writes route-specific shells
+to `dist/route-shells/`, serves them through the rewrites in `public/_redirects`
+and gives them an HTML `Content-Type` via the generated `dist/_headers`. Keep
+the sitemap, SEO metadata, route list and `_redirects` entries in sync when a
+route is added, removed or toggled behind a feature flag.
 
 ## Google reviews
 

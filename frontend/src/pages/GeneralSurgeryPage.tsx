@@ -30,6 +30,7 @@ import {
   ROUTES,
   buildWhatsAppUrl,
 } from "../config/hospital";
+import { ROUTE_SEO } from "../config/seo";
 import { useLanguage } from "../context/useLanguage";
 import {
   GS_CONDITIONS,
@@ -164,8 +165,8 @@ export function GeneralSurgeryPage() {
   return (
     <>
       <SeoHead
-        title="General Surgery in Vijayapura | Healing Hands Multispeciality Hospital"
-        description="Explore general surgical consultation and treatment options at Healing Hands Multispeciality Hospital, Vijayapura. Learn about gallstones, hernia, appendicitis and more."
+        title={ROUTE_SEO[ROUTES.generalSurgery].title}
+        description={ROUTE_SEO[ROUTES.generalSurgery].description}
         image={GS_IMAGES.hero}
         structuredData={structuredData}
       />

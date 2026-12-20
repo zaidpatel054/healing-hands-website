@@ -28,6 +28,7 @@ import {
   STITCH_IMAGES,
   buildWhatsAppUrl,
 } from "../config/hospital";
+import { ROUTE_SEO } from "../config/seo";
 import { useLanguage } from "../context/useLanguage";
 import type { BilingualText } from "../data/i18n";
 import { SHARED_COPY, pickText } from "../data/i18n";
@@ -567,8 +568,8 @@ export function LaparoscopicSurgeryPage() {
   return (
     <>
       <SeoHead
-        title="Laparoscopic Surgery in Vijayapura | Healing Hands Hospital"
-        description="Understand laparoscopic or keyhole surgery, its steps, benefits, risks, recovery and common procedures. Consult Healing Hands Hospital in Vijayapura for an individual assessment."
+        title={ROUTE_SEO[ROUTES.laparoscopic].title}
+        description={ROUTE_SEO[ROUTES.laparoscopic].description}
       />
 
       <section className="bg-surface-container-low border-b border-outline-variant px-gutter-md py-gutter-xl md:px-0 md:py-section-lg">

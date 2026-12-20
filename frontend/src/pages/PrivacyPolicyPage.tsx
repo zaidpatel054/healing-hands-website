@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { CookiePreferencesButton } from "../components/Consent/CookiePreferencesButton";
 import { SeoHead } from "../components/ui/SeoHead";
 import { ROUTES } from "../config/hospital";
+import { ROUTE_SEO } from "../config/seo";
 import { useLanguage } from "../context/useLanguage";
 import { pickText } from "../data/i18n";
 import { PRIVACY_PAGE, PRIVACY_SECTIONS } from "../data/privacyPolicy";
@@ -12,7 +13,10 @@ export function PrivacyPolicyPage() {
 
   return (
     <>
-      <SeoHead title={PRIVACY_PAGE.seoTitle} description={PRIVACY_PAGE.seoDescription} />
+      <SeoHead
+        title={ROUTE_SEO[ROUTES.privacy].title}
+        description={ROUTE_SEO[ROUTES.privacy].description}
+      />
 
       <section className="bg-surface-container-low border-b border-outline-variant px-gutter-md py-section-sm md:px-0 md:py-section-lg">
         <div className="mx-auto max-w-4xl md:px-gutter-xl">

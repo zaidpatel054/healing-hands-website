@@ -2,23 +2,20 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { SeoHead } from "../components/ui/SeoHead";
 import { SpecialistNotice } from "../components/ui/SpecialistNotice";
+import { ROUTES } from "../config/hospital";
+import { ROUTE_SEO } from "../config/seo";
 import { useLanguage } from "../context/useLanguage";
 import { SHARED_COPY, pickText } from "../data/i18n";
 import { PUBLISHED_SPECIALITIES } from "../data/specialities";
 
 export function SpecialitiesPage() {
   const { lang } = useLanguage();
-  const publishedTitles = PUBLISHED_SPECIALITIES.map((spec) => spec.title.en);
-  const publishedTitleList =
-    publishedTitles.length > 1
-      ? `${publishedTitles.slice(0, -1).join(", ")} and ${publishedTitles[publishedTitles.length - 1]}`
-      : (publishedTitles[0] ?? "our specialities");
 
   return (
     <>
       <SeoHead
-        title="Our Specialities — Healing Hands Multispeciality Hospital"
-        description={`Surgical and visiting consultant care at Healing Hands Multispeciality Hospital, Vijayapura: ${publishedTitleList}.`}
+        title={ROUTE_SEO[ROUTES.specialities].title}
+        description={ROUTE_SEO[ROUTES.specialities].description}
       />
 
       <section className="bg-surface-container-low px-gutter-md py-gutter-xl md:px-0 md:py-section-sm border-b border-outline-variant">

@@ -8,6 +8,7 @@ import {
   ROUTES,
   buildWhatsAppUrl,
 } from "../config/hospital";
+import { ROUTE_SEO } from "../config/seo";
 import { useLanguage } from "../context/useLanguage";
 import { SHARED_COPY, pickText } from "../data/i18n";
 import { getPublishedSpecialityBySlug } from "../data/specialities";
@@ -22,12 +23,14 @@ export function SpecialityDetailPage() {
     return <NotFoundPage />;
   }
 
+  const seo = ROUTE_SEO[speciality.route] ?? {
+    title: `${speciality.title.en} — Healing Hands Multispeciality Hospital`,
+    description: speciality.detailDesc.en,
+  };
+
   return (
     <>
-      <SeoHead
-        title={`${speciality.title.en} — Healing Hands Multispeciality Hospital`}
-        description={speciality.detailDesc.en}
-      />
+      <SeoHead title={seo.title} description={seo.description} />
 
       <section className="bg-surface-container-low px-gutter-md py-gutter-xl md:px-0 md:py-section-sm border-b border-outline-variant">
         <div className="mx-auto max-w-4xl md:px-gutter-xl flex flex-col gap-gutter-md">

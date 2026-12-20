@@ -1,5 +1,7 @@
 import { ImageWithFallback } from "../components/ui/ImageWithFallback";
 import { SeoHead } from "../components/ui/SeoHead";
+import { ROUTES } from "../config/hospital";
+import { ROUTE_SEO } from "../config/seo";
 import { useLanguage } from "../context/useLanguage";
 import { FACILITIES } from "../data/facilities";
 import { pickText } from "../data/i18n";
@@ -23,8 +25,8 @@ export function FacilitiesPage() {
   return (
     <>
       <SeoHead
-        title="Hospital Facilities — Healing Hands Multispeciality Hospital"
-        description="Modular Operation Theatre, Intensive Care Unit, Emergency Ward, Labour Ward, Special Rooms, and Diagnostic Services at Healing Hands Hospital, Vijayapura."
+        title={ROUTE_SEO[ROUTES.facilities].title}
+        description={ROUTE_SEO[ROUTES.facilities].description}
       />
 
       <section className="bg-surface-container-low px-gutter-md py-gutter-xl md:px-0 md:py-section-sm border-b border-outline-variant">

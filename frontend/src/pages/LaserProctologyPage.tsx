@@ -23,6 +23,7 @@ import {
   ROUTES,
   buildWhatsAppUrl,
 } from "../config/hospital";
+import { ROUTE_SEO } from "../config/seo";
 import { useLanguage } from "../context/useLanguage";
 import type { BilingualText } from "../data/i18n";
 import { SHARED_COPY, pickText } from "../data/i18n";
@@ -263,8 +264,8 @@ export function LaserProctologyPage() {
   return (
     <>
       <SeoHead
-        title="Laser Surgery & Proctology in Vijayapura | Healing Hands Hospital"
-        description="Understand piles, anal fissure, anal fistula and pilonidal sinus, and the role of laser-assisted or conventional proctology surgery. Consult Healing Hands Multispeciality Hospital, Vijayapura, for an individual assessment."
+        title={ROUTE_SEO[ROUTES.laserProctology].title}
+        description={ROUTE_SEO[ROUTES.laserProctology].description}
         structuredData={structuredData}
       />
 
