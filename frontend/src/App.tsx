@@ -69,7 +69,9 @@ const NotFoundPage = lazy(() =>
 
 function RouteFallback() {
   return (
-    <div className="mx-auto max-w-7xl px-gutter-md md:px-gutter-xl py-section-lg">
+    // Reserve at least one viewport while a lazy route chunk loads, so the
+    // footer does not start above the fold and shift down during hydration.
+    <div className="mx-auto min-h-[100svh] max-w-7xl px-gutter-md md:px-gutter-xl py-section-lg">
       <div className="h-8 w-48 rounded bg-surface-container-low animate-pulse" />
     </div>
   );
