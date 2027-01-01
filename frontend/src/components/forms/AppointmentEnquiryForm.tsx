@@ -6,6 +6,7 @@ import {
   HOSPITAL_CONFIG,
 } from "../../config/hospital";
 import { useLanguage } from "../../context/useLanguage";
+import { trackContactClick } from "../../lib/analytics";
 
 export interface AppointmentFormValues {
   patientName: string;
@@ -110,6 +111,7 @@ export function AppointmentEnquiryForm({
       .join("\n");
 
     if (HOSPITAL_CONFIG.features.appointmentEnquiryToWhatsApp) {
+      trackContactClick("whatsapp");
       window.open(buildWhatsAppUrl(message), "_blank", "noopener,noreferrer");
       return;
     }

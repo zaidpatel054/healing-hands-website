@@ -361,6 +361,205 @@ export const SPECIALITIES: SpecialityItem[] = [
   },
 ];
 
+export type SpecialityDirectoryItem = Pick<
+  SpecialityItem,
+  | "slug"
+  | "title"
+  | "badge"
+  | "isCore"
+  | "shortDesc"
+  | "mobileHomeDesc"
+  | "image"
+  | "imageAlt"
+  | "icon"
+> & {
+  /** Present only for specialities with an existing published detail page. */
+  route?: string;
+};
+
+/**
+ * Specialities approved for the public directory that do not have a
+ * speciality detail page yet. Their cards direct patients to Contact for
+ * appointment enquiries.
+ */
+const DIRECTORY_ONLY_SPECIALITIES: SpecialityDirectoryItem[] = [
+  {
+    slug: "laparoscopic-surgery",
+    title: {
+      en: "Laparoscopic Surgery",
+      kn: "ಲ್ಯಾಪರೊಸ್ಕೋಪಿಕ್ ಶಸ್ತ್ರಚಿಕಿತ್ಸೆ",
+    },
+    badge: {
+      en: "Core Department",
+      kn: "ಪ್ರಮುಖ ವಿಭಾಗ",
+    },
+    isCore: true,
+    shortDesc: {
+      en: "Minimally invasive laparoscopic surgical care led by Dr. Mohammed Saquib Patel.",
+      kn: "ಡಾ. ಮೊಹಮ್ಮದ್ ಸಾಕಿಬ್ ಪಟೇಲ್ ಅವರ ನೇತೃತ್ವದಲ್ಲಿ ಕನಿಷ್ಠ ಛೇದನದ ಲ್ಯಾಪರೊಸ್ಕೋಪಿಕ್ ಶಸ್ತ್ರಚಿಕಿತ್ಸಾ ಆರೈಕೆ.",
+    },
+    mobileHomeDesc: {
+      en: "Core laparoscopic surgical care",
+      kn: "ಪ್ರಮುಖ ಲ್ಯಾಪರೊಸ್ಕೋಪಿಕ್ ಶಸ್ತ್ರಚಿಕಿತ್ಸಾ ಆರೈಕೆ",
+    },
+    image: STITCH_IMAGES.laparoscopic,
+    imageAlt: {
+      en: "AI-generated concept image of laparoscopic surgery",
+      kn: "ಲ್ಯಾಪರೊಸ್ಕೋಪಿಕ್ ಶಸ್ತ್ರಚಿಕಿತ್ಸೆಯ AI-ರಚಿತ ಕಲ್ಪನಾ ಚಿತ್ರ",
+    },
+    icon: "surgical",
+  },
+  {
+    slug: "laser-proctology",
+    title: {
+      en: "Laser Proctology (Piles, Fissure and Fistula)",
+      kn: "ಲೇಸರ್ ಪ್ರಾಕ್ಟಾಲಜಿ (ಮೂಲವ್ಯಾಧಿ, ಫಿಶರ್ ಮತ್ತು ಫಿಸ್ಟುಲಾ)",
+    },
+    badge: {
+      en: "Core Department",
+      kn: "ಪ್ರಮುಖ ವಿಭಾಗ",
+    },
+    isCore: true,
+    shortDesc: {
+      en: "Care for piles, fissure and fistula, including laser-assisted options based on clinical assessment, led by Dr. Mohammed Saquib Patel.",
+      kn: "ಮೂಲವ್ಯಾಧಿ, ಫಿಶರ್ ಮತ್ತು ಫಿಸ್ಟುಲಾ ಆರೈಕೆ; ವೈದ್ಯಕೀಯ ಮೌಲ್ಯಮಾಪನದ ಆಧಾರದ ಮೇಲೆ ಲೇಸರ್ ನೆರವಿನ ಚಿಕಿತ್ಸಾ ಆಯ್ಕೆಗಳು, ಡಾ. ಮೊಹಮ್ಮದ್ ಸಾಕಿಬ್ ಪಟೇಲ್ ಅವರ ನೇತೃತ್ವದಲ್ಲಿ.",
+    },
+    mobileHomeDesc: {
+      en: "Core laser proctology care",
+      kn: "ಪ್ರಮುಖ ಲೇಸರ್ ಪ್ರಾಕ್ಟಾಲಜಿ ಆರೈಕೆ",
+    },
+    image: STITCH_IMAGES.laserHero,
+    imageAlt: {
+      en: "AI-generated concept image of a surgeon performing laser surgery with a laser handpiece and endoscopic monitor",
+      kn: "ಲೇಸರ್ ಹ್ಯಾಂಡ್‌ಪೀಸ್ ಮತ್ತು ಎಂಡೋಸ್ಕೋಪಿಕ್ ಮಾನಿಟರ್ ಬಳಸಿ ಲೇಸರ್ ಶಸ್ತ್ರಚಿಕಿತ್ಸೆ ನಡೆಸುತ್ತಿರುವ ವೈದ್ಯರ AI-ರಚಿತ ಕಲ್ಪನಾ ಚಿತ್ರ",
+    },
+    icon: "surgical",
+  },
+  {
+    slug: "urology",
+    title: {
+      en: "Urology",
+      kn: "ಮೂತ್ರಶಾಸ್ತ್ರ ವಿಭಾಗ",
+    },
+    badge: {
+      en: "By Appointment",
+      kn: "ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಮೂಲಕ",
+    },
+    isCore: false,
+    shortDesc: {
+      en: "Urinary tract and urology consultations arranged with visiting specialists by appointment.",
+      kn: "ಭೇಟಿ ನೀಡುವ ತಜ್ಞರೊಂದಿಗೆ ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಮೂಲಕ ಮೂತ್ರಾಂಗ ಮತ್ತು ಯುರಾಲಜಿ ಸಮಾಲೋಚನೆ.",
+    },
+    mobileHomeDesc: {
+      en: "Visiting specialist by appointment",
+      kn: "ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಮೂಲಕ ತಜ್ಞರ ಭೇಟಿ",
+    },
+    image: STITCH_IMAGES.heroCare,
+    imageAlt: {
+      en: "AI-generated concept image of the Healing Hands hospital exterior",
+      kn: "ಹೀಲಿಂಗ್ ಹ್ಯಾಂಡ್ಸ್ ಆಸ್ಪತ್ರೆಯ ಹೊರನೋಟದ AI-ರಚಿತ ಕಲ್ಪನಾ ಚಿತ್ರ",
+    },
+    icon: "surgical",
+  },
+  {
+    slug: "oral-and-maxillofacial-surgery",
+    title: {
+      en: "Oral and Maxillofacial Surgery",
+      kn: "ಓರಲ್ ಮತ್ತು ಮ್ಯಾಕ್ಸಿಲ್ಲೋಫೇಶಿಯಲ್ ಶಸ್ತ್ರಚಿಕಿತ್ಸೆ",
+    },
+    badge: {
+      en: "By Appointment",
+      kn: "ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಮೂಲಕ",
+    },
+    isCore: false,
+    shortDesc: {
+      en: "Consultations for mouth, face and jaw concerns arranged with visiting oral and maxillofacial specialists by appointment.",
+      kn: "ಬಾಯಿ, ಮುಖ ಮತ್ತು ದವಡೆ ಸಮಸ್ಯೆಗಳಿಗಾಗಿ ಭೇಟಿ ನೀಡುವ ಓರಲ್ ಮತ್ತು ಮ್ಯಾಕ್ಸಿಲ್ಲೋಫೇಶಿಯಲ್ ತಜ್ಞರ ಸಮಾಲೋಚನೆ, ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಮೂಲಕ.",
+    },
+    mobileHomeDesc: {
+      en: "Visiting specialist by appointment",
+      kn: "ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಮೂಲಕ ತಜ್ಞರ ಭೇಟಿ",
+    },
+    image: STITCH_IMAGES.heroCare,
+    imageAlt: {
+      en: "AI-generated concept image of the Healing Hands hospital exterior",
+      kn: "ಹೀಲಿಂಗ್ ಹ್ಯಾಂಡ್ಸ್ ಆಸ್ಪತ್ರೆಯ ಹೊರನೋಟದ AI-ರಚಿತ ಕಲ್ಪನಾ ಚಿತ್ರ",
+    },
+    icon: "surgical",
+  },
+  {
+    slug: "plastic-surgery",
+    title: {
+      en: "Plastic Surgery",
+      kn: "ಪ್ಲಾಸ್ಟಿಕ್ ಶಸ್ತ್ರಚಿಕಿತ್ಸೆ",
+    },
+    badge: {
+      en: "By Appointment",
+      kn: "ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಮೂಲಕ",
+    },
+    isCore: false,
+    shortDesc: {
+      en: "Plastic surgery consultations arranged with visiting specialists by appointment.",
+      kn: "ಭೇಟಿ ನೀಡುವ ತಜ್ಞರೊಂದಿಗೆ ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಮೂಲಕ ಪ್ಲಾಸ್ಟಿಕ್ ಶಸ್ತ್ರಚಿಕಿತ್ಸಾ ಸಮಾಲೋಚನೆ.",
+    },
+    mobileHomeDesc: {
+      en: "Visiting specialist by appointment",
+      kn: "ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಮೂಲಕ ತಜ್ಞರ ಭೇಟಿ",
+    },
+    image: STITCH_IMAGES.heroCare,
+    imageAlt: {
+      en: "AI-generated concept image of the Healing Hands hospital exterior",
+      kn: "ಹೀಲಿಂಗ್ ಹ್ಯಾಂಡ್ಸ್ ಆಸ್ಪತ್ರೆಯ ಹೊರನೋಟದ AI-ರಚಿತ ಕಲ್ಪನಾ ಚಿತ್ರ",
+    },
+    icon: "surgical",
+  },
+];
+
+const SPECIALITY_DIRECTORY_SLUGS = [
+  "general-surgery",
+  "laparoscopic-surgery",
+  "laser-proctology",
+  "gynaecology",
+  "orthopaedics",
+  "paediatrics",
+  "general-medicine",
+  "urology",
+  "oral-and-maxillofacial-surgery",
+  "plastic-surgery",
+] as const;
+
+/**
+ * The approved public directory of hospital specialities, in display order.
+ * Existing entries reuse the bilingual copy from `SPECIALITIES`; entries
+ * without a published detail page come from `DIRECTORY_ONLY_SPECIALITIES`.
+ */
+export const SPECIALITY_DIRECTORY: SpecialityDirectoryItem[] =
+  SPECIALITY_DIRECTORY_SLUGS.map((slug) => {
+    const existing = SPECIALITIES.find((item) => item.slug === slug);
+    if (existing) {
+      return {
+        slug: existing.slug,
+        route: existing.route,
+        title: existing.title,
+        badge: existing.badge,
+        isCore: existing.isCore,
+        shortDesc: existing.shortDesc,
+        mobileHomeDesc: existing.mobileHomeDesc,
+        image: existing.image,
+        imageAlt: existing.imageAlt,
+        icon: existing.icon,
+      };
+    }
+
+    const directoryOnly = DIRECTORY_ONLY_SPECIALITIES.find(
+      (item) => item.slug === slug
+    );
+    if (!directoryOnly) {
+      throw new Error(`Missing speciality directory entry for "${slug}"`);
+    }
+    return directoryOnly;
+  });
+
 export function getSpecialityBySlug(slug: string): SpecialityItem | undefined {
   return SPECIALITIES.find((item) => item.slug === slug);
 }
