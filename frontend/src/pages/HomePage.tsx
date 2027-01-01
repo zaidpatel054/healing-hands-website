@@ -30,6 +30,7 @@ import { ConsentMap } from "../components/ui/ConsentMap";
 import { SeoHead } from "../components/ui/SeoHead";
 import { SpecialistNotice } from "../components/ui/SpecialistNotice";
 import { SpecialityIcon } from "../components/ui/SpecialityIcon";
+import { isSpecialityPageEnabled } from "../config/features";
 import {
   HOSPITAL_CONFIG,
   ROUTES,
@@ -47,7 +48,7 @@ import {
   type GoogleReview,
 } from "../data/googleReviews";
 import { SHARED_COPY, pickText, type BilingualText } from "../data/i18n";
-import { PUBLISHED_SPECIALITIES } from "../data/specialities";
+import { SPECIALITY_DIRECTORY } from "../data/specialities";
 import { SURGICAL_CATEGORIES } from "../data/treatments";
 
 const WHY_ICONS = [
@@ -613,8 +614,8 @@ export function HomePage() {
           <div className="max-w-2xl mb-gutter-md md:mb-gutter-lg">
             <span className="font-label text-label-sm uppercase tracking-wider text-secondary">
               {lang === "kn"
-                ? "ಭೇಟಿ ನೀಡುವ ತಜ್ಞರ ಜಾಲ"
-                : "VISITING & ON-CALL SPECIALIST NETWORK"}
+                ? "ಪ್ರಮುಖ ಶಸ್ತ್ರಚಿಕಿತ್ಸೆ ಮತ್ತು ಭೇಟಿ ತಜ್ಞರ ಆರೈಕೆ"
+                : "CORE SURGICAL & VISITING SPECIALIST CARE"}
             </span>
             <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-brand-navy mt-1 md:mt-gutter-xs">
               {lang === "kn"
@@ -630,82 +631,104 @@ export function HomePage() {
 
           {/* Desktop 3-column grid */}
           <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
-            {PUBLISHED_SPECIALITIES.map((spec) => (
-              <Link
-                key={spec.slug}
-                to={spec.route}
-                data-component-id="card-interactive"
-                data-component-type="card"
-                data-component-variant="interactive"
-                className="group flex h-full flex-col justify-between gap-gutter-md rounded-lg border border-outline-variant bg-surface p-gutter-lg transition-colors duration-state-change hover:border-primary hover:bg-surface-container-low"
-              >
-                <div className="flex flex-col gap-gutter-sm">
-                  <div className="flex items-center justify-between">
-                    <div
-                      className={`flex h-10 w-10 items-center justify-center rounded-md ${
-                        spec.isCore
-                          ? "bg-primary-container text-primary"
-                          : "bg-secondary-container text-secondary"
-                      }`}
-                    >
-                      <SpecialityIcon name={spec.icon} size={20} />
+            {SPECIALITY_DIRECTORY.map((spec) => {
+              const detailRoute =
+                spec.route && isSpecialityPageEnabled(spec.slug)
+                  ? spec.route
+                  : null;
+              const targetRoute = detailRoute ?? ROUTES.contact;
+
+              return (
+                <Link
+                  key={spec.slug}
+                  to={targetRoute}
+                  data-component-id="card-interactive"
+                  data-component-type="card"
+                  data-component-variant="interactive"
+                  className="group flex h-full flex-col justify-between gap-gutter-md rounded-lg border border-outline-variant bg-surface p-gutter-lg transition-colors duration-state-change hover:border-primary hover:bg-surface-container-low"
+                >
+                  <div className="flex flex-col gap-gutter-sm">
+                    <div className="flex items-center justify-between gap-2">
+                      <div
+                        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-md ${
+                          spec.isCore
+                            ? "bg-primary-container text-primary"
+                            : "bg-secondary-container text-secondary"
+                        }`}
+                      >
+                        <SpecialityIcon name={spec.icon} size={20} />
+                      </div>
+                      <span
+                        className={`font-label text-label-sm ${
+                          spec.isCore ? "text-secondary" : "text-on-surface-variant"
+                        }`}
+                      >
+                        {spec.isCore
+                          ? pickText(spec.badge, lang)
+                          : lang === "kn"
+                            ? "ಭೇಟಿ ನೀಡುವ ತಜ್ಞರು"
+                            : "Visiting Specialist"}
+                      </span>
                     </div>
-                    <span
-                      className={`font-label text-label-sm ${
-                        spec.isCore ? "text-secondary" : "text-on-surface-variant"
-                      }`}
-                    >
-                      {pickText(spec.badge, lang)}
-                    </span>
+                    <h3 className="font-headline text-title-lg text-on-surface group-hover:text-primary mt-1">
+                      {pickText(spec.title, lang)}
+                    </h3>
+                    <p className="font-body text-body-md text-on-surface-variant text-pretty">
+                      {pickText(spec.shortDesc, lang)}
+                    </p>
                   </div>
-                  <h3 className="font-headline text-title-lg text-on-surface group-hover:text-primary mt-1">
-                    {pickText(spec.title, lang)}
-                  </h3>
-                  <p className="font-body text-body-md text-on-surface-variant text-pretty">
-                    {pickText(spec.shortDesc, lang)}
-                  </p>
-                </div>
-                <span className="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary">
-                  {pickText(SHARED_COPY.ctaExploreSpeciality, lang)}
-                  <ArrowRight
-                    size={16}
-                    className="transition-transform duration-state-change group-hover:translate-x-1"
-                    aria-hidden="true"
-                  />
-                </span>
-              </Link>
-            ))}
+                  <span className="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary">
+                    {detailRoute
+                      ? pickText(SHARED_COPY.ctaExploreSpeciality, lang)
+                      : pickText(SHARED_COPY.ctaBookConsultation, lang)}
+                    <ArrowRight
+                      size={16}
+                      className="transition-transform duration-state-change group-hover:translate-x-1"
+                      aria-hidden="true"
+                    />
+                  </span>
+                </Link>
+              );
+            })}
           </div>
 
           {/* Mobile: swipeable department cards */}
           <SnapCarousel
             label={lang === "kn" ? "ಆಸ್ಪತ್ರೆ ವಿಭಾಗಗಳು" : "Hospital departments"}
           >
-            {PUBLISHED_SPECIALITIES.map((spec) => (
-              <li
-                key={spec.slug}
-                className="w-[82vw] max-w-[20rem] shrink-0 snap-start"
-              >
-                <Link
-                  to={spec.route}
-                  className="flex h-full flex-col overflow-hidden rounded-lg border border-outline-variant bg-surface shadow-sm transition-colors duration-state-change hover:border-primary hover:bg-surface-container-low"
+            {SPECIALITY_DIRECTORY.map((spec) => {
+              const detailRoute =
+                spec.route && isSpecialityPageEnabled(spec.slug)
+                  ? spec.route
+                  : null;
+              const targetRoute = detailRoute ?? ROUTES.contact;
+
+              return (
+                <li
+                  key={spec.slug}
+                  className="w-[82vw] max-w-[20rem] shrink-0 snap-start"
                 >
-                  <ImageWithFallback
-                    src={spec.image}
-                    alt={pickText(spec.imageAlt, lang)}
-                    className="aspect-[16/9] w-full object-cover"
-                  />
-                  <div className="flex flex-col gap-1 p-gutter-md">
-                    <h3 className="font-headline text-title-md text-on-surface">
-                      {pickText(spec.title, lang)}
-                    </h3>
-                    <p className="line-clamp-2 font-body text-body-sm text-on-surface-variant">
-                      {pickText(spec.mobileHomeDesc, lang)}
-                    </p>
-                  </div>
-                </Link>
-              </li>
-            ))}
+                  <Link
+                    to={targetRoute}
+                    className="flex h-full flex-col overflow-hidden rounded-lg border border-outline-variant bg-surface shadow-sm transition-colors duration-state-change hover:border-primary hover:bg-surface-container-low"
+                  >
+                    <ImageWithFallback
+                      src={spec.image}
+                      alt={pickText(spec.imageAlt, lang)}
+                      className="aspect-[16/9] w-full object-cover"
+                    />
+                    <div className="flex flex-col gap-1 p-gutter-md">
+                      <h3 className="font-headline text-title-md text-on-surface">
+                        {pickText(spec.title, lang)}
+                      </h3>
+                      <p className="line-clamp-2 font-body text-body-sm text-on-surface-variant">
+                        {pickText(spec.mobileHomeDesc, lang)}
+                      </p>
+                    </div>
+                  </Link>
+                </li>
+              );
+            })}
           </SnapCarousel>
         </div>
       </section>

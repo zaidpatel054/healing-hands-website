@@ -23,7 +23,23 @@ export interface ConsentRecord {
 declare global {
   interface Window {
     dataLayer?: unknown[];
+    gtag?: (...args: unknown[]) => void;
   }
+}
+
+/**
+ * Queues a gtag command using the same Arguments-shaped entry as the
+ * standard gtag.js snippet so GTM / Google tag processes it correctly.
+ */
+function sendGtag(...args: unknown[]): void {
+  if (typeof window === "undefined") return;
+  window.dataLayer = window.dataLayer || [];
+  if (!window.gtag) {
+    window.gtag = function gtag() {
+      window.dataLayer!.push(arguments);
+    };
+  }
+  window.gtag(...args);
 }
 
 const LOCAL_HOSTNAMES = new Set([
@@ -107,17 +123,14 @@ export function loadGoogleTagManager(): void {
 
   // Consent Mode v2 signals. Advertising stays denied; analytics is granted by
   // the explicit choice that triggered this load.
-  const gtag = (...args: unknown[]) => {
-    dataLayer.push(args);
-  };
-  gtag("consent", "default", {
+  sendGtag("consent", "default", {
     ad_storage: "denied",
     ad_user_data: "denied",
     ad_personalization: "denied",
     analytics_storage: "denied",
   });
-  gtag("consent", "update", { analytics_storage: "granted" });
-  gtag("js", new Date());
+  sendGtag("consent", "update", { analytics_storage: "granted" });
+  sendGtag("js", new Date());
 
   dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
 
@@ -155,6 +168,59 @@ function deleteAnalyticsCookies(): void {
   }
 }
 
+export type ContactClickKind = "call" | "whatsapp";
+
+const CONTACT_CLICK_LABELS: Record<ContactClickKind, string> = {
+  call: "website_call",
+  whatsapp: "website_whatsapp",
+};
+
+/**
+ * Records a phone or WhatsApp CTA click. Events are only sent after analytics
+ * consent is granted and the GTM container is loaded.
+ */
+export function trackContactClick(kind: ContactClickKind): void {
+  if (
+    !isAnalyticsAvailable() ||
+    readConsent()?.analytics !== "granted" ||
+    !isGoogleTagManagerLoaded()
+  ) {
+    return;
+  }
+
+  sendGtag("event", "phone_click", {
+    event_category: "engagement",
+    event_label: CONTACT_CLICK_LABELS[kind],
+  });
+}
+
+let contactClickTrackingStarted = false;
+
+function contactClickKindForTarget(target: EventTarget | null): ContactClickKind | null {
+  if (!(target instanceof Element)) return null;
+  const link = target.closest<HTMLAnchorElement>(
+    'a[href^="tel:"], a[href*="wa.me"], a[href*="api.whatsapp.com"], a[href*="web.whatsapp.com"]'
+  );
+  if (!link) return null;
+  const href = link.getAttribute("href") ?? "";
+  if (/^tel:/i.test(href)) return "call";
+  if (/wa\.me|api\.whatsapp\.com|web\.whatsapp\.com/i.test(href)) return "whatsapp";
+  return null;
+}
+
+/**
+ * Delegated listener for every `tel:` and WhatsApp link rendered by the app.
+ * Safe to call once at startup; duplicate initialization is ignored.
+ */
+export function initContactClickTracking(): void {
+  if (contactClickTrackingStarted || typeof document === "undefined") return;
+  contactClickTrackingStarted = true;
+  document.addEventListener("click", (event) => {
+    const kind = contactClickKindForTarget(event.target);
+    if (kind) trackContactClick(kind);
+  });
+}
+
 /**
  * Withdraws analytics consent in the current session. The caller is expected to
  * reload the page so the container is not loaded again.
@@ -162,16 +228,12 @@ function deleteAnalyticsCookies(): void {
 export function revokeAnalytics(): void {
   gtmRequested = false;
   if (window.dataLayer) {
-    window.dataLayer.push([
-      "consent",
-      "update",
-      {
-        ad_storage: "denied",
-        ad_user_data: "denied",
-        ad_personalization: "denied",
-        analytics_storage: "denied",
-      },
-    ]);
+    sendGtag("consent", "update", {
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+      analytics_storage: "denied",
+    });
   }
   deleteAnalyticsCookies();
   document.querySelector("script[data-hh-gtm]")?.remove();

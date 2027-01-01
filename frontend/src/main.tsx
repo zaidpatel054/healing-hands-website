@@ -16,7 +16,10 @@ import "@fontsource/noto-sans-kannada/kannada-500.css";
 import "@fontsource/noto-sans-kannada/kannada-600.css";
 import "@fontsource/noto-sans-kannada/kannada-700.css";
 import App from "./App";
+import { initContactClickTracking } from "./lib/analytics";
 import "./index.css";
+
+initContactClickTracking();
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
     <React.StrictMode>
